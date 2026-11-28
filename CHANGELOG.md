@@ -2,6 +2,18 @@
 
 Tất cả thay đổi quan trọng của dự án `W24_Life-Insurance-Strategy-Lab` được ghi nhận tại đây.
 
+## [0.6.0] - 2026-11-28 (Client Assignment Completion Sprint — DEC-23, CHƯA commit)
+
+### Fixed
+- Engine: Chubb đại lý dưới 3 tháng dùng FYC quy đổi [CHH0DCEB260007V : 4]; Manulife Pro Bạch Kim mức ≥120tr theo điều kiện MDRT [0046M01_2026 : 4-5]; tách tiền được hưởng với tiền trả trong năm cho AIA đại lý [AIAVAD 2604-069 : 12], Chubb AL [CHH0DCEB260008V : 7], Manulife thưởng xuất sắc [0046M01_2026 : 5] và Đề xuất 2026 (cùng quy tắc).
+- `build_phase2.org_cost`: co theo từng vai trò khi trần 75% kích hoạt, báo `cap_feasible`; tie-break chọn kịch bản xấu nhất (quỹ thưởng còn trả ở hoa hồng 40%: 85,8% → 72,0%); % đạt chỉ tiêu PSM theo FYP khu vực.
+
+### Added
+- `scripts/build_client_package.py` → `outputs/client/` (Package A, 3 kịch bản Conservative/Base/High, đại lý mới 12 tháng, tài chính); `tests/test_business_remediation.py`, `tests/test_client_package.py`; `qa/business-remediation-2026-11-28.md`.
+
+### Changed
+- Bỏ câu xếp hạng / "ngang thị trường" / "an toàn" trên HTML, 02, 03, 04, tóm tắt điều hành; rubric DEC-19 = DRAFT — RESEARCH USE ONLY; Gói A cũ (`W24_Executive_Recommendation_Step1.md`) gắn nhãn đã thay thế.
+
 ## [0.5.0] - 2026-11-26 (Post-Independent-Audit Hardening & Level 2 Maturity Sprint)
 
 ### Added

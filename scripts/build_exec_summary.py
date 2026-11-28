@@ -29,32 +29,32 @@ HYB_ROW = {"M1": ("FULL_TIME", "Đại lý Full-time"), "M2": ("MANAGER", "Trư�
 
 # Nhận xét cơ chế (JUDGEMENT) cho các văn bản KHÔNG mật; Manulife tầng 1–3 lấy câu từ dòng dữ liệu mật (behavior_traps) nên tự lọc ở bản công khai.
 MECH = {
-    ("M1", "AIA"): ("Ăn tiền nhất: thưởng quý/5 Sao/năm và +50% thưởng tái tục [AIAVAD 2604-069 : 3-7]",
-                    "Dễ bị cắt: hệ số FY — dưới 70% về 0 từ 2027 (vách đá)"),
-    ("M1", "Chubb"): ("Ăn tiền nhất: thưởng tháng–quý vào sớm, đỉnh ~86% FYC [CHH0DCEB260007V : 4-7]",
-                      "Dễ bị cắt: giữ T+1 khi mới / K2 thấp; phí âm khi hợp đồng bị hủy"),
-    ("M1", "Hybrid"): ("Ăn tiền nhất: trợ cấp 3tr/tháng khi đạt quota 30tr + thưởng tháng 5 bậc (PROPOSAL)",
-                       "Dễ bị cắt: K2 80→79% hoặc thiếu 0,1tr quota là mất trọn trợ cấp"),
-    ("M2", "AIA"): ("Ăn tiền nhất: thưởng tuyển mới & nhân bản UM [AIAVAD 2601-034 : 4-5]", "Dễ bị cắt: không tuyển người mới"),
-    ("M2", "Chubb"): ("Ăn tiền nhất: override trực tiếp cao, trả ngay [CHH0DCEB260008V : 5-7]",
-                      "Dễ bị cắt: phí gián tiếp về 0 nếu nhóm trực tiếp <15tr FYC; phí âm khi hủy HĐ"),
-    ("M2", "Hybrid"): ("Ăn tiền nhất: override 35,7% × K2 (trần 42,8%) trên FYC nhóm (PROPOSAL)", "Dễ bị cắt: vách đá K2 80→79%"),
-    ("M3", "AIA"): ("Ăn tiền nhất: để đội phẳng (mọi người báo cáo trực tiếp)", "Dễ bị cắt: phát triển quản lý con làm thu nhập giảm"),
-    ("M3", "Chubb"): ("Ăn tiền nhất: override trực tiếp + gián tiếp L1–L3", "Dễ bị cắt: cổng 15tr FYC của nhóm trực tiếp"),
-    ("M3", "Hybrid"): ("Ăn tiền nhất: override trực tiếp + gián tiếp 2 đời (PROPOSAL)", "Dễ bị cắt: cổng FYC nhóm ≥15tr × hệ số vùng; K2 <75% mất trả chậm"),
-    ("M4", "AIA"): ("Ăn tiền nhất: phí cố định 20–130tr/tháng + chuỗi gián tiếp nhiều tầng [AIAVAD 2601-035 : 2-5]", "Dễ bị cắt: chỉ tiêu 5 năm"),
-    ("M4", "Chubb"): ("Ăn tiền nhất: tăng trưởng quý 2,5–27,5% FYC + tái tục [CHH0DCEB260003V : 5-10]",
-                      "Dễ bị cắt: vách đá K2 50→60% (Q3/2026); bắt buộc biên bản nghiệm thu"),
-    ("M4", "Manulife"): ("Ăn tiền nhất: phí cơ bản 35tr × % đạt chỉ tiêu (sàn 30%, trần 150%) [0048M01_2026 : 1]",
-                         "Dễ bị cắt: phần trả chậm 3 năm cần K2 ≥70%"),
-    ("M4", "Hybrid"): ("Ăn tiền nhất: phí cơ bản × % đạt chỉ tiêu (sàn 30%, trần 140%) + override vùng (PROPOSAL)",
-                       "Dễ bị cắt: 70% override trả chậm, mất nếu K2 <75%"),
+    ("M1", "AIA"): ("Nguồn thu chính: thưởng quý/5 Sao/năm và +50% thưởng tái tục [AIAVAD 2604-069 : 3-7]",
+                    "Rủi ro giảm thu: hệ số FY — dưới 70% về 0 từ 2027 (vách đá)"),
+    ("M1", "Chubb"): ("Nguồn thu chính: thưởng tháng–quý vào sớm, đỉnh ~86% FYC [CHH0DCEB260007V : 4-7]",
+                      "Rủi ro giảm thu: giữ T+1 khi mới / K2 thấp; phí âm khi hợp đồng bị hủy"),
+    ("M1", "Hybrid"): ("Nguồn thu chính: trợ cấp 3tr/tháng khi đạt quota 30tr + thưởng tháng 5 bậc (PROPOSAL)",
+                       "Rủi ro giảm thu: K2 80→79% hoặc thiếu 0,1tr quota là mất trọn trợ cấp"),
+    ("M2", "AIA"): ("Nguồn thu chính: thưởng tuyển mới & nhân bản UM [AIAVAD 2601-034 : 4-5]", "Rủi ro giảm thu: không tuyển người mới"),
+    ("M2", "Chubb"): ("Nguồn thu chính: override trực tiếp cao, trả ngay [CHH0DCEB260008V : 5-7]",
+                      "Rủi ro giảm thu: phí gián tiếp về 0 nếu nhóm trực tiếp <15tr FYC; phí âm khi hủy HĐ"),
+    ("M2", "Hybrid"): ("Nguồn thu chính: override 35,7% × K2 (trần 42,8%) trên FYC nhóm (PROPOSAL)", "Rủi ro giảm thu: vách đá K2 80→79%"),
+    ("M3", "AIA"): ("Nguồn thu chính: để đội phẳng (mọi người báo cáo trực tiếp)", "Rủi ro giảm thu: phát triển quản lý con làm thu nhập giảm"),
+    ("M3", "Chubb"): ("Nguồn thu chính: override trực tiếp + gián tiếp L1–L3", "Rủi ro giảm thu: cổng 15tr FYC của nhóm trực tiếp"),
+    ("M3", "Hybrid"): ("Nguồn thu chính: override trực tiếp + gián tiếp 2 đời (PROPOSAL)", "Rủi ro giảm thu: cổng FYC nhóm ≥15tr × hệ số vùng; K2 <75% mất trả chậm"),
+    ("M4", "AIA"): ("Nguồn thu chính: phí cố định 20–130tr/tháng + chuỗi gián tiếp nhiều tầng [AIAVAD 2601-035 : 2-5]", "Rủi ro giảm thu: chỉ tiêu 5 năm"),
+    ("M4", "Chubb"): ("Nguồn thu chính: tăng trưởng quý 2,5–27,5% FYC + tái tục [CHH0DCEB260003V : 5-10]",
+                      "Rủi ro giảm thu: vách đá K2 50→60% (Q3/2026); bắt buộc biên bản nghiệm thu"),
+    ("M4", "Manulife"): ("Nguồn thu chính: phí cơ bản 35tr × % đạt chỉ tiêu (sàn 30%, trần 150%) [0048M01_2026 : 1]",
+                         "Rủi ro giảm thu: phần trả chậm 3 năm cần K2 ≥70%"),
+    ("M4", "Hybrid"): ("Nguồn thu chính: phí cơ bản × % đạt chỉ tiêu (sàn 30%, trần 140%) + override vùng (PROPOSAL)",
+                       "Rủi ro giảm thu: 70% override trả chậm, mất nếu K2 <75%"),
 }
-COMPANY = {
-    "AIA": "Rẻ ở K2 tốt nhưng CHƯA gồm gói Exchange/Pro (UNKNOWN); bán nghiêng bảo vệ thuần thì vọt lên nhiều nhất.",
-    "Chubb": "Đắt nhất, trả ngay gần như toàn bộ, không giữ lại trả chậm — rủi ro dòng tiền khi chất lượng xấu.",
-    "Manulife": "Rẻ nhất ở K2 tốt nhưng chi phí gần như không co khi chất lượng xấu; quản lý nhận ít hơn tự bán.",
-    "Hybrid": "Ngang thị trường ở K2 tốt, co mạnh nhất khi K2 xấu, giữ lại nhiều trả chậm nhất; đỉnh bị trần tổng chi 75% chặn.",
+COMPANY = {   # mô tả cơ chế, KHÔNG xếp hạng (phạm vi khoản giữa các hãng chưa tương đương — Independent Audit W24-03/12)
+    "AIA": "Chi trả chủ yếu biến đổi theo FY; CHƯA gồm gói Exchange/Pro (UNKNOWN); chi phí tăng mạnh khi bán nghiêng bảo vệ thuần.",
+    "Chubb": "Thưởng tháng/quý trả sớm, gần như không có phần trả chậm; chi phí trên phí còn duy trì tăng khi K2 xấu.",
+    "Manulife": "Chi phí mô phỏng thấp ở K2 tốt nhưng ít co khi K2 giả định xấu; quản lý nhóm thu ít hơn tự bán ở hồ sơ chuẩn.",
+    "Hybrid": "Chi trả co mạnh khi K2 xấu, giữ phần trả chậm lớn nhất; trần tổng chi 75% là ràng buộc thiết kế (chưa bảo đảm mọi cấu hình).",
 }
 
 
@@ -89,8 +89,8 @@ def build(tables: dict) -> dict:
             good, bad = MECH.get((mid, co), ("", ""))
             if co == "Manulife" and mid != "M4":            # chỉ có ở bản đủ (dòng restricted)
                 t = trap.get(("Manulife", "Tự bán vs quản lý thuần")) if mid == "M2" else trap.get(("Manulife", "Bẫy giữ đội phẳng")) if mid == "M3" else None
-                good = "Ăn tiền nhất: thưởng tháng theo FYC 3 tháng + thưởng quý, M-Star" if mid == "M1" else (t["value_text"] if t else "")
-                bad = "Dễ bị cắt: mọi thưởng × hệ số duy trì HĐ (dưới 50% chia đôi) × hệ số kỷ luật"
+                good = "Nguồn thu chính: thưởng tháng theo FYC 3 tháng + thưởng quý, M-Star" if mid == "M1" else (t["value_text"] if t else "")
+                bad = "Rủi ro giảm thu: mọi thưởng × hệ số duy trì HĐ (dưới 50% chia đôi) × hệ số kỷ luật"
             if mid == "M2" and co in ("AIA", "Chubb", "Hybrid") and (co, "Tự bán vs quản lý thuần") in trap:
                 good = good + " · " + trap[(co, "Tự bán vs quản lý thuần")]["value_text"].split("→")[-1].strip()
             if mid == "M3" and co in ("AIA", "Chubb", "Hybrid") and (co, "Bẫy giữ đội phẳng") in trap:
@@ -130,7 +130,9 @@ def to_markdown(es: dict, full: bool) -> str:
           "Tháng = thu nhập năm / 12, Quý = năm / 4 (bình quân quy đổi, **đã gồm** thưởng quý, thưởng năm, M-Star, MDRT nếu có — không phải dòng tiền từng tháng). "
           "L1 = thu nhập cá nhân gồm tái tục; L2–L4 = phí quản lý thuần (không gồm tự bán). Chính sách Đề xuất 2026: Vùng I, đại lý Full-time. "
           "**Kèo thơm?** = so với mức thấp nhất của các hãng cùng tầng: ≥ 1,2 lần → *Thơm*; thấp hơn → *Thấp hơn cả các hãng*; còn lại *Trung bình*; "
-          "ở L2, nếu lên quản lý nhóm mà thu ít hơn tự bán → *Không thơm*.", "",
+          "ở L2, nếu lên quản lý nhóm mà thu ít hơn tự bán → *Không thơm*. Đây là so với mức **thấp nhất đã mô hình hóa**, không phải xếp hạng; "
+          "thu nhập quản lý/lãnh đạo Chubb và Manulife là **cận dưới** (chưa gồm khoản thăng cấp/phát triển CHB-46, CHB-61/62, A.IV). "
+          "Bản nội bộ (Package B); gói trả bài hiện hành: `outputs/client/`.", "",
           "| Tầng | Hãng · chức danh | Tháng | Quý | Năm | Kèo thơm? | Nhận xét |", "|---|---|---:|---:|---:|---|---|"]
     for r in es["agent"]:
         L.append(f"| {r['tier']} | {r['name']} · {r['title']} | {vn(r['month'])} | {vn(r['quarter'])} | {vn(r['year'], 0)} | {r['verdict']} | {r['comment']} |")

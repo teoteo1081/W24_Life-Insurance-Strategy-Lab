@@ -1,0 +1,44 @@
+{
+ "decision": "DEC-27",
+ "note": "Public Demo — HTML tính sẵn, không có engine/thư viện quy tắc",
+ "files": {
+  "A": {
+   "file": "W24_Demo_A_Bao_Cao.html",
+   "bytes": 823648,
+   "sha256": "be6319469f09033f9e4bc600e573cf0e2ec5d2fcd59187dcb6ea2541ab70eafa",
+   "states": {
+    "exec": 36,
+    "period": 3,
+    "t1": 5,
+    "t3": 8
+   },
+   "counts": {
+    "contexts": 4,
+    "scenarios": 3,
+    "mixes": 3,
+    "regions": 4,
+    "bases": 2
+   },
+   "source": "outputs/interactive/W24_Bao_Cao.html"
+  },
+  "B": {
+   "file": "W24_Demo_B_Strategy_Lab.html",
+   "bytes": 824776,
+   "sha256": "9c1f4eaeea5d27571078a92db30df024c0884edcb260986e142db699921dcf9f",
+   "states": {
+    "exec": 36,
+    "period": 3,
+    "t1": 5,
+    "t3": 8
+   },
+   "counts": {
+    "contexts": 4,
+    "scenarios": 3,
+    "mixes": 3,
+    "regions": 4,
+    "bases": 2
+   },
+   "source": "outputs/interactive/W24_Strategy_Lab.html"
+  }
+ }
+}

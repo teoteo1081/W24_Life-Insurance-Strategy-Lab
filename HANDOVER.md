@@ -1,8 +1,45 @@
 # HANDOVER.md — Điểm Bàn giao & Single Source of Truth (Trạng thái Hiện hành)
 
-**Cập nhật lần cuối** 2026-11-28 — DEC-18 sửa AIA · trước đó 2026-11-27 (đêm) — Giai đoạn 2 (phân tích & Chính sách Lai) + Giai đoạn 3 (web 3 tab, 8 bảng Supabase)
+**Cập nhật lần cuối** 2026-11-28 — DEC-23 hoàn thành gói trả bài · trước đó DEC-18 sửa AIA · trước đó 2026-11-27 (đêm) — Giai đoạn 2 (phân tích & Chính sách Lai) + Giai đoạn 3 (web 3 tab, 8 bảng Supabase)
 
 ## Trạng thái hiện hành
+
+**2026-11-29 — Candidate C14 (DEC-30) — CHƯA commit/push/deploy/gửi khách; bàn giao tính sau.** Bộ tiêu chí nghiệm thu cuối DEC-30 (P1 chỉ khi vi phạm đề bài nguyên văn, toàn vẹn số liệu, guardrail, lộ dữ liệu hoặc tác vụ cốt lõi; kết luận PASS / PASS WITH DISCLOSED LIMITATIONS / FAIL); bộ giao khách = Package A + bản Báo cáo + bản Strategy Lab. Cơ chế lịch sử mới dùng chung 2 bản (`NAV`, `navGo`, `navSnap` trong template): mỗi mục lịch sử lưu {tab, y}; Back/Forward/bấm lại mục đang mở/ngăn kéo đều khôi phục đúng tab + vị trí. Số liệu, Package A, Public Demo không đổi.
+
+**2026-11-29 — Candidate C13 (DEC-29, chỉ điều hướng bản final) — CHƯA commit/push/deploy/gửi khách.** Nút điều hướng luôn tạo mục lịch sử (kể cả khi URL đã là mục đó) nên Back luôn về đúng chỗ đọc; mục lục đánh dấu lại đúng mục sau Back; bản B không để thanh dính che tiêu đề sau “Đóng tài liệu”. One-pager nội bộ (`outputs/interview/`) KHÔNG thuộc bộ giao khách — câu chữ còn lại chuyển Product Backlog. Public Demo, Package A, số liệu không đổi so với C12.
+
+**2026-11-29 — Candidate C12 (DEC-28, chỉ bản final) — CHƯA commit/push/deploy/gửi khách.** Sửa: mục tiêu ② và từ điển Rubric không ghép ROI với chỉ số chi phí; mô tả “Tiết kiệm tối đa” đúng theo từng tầng (kiểm K2 50–95); one-pager nội bộ bỏ “ROI ở đây là chi phí/FYP” và “khi chất lượng xấu”. iPhone: nút “Đọc theo mạch đề bài” ghi lịch sử, Back về đúng vị trí đọc; Back đóng ngăn kéo Package A; nút thu gọn ở cuối “Chi tiết mô hình” và các bảng dài; bản B có nút đóng tài liệu ở cuối. Public Demo giữ nguyên C11 (không dựng lại). Số công bố không đổi.
+
+**2026-11-29 — Candidate C11 (Final Hotfix + Public Demo, DEC-27) — CHƯA commit/push/deploy/gửi khách, chờ Codex kiểm chứng và TJ nghiệm thu.**
+
+- Hotfix: phạm vi sàn so sánh theo `tierFloor()` (đại lý/quản lý = AIA + Chubb Life; lãnh đạo vùng = 3 hãng); bỏ mọi cách gọi chỉ số chi phí là ROI (Hướng dẫn, nhãn trụ rubric khi hiển thị, ghi chú, bảng Hai góc nhìn) và R1 ghi phần loại trừ; nút Trình bày đồng bộ sau Esc; tooltip Vùng I–IV một mục; tooltip biểu đồ không còn nhãn cũ; Package A 02 bỏ “chi phí cao khi chất lượng xấu”.
+- Public Demo: `py -3 scripts/build_demo.py` → `outputs/demo/W24_Demo_A_Bao_Cao.html`, `W24_Demo_B_Strategy_Lab.html` — HTML tính sẵn từ bản nội bộ (36 tổ hợp, 4 vùng × 2 cơ sở…), không engine / thư viện quy tắc / Package A / link PDF / Zalo; build dừng nếu còn dấu vết. Kiểm kê: `LongCycleelease\RELEASE_INVENTORY_C11.md`.
+- Internal MVP (`outputs/interactive/*`) giữ đầy đủ công cụ. Số công bố không đổi so với C10. `run_checks.py` PASS.
+
+**2026-11-28 — Candidate C10 (TJ duyệt C10): 6 finding Codex C9 + trải nghiệm người dùng lần đầu + vệ sinh phát hành — CHƯA commit/push/deploy, chờ Codex kiểm toán và TJ nghiệm thu.**
+
+- Sửa ngữ nghĩa (LC3-01, C9-01): mọi câu so sánh ghi phạm vi mẫu đã mô hình hóa; `earned_pct_fyp` thống nhất tên **“Tổng chi thu nhập kênh đại lý (% FYP)”**, ghi rõ chưa gồm chi phí phân phối khác — cả hai bản HTML, Phụ lục, Package A.
+- UX (AGY review độc lập + prototype trong `LongCyclegy-c10`, Claude tích hợp có chọn lọc): hướng dẫn 4 bước + ý nghĩa từng lựa chọn (lấy từ dữ liệu) + dòng “Đang dùng” + nhãn “Đổi theo …/Giả định cố định” + làm nổi bật phần vừa đổi; nút Về mặc định (đặt lại cả bộ chọn) và Chế độ trình bày ngay tại khu vực mô phỏng; bộ chọn không cắt ngang trên iPhone; thẻ KPI gọn, tên chỉ tiêu chuyên nghiệp.
+- Từ điển một nguồn (`knowledge/sources/glossary.json`, 114 mục, có tên gọi khác): tooltip tại chỗ ở mọi trang (rê/Tab/chạm, đóng khi chạm ra ngoài/Esc), gồm tên đầy đủ · nghĩa · cách dùng trong mô hình · nguồn; nhãn bằng chứng trên huy hiệu cũng giải thích được.
+- `vi.json`: build dừng nếu có số gõ tay hoặc `{{bind:…}}` không tồn tại; điều hướng đúng khi đổi thứ tự mục; bảng dài gập giống nhau dù vào từ Phụ lục.
+- Phát hành: `check_public_build.py` bắt buộc đủ 2 bản, chặn comment còn sót, mọi đường dẫn ổ đĩa, mọi link Zalo, `SRC-REQ`; bản public bỏ dòng registry nội bộ. Kiểm kê: `LongCycleelease\RELEASE_INVENTORY_C10.md`.
+- Số công bố không đổi so với C9 (0 khác biệt số; rubric 3,69 / 3,22 / 3,74 / 3,77). `run_checks.py` 208 test PASS.
+
+**2026-11-28 — Giao diện "Báo cáo" (DEC-26) + sửa 4 finding giao khách + Sàn K2 + làm sạch bản phát hành — CHƯA commit/push/deploy, chờ Codex kiểm toán cuối và TJ nghiệm thu.**
+
+- Hai bản web, CÙNG engine/renderer/dữ liệu: `outputs/interactive/W24_Strategy_Lab.html` (Concept B, giữ nguyên) và `outputs/interactive/W24_Bao_Cao.html` (phương án C: một trang báo cáo + ngăn kéo tài liệu + trang Phụ lục, phong cách W17). Dựng: `py -3 scripts/build_html.py [--public] [--report]`.
+- Lớp Editable Content: `web/content/vi.json` (tên mục, thứ tự, ẩn/hiện — mục bắt buộc không ẩn được; ② Mục tiêu / ③ Cách làm dùng chung cho HTML và Package A 01). Số liệu chỉ qua `{{bind:…}}`; đề bài chỉ đọc từ `ANCHOR_SPEC.md` (build dừng nếu lệch). Editor W17 và EN/ZH/ES: sau nghiệm thu MVP tiếng Việt.
+- Bản phát hành (`outputs/public/`): `scripts/release_sanitize.py` bỏ thật comment HTML/CSS/JS, nhãn phiên bản nội bộ; `check_public_build.py` chặn dấu vết quy trình nội bộ, link Zalo, đường dẫn cục bộ. Link Zalo chỉ gắn ở bản xem trước cục bộ ngoài repo (chờ TJ duyệt danh sách công khai).
+- Đã sửa: Package A 01 có đủ ① ② ③; câu Chubb Life không còn diễn giải K2 thành chất lượng; "hãng trả cao nhất" / "không thấp nhất thị trường" có giới hạn phạm vi; biểu đồ Tổng quan mô hình 1 vùng giữ thứ tự cố định; nút Đóng Package A không bị thanh dính che; thanh chọn không nhảy về đầu; Sàn K2 hiện 60% (lỗi hiển thị, engine dùng đúng %); nhãn DEC-19 trong Từ điển ghi rõ là tên lịch sử.
+- Kiểm: `run_checks.py` ALL PASSED (204 test). Hợp đồng test đổi: trần độ dài 01 từ 1600 lên 1800 từ (DEC-26). Số công bố: `client_numbers.json` 0 khác biệt số; `two_lens.json`, `snapshot.json` chỉ đổi chữ.
+
+**2026-11-28 — Client Assignment Completion Sprint (DEC-23) — CHƯA commit/push, chờ Codex nghiệm thu cuối và TJ cho phép commit.**
+
+- Gói trả bài chị Nhi (Package A): `outputs/client/` — tóm tắt điều hành, so sánh đối thủ, khả thi Việt Nam, 3 phương án chiến lược + khuyến nghị theo bối cảnh, tài chính và hòa vốn, thí điểm, giới hạn. Sinh bằng `py -3 scripts/build_client_package.py`.
+- Sửa engine có nguồn + test: `qa/business-remediation-2026-11-28.md`. Tổng chi/FYP đã công bố không đổi; tỷ trọng tiền trả năm đầu và phân bổ khi trần kích hoạt đổi; quỹ thưởng còn trả ở hoa hồng 40% sửa 85,8% → 72,0%.
+- Không xếp hạng: rubric DEC-19 và M1–M4 V3 = DRAFT — RESEARCH USE ONLY (V3 đóng băng ngoài repo, backlog giữ nguyên findings).
+- Kiểm: `run_checks.py` ALL PASSED (192 test, candidate C6 sau Long Cycle 3/3 vòng sửa; Codex C5 = AUDIT_FAIL, các finding LC3 đã sửa ở C6 nhưng CHƯA được kiểm toán độc lập lại); `check_public_build.py` PASS. Snapshot ghi phiên bản `1ca9445-dirty` (chưa commit).
+- Việc của TJ: (1) phạm vi gửi tài liệu (DR-01, quyền PDF); (2) cho phép commit; (3) chọn bối cảnh doanh nghiệp đích; (4) ngân sách/hạn mức lỗ/ngưỡng dừng nếu chạy thí điểm.
 
 **2026-11-28 — 9 PDF + công cụ + chữ tách từ PDF lên GitHub (DEC-22, TJ chọn repo công khai).**
 

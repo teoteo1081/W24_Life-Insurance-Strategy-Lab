@@ -193,5 +193,8 @@ class TestManulifeCashTiming(unittest.TestCase):
     def test_kdxs_and_mstar_both_deferred(self) -> None:
         from model.compensation.compensation_engine import calc_manulife_agent_12m
         r = calc_manulife_agent_12m([60.0] * 12, [200.0] * 12, [2] * 12, k2=85.0, pro_title="Vang")
-        self.assertAlmostEqual(r["paid_next_years"], r["bonus_mstar_annual"] + r["bonus_annual_kdxs_deferred_50_30_20"], places=4)
+        # W24-05: thưởng xuất sắc tháng 11 trả kỳ tháng 01 năm sau [0046M01_2026 : 5] -> tháng 11 + 12 sang năm sau.
+        # Tính tay độc lập: Vàng, FYP tháng 200 ≥ 60tr -> 7tr/tháng × TLDTHD 85% (hệ số 100%) × 2 tháng = 14tr.
+        self.assertAlmostEqual(r["excellence_paid_next_year"], 14.0, places=4)
+        self.assertAlmostEqual(r["paid_next_years"], r["bonus_mstar_annual"] + r["bonus_annual_kdxs_deferred_50_30_20"] + 14.0, places=4)
         self.assertAlmostEqual(r["total_earned"] - r["cash_paid_y1"], r["paid_next_years"], places=4)

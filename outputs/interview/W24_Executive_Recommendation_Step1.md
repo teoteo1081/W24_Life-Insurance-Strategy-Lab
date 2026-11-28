@@ -1,5 +1,7 @@
 # Chính sách thu nhập đại lý BHNT tại Việt Nam 2026 — Khuyến nghị điều hành (Bước 1)
 
+> **ĐÃ ĐƯỢC THAY THẾ (2026-11-28).** Bản này là Gói A đời trước, giữ lại để truy vết. Gói trả bài hiện hành: `outputs/client/` (Package A, sinh bởi `scripts/build_client_package.py`). Một số câu dưới đây (so sánh mức trả, "an toàn", điểm rubric) **không còn được dùng làm kết luận**: không xếp hạng khi phạm vi so sánh chưa tương đương; rubric DEC-19 ở trạng thái DRAFT — RESEARCH USE ONLY.
+
 > **Gói A.** Số liệu sinh tự động từ cùng nguồn với trang tương tác *W24 Strategy Lab* (`web/data/snapshot.json`); không gõ tay. Nhãn: `MODEL_OUTPUT` = kết quả mô phỏng · `PROPOSAL` = đề xuất, chưa ban hành · `ASSUMPTION` = giả định · `HYPOTHESIS` = giả thuyết cần thí điểm · `CONDITIONAL` / `SOURCE_CLAIM` = pháp lý chờ đối chiếu toàn văn.
 
 **Đề bài:** “Phân tích các chính sách thu nhập giữa các công ty, và đề xuất chính sách phù hợp tại thị trường VN, nhằm thúc đẩy gia tăng doanh số, chất lượng kinh doanh và hiệu quả về mặt chi phí (ROI).”
@@ -12,12 +14,12 @@
 | Đề xuất phù hợp VN | **Chính sách Đề xuất 2026** `PROPOSAL`: trả ngang thị trường, mọi khoản thưởng lớn gắn K2, giữ lại phần trả chậm, hệ số vùng theo lương tối thiểu. | Tổng chi 61,1% FYP · điểm 5 tiêu chí 3,77/5 (hơn Manulife 0,03 điểm — sát nút, không phải vượt trội) | Trang 5 |
 | Doanh số | Đề xuất trả cao hơn AIA Alpha, Manulife nên phải bán thêm mới hòa vốn phần phí giữ lại sau chi trả kênh đại lý; rẻ hơn Chubb Life ngay ở cùng FYP. Đây là chỉ tiêu tối thiểu của thí điểm — mức tăng thật vẫn `HYPOTHESIS`. | 4 nhóm năng suất: so với AIA Alpha: thêm đại lý +21,8% hoặc tăng năng suất +18,0% FYP; so với Manulife: thêm đại lý +35,8% hoặc tăng năng suất +29,5% FYP `PROPOSAL` | Trang 3, 7 |
 | Chất lượng | Chi trả co mạnh nhất khi K2 xấu đi. | Khi K2 85% → 65%: đề xuất −27,9%; hãng co mạnh nhất Chubb Life −21,3% | Trang 3 |
-| Chi phí / ROI | Không rẻ nhất khi chất lượng tốt (AIA Alpha 58,4%, Manulife 50,8% thấp hơn), nhưng an toàn nhất khi xấu: đỉnh stress test không vượt trần 75% FYP. ROI hiện là proxy (chi phí / FYP), chưa phải VNB. | Xấu nhất 74,2%; bán nghiêng bảo vệ thuần 75,0% | Trang 6 |
+| Chi phí / ROI | Tổng chi mô phỏng ở K2 85% giả định, không xếp hạng (AIA Alpha 58,4%, Manulife 50,8% thấp hơn), nhưng an toàn nhất khi xấu: đỉnh stress test không vượt trần 75% FYP. ROI hiện là proxy (chi phí / FYP), chưa phải VNB. | Xấu nhất 74,2%; bán nghiêng bảo vệ thuần 75,0% | Trang 6 |
 
 ## Trang 1 — Tóm tắt điều hành
 
 - **Khuyến nghị:** duyệt **Chính sách Đề xuất 2026** ở dạng **thí điểm** (6–12 tháng, ghép cặp với văn phòng đối chứng), chưa ban hành toàn quốc khi chưa có VNB và K2 thật.
-- **Vì sao:** chi trả ngang thị trường để giữ và tuyển người; chi trả **giảm 27,9%** khi K2 từ 85% xuống 65% (cao nhất nhóm); **12,5%** chi trả được giữ lại trả chậm; tổng chi **61,1% FYP** (≈ 733,8 triệu/tháng · 8.806 triệu/năm cho khu vực 1,2 tỷ FYP/tháng) `PROPOSAL` `MODEL_OUTPUT`.
+- **Vì sao:** chi trả ngang thị trường để giữ và tuyển người; chi trả **giảm 27,9%** khi K2 từ 85% xuống 65% (cao nhất nhóm); **12,7%** chi trả được giữ lại trả chậm; tổng chi **61,1% FYP** (≈ 733,8 triệu/tháng · 8.805 triệu/năm cho khu vực 1,2 tỷ FYP/tháng) `PROPOSAL` `MODEL_OUTPUT`.
 - **Đánh đổi đã công bố:** lãnh đạo khu vực của đề xuất nhận **106,0 triệu/tháng — không thấp hơn mức thấp nhất của các hãng**, trong đó 70% override toàn khu vực trả chậm 3 năm theo K2 (ít phí cố định); có các “vách đá” thu nhập (K2 80%, quota) cần làm mượt ở bước 2 (trang 5).
 
 **Khung giả định đang dùng** (đề bài không nêu ngân sách, chỉ tiêu, quy mô) `ASSUMPTION`:
@@ -101,7 +103,7 @@ So mọi hãng ở cùng quy mô: **L1** đại lý 30 triệu FYP/tháng · **L
 | AIA Alpha | 5,4% | 5,4% | Trong trần |
 | Chubb Life | 16,4% | 16,4% | Trong trần |
 | Manulife | 4,5% | 4,5% | Trong trần |
-| Chính sách Đề xuất 2026 | 4,1% | 24,9% | Trong trần |
+| Chính sách Đề xuất 2026 | 4,1% | 24,8% | Trong trần |
 
 Từ 01/01/2027, TT 96/2026 thêm trần **7% phí thực thu** cho hợp đồng **đóng phí một lần** `SOURCE_CLAIM` — mô hình hiện chỉ tính phí định kỳ; sản phẩm đóng phí một lần phải tách riêng.
 
@@ -116,12 +118,12 @@ Từ 01/01/2027, TT 96/2026 thêm trần **7% phí thực thu** cho hợp đồn
 
 | Phương án | Tổng chi / FYP | Năng suất −50% | Kịch bản xấu nhất | Hoa hồng 40% | 40% — xấu nhất | Tiền mặt năm 1 | Trả chậm | Phần cố định |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| AIA Alpha | 58,4% | 54,3% | 58,4% | 79,4% | 88,6% | 97,4% | 2,6% | 3,4% |
-| Chubb Life | 88,1% | 73,4% | 88,1% | 116,2% | 116,2% | 100,0% | 0,0% | 4,3% |
-| Manulife | 50,8% | 44,9% | 51,4% | 74,8% | 75,0% | 95,8% | 4,2% | 7,5% |
-| Chính sách Đề xuất 2026 | 61,1% | 57,4% | 74,2% | 71,2% | 75,0% | 87,5% | 12,5% | 7,7% |
+| AIA Alpha | 58,4% | 54,3% | 58,4% | 79,4% | 88,6% | 95,1% | 4,9% | 3,4% |
+| Chubb Life | 88,1% | 73,4% | 88,1% | 116,2% | 116,2% | 97,3% | 2,7% | 4,3% |
+| Manulife | 50,8% | 45,8% | 50,8% | 74,8% | 74,8% | 95,8% | 4,2% | 7,5% |
+| Chính sách Đề xuất 2026 | 61,1% | 57,4% | 74,2% | 71,1% | 75,0% | 87,3% | 12,7% | 7,7% |
 
-- Khi bán nghiêng bảo vệ thuần (hoa hồng 40%), đề xuất chạm đúng trần 75% ở kịch bản xấu nhất; quỹ thưởng vẫn trả 86% `MODEL_OUTPUT`.
+- Khi bán nghiêng bảo vệ thuần (hoa hồng 40%), đề xuất chạm đúng trần 75% ở kịch bản xấu nhất; quỹ thưởng vẫn trả 72% `MODEL_OUTPUT`.
 - **Giới hạn ROI:** đây là chi phí mô phỏng trên FYP, chưa phải lợi nhuận. Muốn ra ROI thật cần: cơ cấu sản phẩm, biên VNB theo sản phẩm, chi phí vượt định mức (expense overrun) và chi phí vận hành văn phòng — do bộ phận Định phí (Actuarial) cung cấp.
 
 ## Trang 7 — Lộ trình & tham số hiệu chỉnh

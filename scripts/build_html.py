@@ -4,7 +4,9 @@
 - Phương án đề xuất tính trực tiếp trong trình duyệt bằng web/engine.js (kiểm khớp Python: tests/test_web_parity.py).
 - 112 quy tắc + 7 nguồn + kiểm mẫu 14 quy tắc, mỗi mục có link mở đúng trang PDF trên R2.
 Đầu ra: outputs/interactive/W24_Strategy_Lab.html  ·  web/golden.json (lưới golden cho kiểm khớp JS↔Python).
-Dùng:  py -3 scripts/build_html.py
+Dùng:  py -3 scripts/build_html.py [--public] [--report]
+  --report: giao diện "Báo cáo" (DEC-26) → outputs/interactive|public/W24_Bao_Cao.html. CÙNG template, renderer, engine,
+            dữ liệu với bản B; chỉ phủ thêm lớp vỏ web/report/{shell.html,report.css,report.js}.
 """
 from __future__ import annotations
 
@@ -33,6 +35,77 @@ FYC_LEVELS = [3, 5, 8, 10, 15, 20, 25, 35, 45, 55]
 OUT_HTML = REPO / "outputs/interactive/W24_Strategy_Lab.html"
 GOLDEN = REPO / "web/golden.json"
 OUT_PUBLIC = REPO / "outputs/public/W24_Strategy_Lab.html"   # bản công khai (DEC-14): --public
+OUT_REPORT = REPO / "outputs/interactive/W24_Bao_Cao.html"       # giao diện Báo cáo (DEC-26): --report
+OUT_REPORT_PUBLIC = REPO / "outputs/public/W24_Bao_Cao.html"     # --report --public
+CONTENT_VI = REPO / "web/content/vi.json"                        # lớp Editable Content (DEC-26)
+
+
+def check_brief(tpl: str) -> None:
+    """Nguyên văn đề bài trong template phải trùng từng ký tự ANCHOR_SPEC.md §1 (SRC-REQ-001) — sai thì dừng build."""
+    from build_client_package import anchor_brief
+    a = anchor_brief()
+    m = re.search(r'const DE_BAI = "([^"]+)";', tpl)
+    if not m or m.group(1) != a:
+        raise SystemExit("DE_BAI trong web/template.html lệch nguyên văn SRC-REQ-001 (ANCHOR_SPEC.md §1)")
+    if f"“{a}”" not in tpl:
+        raise SystemExit("Câu trích đề bài ở hero lệch nguyên văn SRC-REQ-001")
+
+
+def load_content() -> dict:
+    """vi.json: chữ PO sửa được. Không được chứa nguyên văn đề bài hay số gõ tay (số đi qua {{bind:…}})."""
+    c = json.loads(CONTENT_VI.read_text(encoding="utf-8"))
+    flat = json.dumps(c, ensure_ascii=False)
+    if "Bước 1: Phân tích" in flat:
+        raise SystemExit("vi.json không được chứa nguyên văn đề bài — đề bài chỉ đọc từ ANCHOR_SPEC.md")
+    for s in c["layout"]["sections"]:
+        if s.get("required") and s.get("visible") is False:
+            raise SystemExit(f"vi.json: mục bắt buộc '{s['id']}' không được ẩn")
+    return {k: v for k, v in c.items() if not k.startswith("_")}   # bỏ ghi chú biên tập (_doc) khỏi trang
+
+
+BIND_RE = re.compile(r"\{\{bind:([a-z_.]+)\}\}", re.I)
+RAW_NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)?\s*(?:%|tr\b|triệu|tỷ|đại lý|kịch bản|mốc|hãng|văn bản|tháng)", re.I)
+
+
+def resolve_bind(path: str, data: dict):
+    """Cùng ngữ nghĩa với cbind() trong template: a.b.c; '.length' = số phần tử (list) hoặc số khóa (object)."""
+    v = data
+    for k in path.split("."):
+        if v is None:
+            break
+        v = (len(v) if isinstance(v, (list, dict)) else None) if k == "length" else (v.get(k) if isinstance(v, dict) else None)
+    if v is None:
+        raise SystemExit(f"vi.json: binding không tồn tại trong dữ liệu: {{{{bind:{path}}}}}")
+    return v
+
+
+def validate_content(content: dict, data: dict) -> None:
+    """C9-03: mọi {{bind:…}} phải trỏ tới dữ liệu có thật; chữ PO sửa không được chứa số nghiệp vụ gõ tay."""
+    texts = list(content.get("text", {}).values()) + [x for v in content.get("lists", {}).values() for x in v]
+    for t in texts:
+        for path in BIND_RE.findall(t):
+            resolve_bind(path, data)
+        m = RAW_NUMBER_RE.search(BIND_RE.sub("", t))
+        if m:
+            raise SystemExit(f"vi.json: số gõ tay {m.group(0)!r} trong “{t[:80]}” — dùng {{{{bind:…}}}} trỏ vào dữ liệu")
+
+
+def apply_report_shell(html: str) -> str:
+    """Phủ lớp vỏ Báo cáo lên trang đã dựng (không đổi renderer / dữ liệu)."""
+    shell = (REPO / "web/report/shell.html").read_text(encoding="utf-8")
+    css = (REPO / "web/report/report.css").read_text(encoding="utf-8")
+    js = (REPO / "web/report/report.js").read_text(encoding="utf-8")
+    for old, new in [
+        ("<title>Chiến lược Thu nhập Đại lý 2026</title>", "<title>Phân tích &amp; Đề xuất — Chính sách thu nhập đại lý 2026</title>"),
+        ("</head>", "<style>\n" + css + "</style>\n</head>"),
+        ("<body>\n", "<body>\n" + shell),
+        ('<footer id="foot"></footer>', '<section class="panel" id="p-pilot"></section>\n<section class="panel" id="p-appx"></section>\n<footer id="foot"></footer>'),
+    ]:
+        if html.count(old) != 1:
+            raise SystemExit(f"lớp vỏ Báo cáo: không tìm thấy đúng 1 chỗ chèn {old[:40]!r}")
+        html = html.replace(old, new)
+    i = html.rindex("</body>")
+    return html[:i] + "<script>\n" + js.replace("</", "<\\/") + "</script>\n" + html[i:]
 # Văn bản mật: bản công khai không được chứa dấu vết nào. DEC-21 (2026-11-28): rỗng — 9 PDF như nhau.
 CONFIDENTIAL_TOKENS: tuple = ()
 
@@ -75,9 +148,14 @@ def public_snapshot(snap: dict) -> dict:
 
 def public_glossary(rows: list) -> list:
     """Cùng ánh xạ với web/data-loader.js toGlossary — dòng public đã bỏ trích dẫn mật (scripts/sync_to_supabase.py)."""
-    return [{"abbr": r["abbr"], "english": r["english"], "vietnamese": r["vietnamese"], "company_and_memo": r["company_and_memo"],
-             "market_equivalent": r["market_equivalent"], "note": r["note"], "group": r["term_group"], "companies": r["companies"],
-             "english_status": r["english_status"], "citations": r["citations"]} for r in rows]
+    al = {e["abbr"]: e["aliases"] for e in json.loads((REPO / "knowledge/sources/glossary.json").read_text(encoding="utf-8"))["entries"] if e.get("aliases")}
+    out = [{"abbr": r["abbr"], "english": r["english"], "vietnamese": r["vietnamese"], "company_and_memo": r["company_and_memo"],
+            "market_equivalent": r["market_equivalent"], "note": r["note"], "group": r["term_group"], "companies": r["companies"],
+            "english_status": r["english_status"], "citations": r["citations"]} for r in rows]
+    for e in out:   # tên gọi khác (FT, PT…) không nằm trong schema Supabase — gắn lại từ nguồn duy nhất glossary.json
+        if e["abbr"] in al:
+            e["aliases"] = al[e["abbr"]]
+    return out
 
 
 def params_dict(p: ProposalParams) -> dict:
@@ -184,7 +262,8 @@ def knowledge(manifest: dict) -> dict:
     for line in (REPO / "qa/spot-check-14-rules.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"\|\s*(\d+)\s*\|\s*([A-Z]{3}-[A-Z]{2}-\d{3})\s*\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|", line)
         if m:
-            spot.append({"rule": m.group(2), "where": m.group(3).strip(), "result": m.group(4).strip(), "evidence": m.group(5).strip()})
+            ev = re.sub(r"\s*\(đã mở bằng link R2[^)]*\)", "", m.group(5).strip())   # ghi chú thao tác nội bộ, không phải bằng chứng
+            spot.append({"rule": m.group(2), "where": m.group(3).strip(), "result": m.group(4).strip(), "evidence": ev})
     matrix = []
     for line in (REPO / "outputs/working/strategic-recommendations-and-schemes.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"\|\s*\*\*(\d+)\.\s*(.+?)\*\*\s*(\*\(([^)]*)\)\*)?\s*\|\s*([^|]+)\|\s*\*\*`([A-Z]+)`\*\*\s*\|\s*([^|]+)\|", line)
@@ -267,13 +346,14 @@ def supabase_meta() -> str:
 
 
 def main(argv=None) -> int:
-    public = "--public" in (sys.argv[1:] if argv is None else argv)
+    args = sys.argv[1:] if argv is None else argv
+    public, report = "--public" in args, "--report" in args
     manifest = json.loads((REPO / "infra/evidence-worker/manifest.json").read_text(encoding="utf-8"))
     _fill_repo_pdf_urls(manifest)
     plans = plan_params()
     data = {"generated": "2026-11-27", "k2_range": [K2_RANGE[0], K2_RANGE[-1]], "fyc_levels": FYC_LEVELS,
             "plans": plans, "competitors": competitor_data(), "knowledge": knowledge(manifest),
-            "evidence_base": manifest["base_url"]}
+            "evidence_base": manifest["base_url"], "content": load_content()}
     # Từ điển & mục lục 9 PDF — nguồn duy nhất: knowledge/sources/glossary.json, pdf-bookmarks.json
     # (sinh bởi scripts/build_glossary.py, scripts/build_benefit_matrix.py). PDF chỉ mở được nếu đã có trên kho
     # bằng chứng (manifest); 0046M01/0047M01 chưa tải lên R2 nên chưa có url (DEC-21: không còn coi là mật).
@@ -284,18 +364,22 @@ def main(argv=None) -> int:
                      "url": manifest["files"].get(f["source_id"], {}).get("url"),
                      "bookmarks": [{"t": b["title"], "p": b["page"]} for b in f["bookmarks"]]} for f in bm["files"]]
     g = golden(plans)
-    if not public:   # bản công khai không ghi đè golden của repo
+    if not public and not report:   # bản công khai / bản Báo cáo không ghi đè golden của repo
         GOLDEN.write_text(json.dumps(g, ensure_ascii=False) + "\n", encoding="utf-8")
     tpl = (REPO / "web/template.html").read_text(encoding="utf-8")
+    check_brief(tpl)
     snap_path = REPO / "web/data/snapshot.json"
     snap_obj = json.loads(snap_path.read_text(encoding="utf-8")) if snap_path.exists() else None
     if public:
         if snap_obj is None:
             raise SystemExit("--public cần web/data/snapshot.json (chạy scripts/sync_to_supabase.py --dry-run)")
-        snap_obj = public_snapshot(snap_obj)
+        import release_sanitize as RS
+        snap_obj = RS.release_snapshot(public_snapshot(snap_obj))
         data = _scrub(data)
         data["glossary"] = public_glossary(snap_obj["tables"]["glossary_terms"])
         data["public_build"] = True
+        # C9-04: dòng registry nội bộ (đề bài dự án, đối tượng/ngày hiệu lực nội bộ) không thuộc bản phát hành
+        data["knowledge"]["sources"] = [s for s in data["knowledge"]["sources"] if s.get("confidentiality") != "Internal"]
         # Chữ tĩnh trong template (không phải dữ liệu): thay TRƯỚC khi nhúng dữ liệu, để bước quét vẫn bắt được rò rỉ thật.
     # Tóm tắt nhanh 2 góc nhìn — cùng nguồn với outputs/interview/00_Executive_Summary_Keo_Thom.md; bản công khai dùng snapshot đã lọc
     if snap_obj is not None:
@@ -307,6 +391,15 @@ def main(argv=None) -> int:
         import build_two_lens as TL
         tl = json.loads(tl_path.read_text(encoding="utf-8"))
         data["two_lens"] = TL.public_view(tl) if data.get("public_build") else tl
+    # Trang đầu "Decision Brief" (Concept A, PO duyệt 2026-11-28): CÙNG nguồn số với Package A (scripts/build_client_package.py)
+    cp_path = REPO / "outputs/client/client_numbers.json"
+    if cp_path.exists():
+        cd = json.loads(cp_path.read_text(encoding="utf-8"))["data"]
+        data["client"] = {k: cd[k] for k in ("contexts", "grid", "pilot_conditions", "bench_ref", "payout_drop", "pool_scale_worst_fyc40", "hy_ft_cliff")}
+        data["client"]["scenarios"] = {k: {"name": v["name"], "mix": v["mix"], "stats": v["stats"]} for k, v in cd["scenarios"].items()}
+        # Codex LC2-01: nhúng Package A để HTML tự chứa (gửi riêng 1 file vẫn đọc được thí điểm, giới hạn, tóm tắt)
+        data["client"]["docs"] = {f.name: f.read_text(encoding="utf-8") for f in sorted((REPO / "outputs/client").glob("0[1-7]_*.md"))}
+    validate_content(data["content"], data)
     engine = (REPO / "web/engine.js").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = tpl.replace("/*__ENGINE_JS__*/", engine).replace("/*__DATA_JSON__*/null", payload)
@@ -316,7 +409,12 @@ def main(argv=None) -> int:
     snap = json.dumps(snap_obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") if snap_obj is not None else "null"
     html = html.replace("/*__DATA_LOADER__*/", loader).replace("/*__LOCAL_SNAPSHOT__*/null", snap)
     html = html.replace("<!--__SUPABASE_META__-->", supabase_meta())
-    out = OUT_PUBLIC if public else OUT_HTML
+    if report:
+        html = apply_report_shell(html)
+    if public:   # bản phát hành: bỏ thật comment HTML/CSS/JS (chứa ghi chú quy trình nội bộ) — không chỉ ẩn bằng CSS
+        import release_sanitize as RS
+        html = RS.sanitize_html(html)
+    out = (OUT_REPORT_PUBLIC if public else OUT_REPORT) if report else (OUT_PUBLIC if public else OUT_HTML)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     extra = f", restricted rows removed: {sum(snap_obj['meta']['restricted_rows_removed'].values())}" if public else ""

@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "lang": "vi",
+  "_doc": "Lớp Editable Content (DEC-26). PO được sửa chữ ở đây (sau này qua Editor). KHÔNG đặt ở đây: nguyên văn đề bài (đọc từ ANCHOR_SPEC.md §1), số liệu nghiệp vụ (dùng {{bind:...}} trỏ vào dữ liệu engine), mã dẫn chứng [văn bản : trang], công thức. Mục có required=true không được ẩn (Anchor, giới hạn nghiệp vụ bắt buộc). Chữ nằm trong renderer của các trang Phụ lục chưa tách ra file này (giai đoạn sau).",
+  "layout": {
+    "sections": [
+      {
+        "id": "exec",
+        "panel": "p-exec",
+        "nav": "Tổng quan",
+        "visible": true,
+        "required": true
+      },
+      {
+        "id": "t1",
+        "panel": "p-t1",
+        "nav": "So sánh",
+        "visible": true,
+        "required": true
+      },
+      {
+        "id": "t2",
+        "panel": "p-t2",
+        "nav": "Phát hiện",
+        "visible": true,
+        "required": true
+      },
+      {
+        "id": "lens",
+        "panel": "p-lens",
+        "nav": "Hai góc nhìn",
+        "visible": true,
+        "required": false
+      },
+      {
+        "id": "t3",
+        "panel": "p-t3",
+        "nav": "Đề xuất",
+        "visible": true,
+        "required": true
+      },
+      {
+        "id": "pilot",
+        "panel": "p-pilot",
+        "nav": "Thí điểm",
+        "visible": true,
+        "required": true
+      }
+    ]
+  },
+  "lists": {
+    "objectives": [
+      "Tăng doanh số (FYP, số đại lý hoạt động)",
+      "Nâng chất lượng kinh doanh (duy trì hợp đồng, hành vi bán)",
+      "Hiệu quả chi phí — lợi nhuận tăng thêm so với chi phí thu nhập kênh (ROI thật, cần dữ liệu thí điểm)"
+    ],
+    "approach": [
+      "So sánh cơ chế thu nhập AIA Alpha, Chubb Life, Manulife trên {{bind:pdfs.length}} văn bản gốc, dẫn [mã văn bản : trang]",
+      "Chuẩn hóa theo các mốc quy mô từ đại lý tới lãnh đạo khu vực và {{bind:client.scenarios.length}} kịch bản năng suất giả định; chi phí là mô phỏng, không xếp hạng",
+      "Đề xuất theo bối cảnh doanh nghiệp, kèm điều kiện thí điểm để đo doanh số, chất lượng và ROI thật"
+    ]
+  },
+  "text": {
+    "brand_name": "Thao Nguyen",
+    "brand_mark": "TJ",
+    "nav_appendix": "Phụ lục",
+    "nav_report": "← Báo cáo",
+    "nav_contact": "Liên hệ ngay",
+    "aria_theme": "Chuyển giao diện Sáng / Tối",
+    "aria_menu": "Mở mục lục",
+    "hero_badge": "Phân tích & Đề xuất",
+    "layer1_title": "① NGUYÊN VĂN ĐỀ BÀI",
+    "layer1_sub": "yêu cầu của chị Nhi · trích nguyên văn, không chỉnh sửa",
+    "layer2_title": "② MỤC TIÊU KINH DOANH",
+    "layer2_sub": "diễn giải của nhóm tư vấn",
+    "layer3_title": "③ CÁCH CHÚNG TÔI LÀM",
+    "layer3_sub": "đề xuất của nhóm tư vấn",
+    "sec_exec_eye": "01 · CÂU HỎI & CÂU TRẢ LỜI",
+    "sec_t1_eye": "02 · BẰNG CHỨNG",
+    "sec_t1_read": "Cách đọc: mỗi số dẫn [mã văn bản : trang] — bấm để mở đúng trang PDF ở ngăn bên phải. Bảng xếp theo tên hãng, không xếp hạng.",
+    "sec_t2_eye": "03 · PHÁT HIỆN",
+    "sec_t2_read": "Cách đọc: chi phí là mô phỏng, không phải ROI. Độ nhạy theo K2 là độ nhạy chi phí, không phải bằng chứng chất lượng.",
+    "sec_lens_eye": "04 · HAI GÓC NHÌN",
+    "sec_lens_read": "Cách đọc: cùng một chính sách, nhìn từ phía người bán (thu nhập có đủ sống không) và phía doanh nghiệp (chi phí, rủi ro).",
+    "sec_t3_eye": "05 · ĐỀ XUẤT",
+    "sec_t3_read": "Cách đọc: Chính sách Đề xuất 2026 là PROPOSAL — chưa ban hành; pháp lý giữ CONDITIONAL đến khi đối chiếu văn bản hợp nhất.",
+    "sec_pilot_eye": "06 · THÍ ĐIỂM & BƯỚC TIẾP",
+    "pilot_title": "Đo doanh số, chất lượng và ROI thật bằng thí điểm",
+    "pilot_lede": "Mô phỏng không thay được số thật. Chỉ vào thí điểm khi đủ {{bind:client.pilot_conditions.length}} điều kiện dưới đây; tiêu chí thành công và ngưỡng dừng nằm trong tài liệu thí điểm.",
+    "pilot_doc_btn": "Đọc đề xuất thí điểm (Package A 06)",
+    "pilot_lim_btn": "Giới hạn & dữ liệu cần thêm (Package A 07)",
+    "appx_eye": "PHỤ LỤC",
+    "appx_title": "Tra cứu, phương pháp và công cụ phân tích sâu",
+    "appx_lede": "Phần nghiên cứu kỹ thuật nằm ở đây. Giới hạn trọng yếu vẫn hiện ngay cạnh số liệu trong Báo cáo.",
+    "drawer_close": "Đóng",
+    "footer_note": "Tài liệu gốc thuộc quyền của các công ty phát hành; trang này dùng cho mục đích phân tích, không phải tài liệu chính thức của AIA, Chubb Life hay Manulife.",
+    "appx_index": "Mục lục Phụ lục",
+    "appx_guide": "Hướng dẫn đọc báo cáo",
+    "appx_d_guide": "Thứ tự đọc, cách dùng bộ chọn, cách mở bằng chứng và đọc nhãn.",
+    "appx_d_glossary": "Thuật ngữ (FYP, FYC, K2…) và mục lục từng văn bản gốc.",
+    "appx_d_answer": "Trả lời từng vế của đề bài, kèm giả định đang dùng.",
+    "appx_d_overview": "Mô hình 1 vùng (quy mô ghi trên trang): các phương án tiền thân của Chính sách Đề xuất.",
+    "appx_d_package": "Thu nhập theo từng cấp của các phương án tiền thân.",
+    "appx_d_learn": "Cơ chế nên áp dụng, điều chỉnh hoặc tránh — theo cơ chế, không theo hãng.",
+    "appx_d_money": "Thu nhập từng vai trò và cấu trúc chi phí theo K2.",
+    "appx_d_rubric": "Điểm thiết kế theo thang chấm 5 trụ — chỉ để nghiên cứu, không xếp hạng.",
+    "appx_d_evidence": "Thư viện quy tắc, mỗi quy tắc dẫn [mã văn bản : trang].",
+    "appx_d_method": "Cách tính, công thức và giả định của mô hình.",
+    "appx_d_tune": "Tự kéo thông số để thấy đánh đổi chi phí và thu nhập.",
+    "demo_notice": "Mô phỏng trên các kịch bản định sẵn (bối cảnh doanh nghiệp × kịch bản năng suất × cơ cấu sản phẩm; vùng × cơ sở năng suất) — không phải công cụ tính toán tùy ý. Số liệu là kết quả mô phỏng, không phải kết quả thực tế. Bản demo không gồm công cụ nghiên cứu, thư viện quy tắc chính sách và tài liệu bàn giao.",
+    "demo_guide_1": "Đây là bản demo công khai của báo cáo phân tích chính sách thu nhập đại lý. Mọi con số đã được tính sẵn cho các kịch bản định sẵn; bạn chọn kịch bản, trang hiển thị kết quả tương ứng.",
+    "demo_guide_2": "Bắt đầu ở phần Tổng quan: chọn bối cảnh doanh nghiệp, kịch bản năng suất và cơ cấu sản phẩm. Nhãn trên mỗi thẻ cho biết thẻ đó đổi theo lựa chọn nào hay là giả định cố định.",
+    "demo_guide_3": "Chạm hoặc rê chuột vào chữ gạch chân chấm để xem giải thích thuật ngữ. Nút Về mặc định đưa mọi lựa chọn về ban đầu; Esc thoát chế độ trình bày.",
+    "demo_guide_4": "Mô phỏng không thay số thật: tác động doanh số, chất lượng kinh doanh và ROI thật cần thí điểm có văn phòng đối chứng."
+  }
+}

@@ -1,0 +1,227 @@
+/* W24 · Giao diện "Báo cáo" (DEC-26, phương án C).
+   Chạy SAU script chính của template (cùng renderer, engine, dữ liệu, tự kiểm 60 ca). File này chỉ đổi điều hướng:
+   - Báo cáo = 1 trang cuộn gồm các mục trong DATA.content.layout (thứ tự, tên, ẩn/hiện; mục required không ẩn được).
+   - Phụ lục = các trang tra cứu / phân tích sâu sẵn có của bản B (mỗi lần 1 trang, có thanh chọn phụ).
+   - Ngăn kéo: Package A và PDF dẫn chứng mở bên phải, đóng lại vẫn ở chỗ cũ.
+   Giữ nguyên id p-* và hash #exec/#t1/#t2/#t3/#lens/#glossary… để link cũ và probe cũ vẫn chạy. */
+(function () {
+  "use strict";
+  const C = DATA.content || {};
+  const T = k => ctext(k);
+  const LAYOUT = ((C.layout || {}).sections || []).filter(s => s.required || s.visible !== false);
+  const MAIN = LAYOUT.map(s => s.id), MAINP = LAYOUT.map(s => s.panel);
+  const APPX = TABS.filter(t => !MAIN.includes(t[0]));   // trang Phụ lục = mọi trang bản B không nằm trong Báo cáo
+  document.body.classList.add("report");
+
+  /* ---------- chữ có khóa data-i18n (Editable Content) ---------- */
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", T(el.dataset.i18nAria)); });
+  document.title = T("brand_mark") + " · " + T("hero_badge") + " — W24";
+
+  /* ---------- dựng khối mục theo layout (eyebrow + cách đọc + panel sẵn có) ---------- */
+  const wrap = $("p-exec").parentNode, mark = document.createElement("div");
+  mark.id = "rMainEnd"; $("p-exec").before(mark);
+  const sub = document.createElement("div"); sub.className = "rsub"; sub.id = "rsub"; sub.setAttribute("role", "navigation"); sub.setAttribute("aria-label", T("nav_appendix"));
+  LAYOUT.forEach(s => {
+    const blk = document.createElement("div"); blk.className = "rblock"; blk.id = "sec-" + s.id; blk.dataset.sec = s.id;
+    const has = k => ((C.text || {})[k] != null);
+    if (s.id !== "exec") blk.innerHTML = `<div class="rhead"><span class="reye">${esc(T("sec_" + s.id + "_eye"))}</span>${has("sec_" + s.id + "_read") ? `<p class="rread">${esc(T("sec_" + s.id + "_read"))}</p>` : ""}</div>`;
+    blk.append($(s.panel)); mark.before(blk);
+  });
+  mark.before(sub);
+
+  /* ---------- header: mục lục, menu điện thoại ---------- */
+  const navHtml = LAYOUT.map(s => `<a href="#${s.id}" data-sec="${s.id}">${esc(s.nav)}</a>`).join("");
+  $("rnav").innerHTML = navHtml; $("rmenu").innerHTML = navHtml;
+  const rtop = $("rtop");
+  const setMenu = open => { rtop.classList.toggle("open", open); $("rMenuBtn").setAttribute("aria-expanded", open); };
+  $("rMenuBtn").onclick = () => setMenu(!rtop.classList.contains("open"));
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && rtop.classList.contains("open")) { setMenu(false); $("rMenuBtn").focus(); } });
+  const markNav = id => document.querySelectorAll("#rnav a,#rmenu a").forEach(a => a.dataset.sec === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+
+  /* ---------- Liên hệ (Zalo): chỉ có ở bản xem trước cục bộ; repo / bản public không chứa URL (DEC-26) ---------- */
+  const site = window.W24_SITE || {};
+  if (site.zaloUrl && /^https:\/\/zalo\.me\/[\w-]+$/.test(site.zaloUrl)) { $("rContact").href = site.zaloUrl; $("rContact").hidden = false; }
+
+  /* ---------- Sáng / Tối (lưu lựa chọn; mặc định tối như W17) ---------- */
+  const root = document.documentElement, KEY = "w24_report_theme";
+  let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  root.dataset.theme = saved === "light" || saved === "dark" ? saved : "dark";
+  $("rTheme").setAttribute("aria-pressed", root.dataset.theme === "dark");
+  $("rTheme").onclick = () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    $("rTheme").setAttribute("aria-pressed", root.dataset.theme === "dark");
+    try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {}
+  };
+
+  /* ---------- Thí điểm (dữ liệu: DATA.client.pilot_conditions, tài liệu: Package A 06/07) ---------- */
+  function renderPilot() {
+    const cl = DATA.client || {}, conds = cl.pilot_conditions || [];
+    $("p-pilot").innerHTML = `<h2>${esc(T("pilot_title"))}</h2><p class="lede">${esc(T("pilot_lede"))}</p>
+      <ol class="rsteps">${conds.map(c => `<li>${esc(c)} <span class="badge">chưa có</span></li>`).join("")}</ol>
+      <div class="rbtns"><button type="button" class="rbtn pri" data-pdoc="06_Pilot_Proposal.md">${esc(T("pilot_doc_btn"))}</button>
+      <button type="button" class="rbtn" data-pdoc="07_Limitations_and_Required_Data.md">${esc(T("pilot_lim_btn"))}</button></div>`;
+  }
+
+  /* ---------- Ngăn kéo tài liệu (Package A) ---------- */
+  let lastFocus = null;
+  function openDoc(f, fromHistory) {
+    const md = ((DATA.client || {}).docs || {})[f];
+    $("rdTitle").textContent = "Package A · " + f;
+    $("rdBody").innerHTML = md ? mdLite(md) : '<p class="muted">Không có nội dung.</p>';
+    lastFocus = document.activeElement; $("rdrawer").hidden = false; $("rdBody").scrollTop = 0; $("rdClose").focus();
+    if (!fromHistory) { navSnap(); try { history.pushState({w24: 1, tab: state.tab, y: Math.round(window.scrollY), drawer: 1, doc: f}, ""); } catch (e) {} }
+  }
+  function hideDoc() { $("rdrawer").hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll: true}); }
+  function closeDoc() { if (history.state && history.state.drawer) history.back(); else hideDoc(); }   // Back sẽ ẩn qua popstate
+  $("rdClose").onclick = closeDoc;
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("rdrawer").hidden) closeDoc(); });
+  /* Nút Package A trên trang Tổng quan mở trong ngăn kéo thay vì chèn giữa trang (không có thanh dính nào che nút Đóng) */
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest && ev.target.closest("[data-doc],[data-pdoc]");
+    if (!b || !document.body.classList.contains("report")) return;
+    ev.preventDefault(); ev.stopImmediatePropagation(); openDoc(b.dataset.doc || b.dataset.pdoc);
+  }, true);
+  /* Nút "Đọc theo mạch đề bài" / Trả lời đề bài: điều hướng của Báo cáo (ghi lịch sử, cuộn tới mục) */
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest && ev.target.closest("[data-go]");
+    if (!b || !b.closest("#p-exec,#p-answer")) return;
+    ev.preventDefault(); ev.stopImmediatePropagation(); go(b.dataset.go);
+  }, true);
+
+  /* ---------- Phụ lục: mục lục thẻ + thanh chọn phụ ---------- */
+  function renderAppx() {
+    $("p-appx").innerHTML = `<span class="reye">${esc(T("appx_eye"))}</span><h2>${esc(T("appx_title"))}</h2><p class="lede">${esc(T("appx_lede"))}</p>
+      <div class="rgrid">${APPX.map(t => `<button type="button" data-appx="${t[0]}"><b>${esc(t[1])}</b>${(C.text || {})["appx_d_" + t[0]] != null ? `<span>${esc(T("appx_d_" + t[0]))}</span>` : ""}<i>Mở →</i></button>`).join("")}
+      <button type="button" data-guide="1"><b>${esc(T("appx_guide"))}</b><span>${esc(T("appx_d_guide"))}</span><i>Mở →</i></button></div>`;
+    sub.innerHTML = `<button type="button" data-back="1">${esc(T("nav_report"))}</button><button type="button" data-appx="appx">${esc(T("appx_index"))}</button>` +
+      APPX.map(t => `<button type="button" data-appx="${t[0]}">${esc(t[1])}</button>`).join("");
+  }
+  document.addEventListener("click", ev => {
+    const a = ev.target.closest && ev.target.closest("[data-appx],[data-back],[data-guide]");
+    if (!a || !a.closest("#p-appx,#rsub")) return;
+    if (a.dataset.guide) { openGuide(); return; }
+    go(a.dataset.back ? (shownMain || "exec") : a.dataset.appx);
+  });
+  $("rAppx").onclick = () => go(document.body.classList.contains("appx") ? (shownMain || "exec") : "appx");
+
+  /* ---------- Điều hướng: thay showTab của bản B (giữ bản gốc cho trang Phụ lục) ---------- */
+  const origShow = showTab;
+  let shown = null, shownMain = null, spyLock = 0;
+  const hdrH = () => $("rtop").offsetHeight;
+  function scrollToSec(id, smooth) {
+    const el = $("sec-" + id), first = document.querySelector(".rblock");
+    const y = el && el !== first ? el.getBoundingClientRect().top + window.scrollY - hdrH() - 8 : 0;
+    spyLock = Date.now() + 900;
+    window.scrollTo({top: Math.max(0, y), behavior: smooth ? "smooth" : "auto"});
+  }
+  showTab = function () {
+    const id = state.tab;
+    const appx = !MAIN.includes(id);
+    document.body.classList.toggle("appx", appx);
+    $("rAppx").setAttribute("aria-pressed", appx);
+    if (!appx) {
+      document.querySelectorAll("section.panel").forEach(sec => sec.classList.toggle("on", MAINP.includes(sec.id)));
+      $("hero").hidden = true; $("planCtl").hidden = true;
+      markNav(id);
+      if (shown !== id) { const want = id, smooth = navSmooth && !appxWas; navSmooth = false; shown = shownMain = id; appxWas = false;
+        setTimeout(() => { Object.values(FOLD_PANELS).forEach(post); if (!NAV.restoring) scrollToSec(want, smooth); }, 0); }
+      return;
+    }
+    appxWas = true; markNav(null);
+    if (id === "appx") {
+      document.querySelectorAll("section.panel").forEach(sec => sec.classList.toggle("on", sec.id === "p-appx"));
+      $("hero").hidden = true; $("planCtl").hidden = true;
+    } else { origShow(); }
+    sub.querySelectorAll("[data-appx]").forEach(b => b.dataset.appx === id ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    if (shown !== id) { shown = id; if (!NAV.restoring) setTimeout(() => window.scrollTo(0, 0), 0); }
+  };
+  let appxWas = false, navSmooth = false;
+  const HASH_ALIAS = {"phu-luc": "appx", "pilot": "pilot"};
+  function syncSpy() {   // mục có đường 40% màn hình đi qua = mục đang đọc
+    if (document.body.classList.contains("appx")) return;
+    const line = window.innerHeight * 0.4;
+    const blk = [...document.querySelectorAll(".rblock")].find(b => { const q = b.getBoundingClientRect(); return q.top <= line && q.bottom > line; });
+    if (blk) { const id = blk.dataset.sec; state.tab = id; shown = shownMain = id; markNav(id); }
+  }
+  /* Điều hướng Báo cáo dùng chung cơ chế lịch sử của template (navGo / NAV) */
+  function go(id) {
+    setMenu(false);
+    shown = null; navSmooth = true;
+    navGo(id, "#" + (id === "appx" ? "phu-luc" : id));
+  }
+  NAV.arrive = id => { if (!NAV.restoring) return; if (MAIN.includes(id)) scrollToSec(id, false); else window.scrollTo(0, 0); };   // điều hướng thường: showTab đã cuộn
+  NAV.afterRestore = () => syncSpy();
+  window.addEventListener("popstate", ev => {
+    const s = ev.state || {};
+    if (s.drawer) { if ($("rdrawer").hidden) openDoc(s.doc, true); }
+    else if (!$("rdrawer").hidden) hideDoc();
+  });
+  document.addEventListener("click", ev => {
+    const a = ev.target.closest && ev.target.closest("a[data-sec]");
+    if (!a) return;
+    ev.preventDefault(); go(a.dataset.sec);
+  });
+  window.addEventListener("hashchange", () => {   // các hash riêng của bản Báo cáo; hash của bản B do listener gốc xử lý
+    const k = HASH_ALIAS[location.hash.slice(1)];
+    if (k && k !== state.tab) { state.tab = k; showTab(); }
+  });
+
+  /* ---------- Scrollspy: mục đang đọc sáng trên mục lục (không ghi vào lịch sử trình duyệt) ---------- */
+  const spy = new IntersectionObserver(es => {
+    if (document.body.classList.contains("appx") || Date.now() < spyLock || NAV.restoring) return;
+    es.forEach(e => { if (e.isIntersecting) { const id = e.target.dataset.sec; state.tab = id; shown = shownMain = id; markNav(id); } });
+  }, {rootMargin: "-40% 0px -55% 0px"});
+  document.querySelectorAll(".rblock").forEach(b => spy.observe(b));
+
+  /* ---------- Mở chi tiết dần: trong Báo cáo, bảng cao hơn ~1 màn hình được gập (giữ trạng thái mở khi vẽ lại) ---------- */
+  const FOLD_OPEN = new Set();
+  function fold(panelId) {
+    const P = $(panelId); if (!P || !P.classList.contains("on") || document.body.classList.contains("appx")) return;
+    const lim = Math.max(720, window.innerHeight * 0.95);
+    [...P.querySelectorAll(".tbl-wrap")].forEach((el, i) => {
+      if (el.closest("details") || el.offsetHeight <= lim) return;
+      let h = el.previousElementSibling; while (h && !/^H[2-4]$/.test(h.tagName)) h = h.previousElementSibling;
+      const key = panelId + ":" + i, rows = el.querySelectorAll("tbody tr").length;
+      const d = document.createElement("details"); d.className = "rfold"; d.open = FOLD_OPEN.has(key);
+      d.innerHTML = `<summary>${esc(h ? h.textContent.trim() : "Bảng chi tiết")} — mở bảng chi tiết${rows ? " (" + rows + " dòng)" : ""}</summary>`;
+      d.ontoggle = () => { d.open ? FOLD_OPEN.add(key) : FOLD_OPEN.delete(key); };
+      el.before(d); d.append(el);
+      const f = document.createElement("p"); f.className = "dfoot";
+      f.innerHTML = '<button type="button" class="rbtn">▲ Thu gọn bảng</button>';
+      f.firstChild.onclick = () => { d.open = false; const s = d.querySelector("summary"); window.scrollTo({top: s.getBoundingClientRect().top + window.scrollY - hdrH() - 12, behavior: "instant"}); };
+      d.append(f);
+    });
+  }
+  /* Sau mỗi lần vẽ: bỏ số thứ tự trang của bản B ở tiêu đề ("2 · …") vì Báo cáo đã có nhãn mục; gập bảng dài
+     (trang So sánh là bằng chứng chính — không gập, chỉ đóng sẵn 6 dòng quyền lợi). */
+  function post(pid) {
+    const h = document.querySelector("#" + pid + " > h2");
+    if (h && /^\d+\s·\s/.test(h.textContent)) h.textContent = h.textContent.replace(/^\d+\s·\s/, "");
+    if (pid !== "p-t1") fold(pid);
+  }
+  const FOLD_PANELS = {renderT1: "p-t1", renderT2: "p-t2", renderLens: "p-lens", renderT3: "p-t3"};
+  Object.entries(FOLD_PANELS).forEach(([fn, pid]) => {
+    const orig = window[fn]; if (typeof orig !== "function") return;   // eslint-disable-line
+    window[fn] = function () { orig.apply(this, arguments); post(pid); };
+  });
+
+  /* ---------- Trang Tổng quan: badge + nhấn gradient cho câu hỏi (chữ từ vi.json / renderer bản B) ---------- */
+  function decorateExec() {
+    const eye = document.querySelector("#p-exec .xeye"); if (eye) eye.textContent = T("hero_badge");
+    const h = document.querySelector("#p-exec h2.xh"), key = "tăng doanh số, giữ chất lượng";
+    if (h && !h.querySelector("em") && h.textContent.includes(key)) h.innerHTML = esc(h.textContent).replace(key, "<em>" + key + "</em>");
+  }
+  const origExec = renderExec;
+  renderExec = function () { origExec(); decorateExec(); };
+
+  /* ---------- khởi động ---------- */
+  if (state.t1Open === "M2") { state.t1Open = ""; renderT1(); }
+  renderPilot(); renderAppx(); decorateExec();
+  document.querySelectorAll(".rhead, #p-pilot").forEach(el => glossify(el));
+  const h0 = location.hash.slice(1);
+  if (HASH_ALIAS[h0]) state.tab = HASH_ALIAS[h0];
+  shown = null; showTab();
+  Object.values(FOLD_PANELS).forEach(post);
+  setTimeout(() => navSnap(), 0);   // mục lịch sử đầu tiên mang {tab, y} của bản Báo cáo
+})();

@@ -19,11 +19,14 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 DEFAULT = REPO / "outputs/public/W24_Strategy_Lab.html"
-ALLOWED_FILES = {"W24_Strategy_Lab.html"}
+DEFAULTS = [DEFAULT, REPO / "outputs/public/W24_Bao_Cao.html"]   # bản B + giao diện Báo cáo (DEC-26)
+ALLOWED_FILES = {"W24_Strategy_Lab.html", "W24_Bao_Cao.html"}
 CONFIDENTIAL: list = []   # DEC-21 (2026-11-28): 9 PDF như nhau — không còn văn bản mật; thêm mã vào đây nếu có
 SECRET_PATTERNS = [r"sb_secret_[A-Za-z0-9_\-]+", r"SUPABASE_SERVICE_KEY", r"service_role\s*[\"']?\s*[:=]", r"(?m)^\s*SUPABASE_[A-Z_]+=\S+"]
 LOCAL_PATTERNS = [r"[A-Za-z]:\\\\?Users\\\\", r"[A-Za-z]:/Users/", r"file:///", r"/home/\w+/", r"%PDF-",
-                  r"[A-Za-z0-9._%+-]+@gmail\.com"]
+                  r"(?<![A-Za-z])[A-Za-z]:(?:\\\\|\\|/)(?:[A-Za-z0-9_.-]+(?:\\\\|\\|/))+",   # mọi đường dẫn ổ đĩa Windows (C:\…, D:/…)
+                  r"[A-Za-z0-9._%+-]+@gmail\.com",
+                  r"zalo\.me/"]   # DEC-26: mọi link Zalo chỉ ở bản xem trước cục bộ cho tới khi TJ duyệt công khai
 
 
 def _jwt_service_roles(text: str) -> list:
@@ -57,6 +60,13 @@ def scan(path: Path) -> list[str]:
         found = re.findall(pat, html)
         if found:
             errors.append(f"khớp mẫu cấm {pat!r}: {found[:3]}")
+    import release_sanitize as RS
+    for pat in RS.internal_traces(html):
+        errors.append(f"còn dấu vết quy trình nội bộ {pat!r}: {re.findall(pat, html)[:3]}")
+    if "<!--" in html:
+        errors.append("còn comment HTML trong bản phát hành")
+    if RS.sanitize_html(html) != html:   # C9-04: bộ lọc chạy lại mà còn đổi được gì nghĩa là còn comment CSS/JS
+        errors.append("còn comment CSS/JS (bộ lọc phát hành chưa chạy hoặc chạy chưa hết)")
     if _jwt_service_roles(html):
         errors.append("có JWT role=service_role")
     snap = embedded_snapshot(html)
@@ -80,7 +90,13 @@ def scan(path: Path) -> list[str]:
 
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    path = Path(argv[0]) if argv else DEFAULT
+    if not argv:   # mặc định: BẮT BUỘC đủ cả hai bản công khai (C9-04: thiếu một bản là FAIL)
+        missing = [p for p in DEFAULTS if not p.is_file()]
+        if missing:
+            print("FAIL: thiếu bản công khai " + ", ".join(p.name for p in missing))
+            return 1
+        return max(main([str(p)]) for p in DEFAULTS)
+    path = Path(argv[0])
     if not path.is_file():
         print(f"FAIL: không có {path}")
         return 1

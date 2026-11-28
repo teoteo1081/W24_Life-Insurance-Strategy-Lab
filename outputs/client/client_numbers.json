@@ -1,0 +1,1139 @@
+{
+ "headline": {
+  "cost_pct.HIGH.AIA": 61.6,
+  "cost_pct.HIGH.Chubb": 91.5,
+  "cost_pct.HIGH.Manulife": 57.2,
+  "cost_pct.HIGH.Hybrid": 68.5,
+  "cost_pct.BASE.AIA": 56.8,
+  "cost_pct.BASE.Chubb": 70.1,
+  "cost_pct.BASE.Manulife": 45.0,
+  "cost_pct.BASE.Hybrid": 62.1,
+  "cost_pct.CONS.AIA": 56.1,
+  "cost_pct.CONS.Chubb": 65.5,
+  "cost_pct.CONS.Manulife": 39.3,
+  "cost_pct.CONS.Hybrid": 55.0,
+  "pool_scale_worst_fyc40_pct": 72.0
+ },
+ "data": {
+  "k2": 85.0,
+  "scenarios": {
+   "HIGH": {
+    "name": "High — văn phòng chuyên nghiệp năng suất cao (mô hình W24 hiện hành)",
+    "mix": [
+     [
+      7,
+      0.0
+     ],
+     [
+      13,
+      10.0
+     ],
+     [
+      15,
+      20.0
+     ],
+     [
+      10,
+      77.0
+     ]
+    ],
+    "stats": {
+     "agents": 45,
+     "active": 38,
+     "active_ratio": 84.44444444444444,
+     "org_fyp_m": 1200.0,
+     "fyp_per_active": 31.57894736842105
+    },
+    "schemes": {
+     "AIA": {
+      "cost_pct": 61.636,
+      "fixed_share": 3.2448569018106297,
+      "cash_share": 92.36079563891231,
+      "art52_pct": 8.676,
+      "cost_per_persisted_pct": 72.51294117647059,
+      "total_y": 8875.584,
+      "cash_y": 8197.56,
+      "fixed_y": 288.0,
+      "fyp_y": 14400.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 1635.8400000000001,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 3.0,
+       "20.0": 6.288,
+       "77.0": 33.0792
+      }
+     },
+     "Chubb": {
+      "cost_pct": 91.52175,
+      "fixed_share": 4.097386686771178,
+      "cash_share": 97.37767252046645,
+      "art52_pct": 19.82175,
+      "cost_per_persisted_pct": 107.67264705882353,
+      "total_y": 13179.132,
+      "cash_y": 12833.532,
+      "fixed_y": 540.0,
+      "fyp_y": 14400.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 1166.4,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 3.3510000000000004,
+       "20.0": 8.34,
+       "77.0": 42.9198
+      }
+     },
+     "Manulife": {
+      "cost_pct": 57.22286458333333,
+      "fixed_share": 6.6261392089955296,
+      "cash_share": 96.28180751611708,
+      "art52_pct": 10.908333333333335,
+      "cost_per_persisted_pct": 67.32101715686275,
+      "total_y": 8240.0925,
+      "cash_y": 7933.71,
+      "fixed_y": 546.0,
+      "fyp_y": 14400.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 1260.8925,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 3.0,
+       "20.0": 6.8999999999999995,
+       "77.0": 34.839999999999996
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 68.49909583333333,
+      "fixed_share": 10.505004841000638,
+      "cash_share": 88.46914017457934,
+      "art52_pct": 11.480062500000006,
+      "cost_per_persisted_pct": 80.58717156862745,
+      "total_y": 9863.8698,
+      "cash_y": 8726.4808,
+      "fixed_y": 1036.2,
+      "fyp_y": 14400.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 1272.36,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 3.0,
+       "20.0": 6.82575,
+       "77.0": 35.63745
+      }
+     }
+    }
+   },
+   "BASE": {
+    "name": "Base — giả định tổng hợp",
+    "mix": [
+     [
+      18,
+      0.0
+     ],
+     [
+      14,
+      7.0
+     ],
+     [
+      10,
+      17.0
+     ],
+     [
+      3,
+      45.0
+     ]
+    ],
+    "stats": {
+     "agents": 45,
+     "active": 27,
+     "active_ratio": 60.0,
+     "org_fyp_m": 403.0,
+     "fyp_per_active": 14.925925925925926
+    },
+    "schemes": {
+     "AIA": {
+      "cost_pct": 56.79275434243176,
+      "fixed_share": 10.486082347204672,
+      "cash_share": 97.39879619774653,
+      "art52_pct": 3.738461538461541,
+      "cost_per_persisted_pct": 66.81500510874324,
+      "total_y": 2746.4976,
+      "cash_y": 2675.0555999999997,
+      "fixed_y": 288.0,
+      "fyp_y": 4836.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 769.9376,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 2.1,
+       "17.0": 5.1000000000000005,
+       "45.0": 18.522000000000002
+      }
+     },
+     "Chubb": {
+      "cost_pct": 70.07942928039701,
+      "fixed_share": 14.163297867255201,
+      "cash_share": 98.8013601014942,
+      "art52_pct": 12.843870967741935,
+      "cost_per_persisted_pct": 82.44638738870236,
+      "total_y": 3389.0411999999997,
+      "cash_y": 3348.4188,
+      "fixed_y": 480.0,
+      "fyp_y": 4836.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 690.366,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 2.3457,
+       "17.0": 7.0889999999999995,
+       "45.0": 22.977
+      }
+     },
+     "Manulife": {
+      "cost_pct": 44.97199958643507,
+      "fixed_share": 8.431172066030058,
+      "cash_share": 100.0,
+      "art52_pct": 4.511166253101739,
+      "cost_per_persisted_pct": 52.908234807570665,
+      "total_y": 2174.8459,
+      "cash_y": 2174.8459,
+      "fixed_y": 183.365,
+      "fyp_y": 4836.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 280.2059,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 2.1,
+       "17.0": 5.864999999999999,
+       "45.0": 17.01
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 62.0963440860215,
+      "fixed_share": 11.698759019043488,
+      "cash_share": 87.47310337680662,
+      "art52_pct": 6.741089743589744,
+      "cost_per_persisted_pct": 73.05452245414294,
+      "total_y": 3002.9791999999998,
+      "cash_y": 2626.7991,
+      "fixed_y": 351.31129999999996,
+      "fyp_y": 4836.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 443.5217,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 2.1,
+       "17.0": 5.801891666666666,
+       "45.0": 20.215891666666668
+      }
+     }
+    }
+   },
+   "CONS": {
+    "name": "Conservative — giả định tổng hợp",
+    "mix": [
+     [
+      27,
+      0.0
+     ],
+     [
+      10,
+      5.0
+     ],
+     [
+      6,
+      12.0
+     ],
+     [
+      2,
+      35.0
+     ]
+    ],
+    "stats": {
+     "agents": 45,
+     "active": 18,
+     "active_ratio": 40.0,
+     "org_fyp_m": 192.0,
+     "fyp_per_active": 10.666666666666666
+    },
+    "schemes": {
+     "AIA": {
+      "cost_pct": 56.094722222222224,
+      "fixed_share": 21.04575098667432,
+      "cash_share": 99.12257788165849,
+      "art52_pct": 1.9687500000000056,
+      "cost_per_persisted_pct": 65.9937908496732,
+      "total_y": 1292.4224000000002,
+      "cash_y": 1281.0824,
+      "fixed_y": 272.0,
+      "fyp_y": 2304.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 429.91040000000004,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.5,
+       "12.0": 3.6,
+       "35.0": 12.39
+      }
+     },
+     "Chubb": {
+      "cost_pct": 65.529375,
+      "fixed_share": 19.07541465182599,
+      "cash_share": 99.26750407736988,
+      "art52_pct": 10.359375000000002,
+      "cost_per_persisted_pct": 77.09338235294118,
+      "total_y": 1509.7968,
+      "cash_y": 1498.7376,
+      "fixed_y": 288.0,
+      "fyp_y": 2304.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 388.224,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.5,
+       "12.0": 5.0040000000000004,
+       "35.0": 16.233
+      }
+     },
+     "Manulife": {
+      "cost_pct": 39.30458333333333,
+      "fixed_share": 0.0,
+      "cash_share": 100.0,
+      "art52_pct": 3.968750000000002,
+      "cost_per_persisted_pct": 46.2406862745098,
+      "total_y": 905.5776,
+      "cash_y": 905.5776,
+      "fixed_y": 0.0,
+      "fyp_y": 2304.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 46.1376,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.5,
+       "12.0": 3.9600000000000004,
+       "35.0": 13.229999999999999
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 54.95427083333334,
+      "fixed_share": 5.686546200344604,
+      "cash_share": 85.99140668093358,
+      "art52_pct": 4.630277777777783,
+      "cost_per_persisted_pct": 64.65208333333334,
+      "total_y": 1266.1464,
+      "cash_y": 1088.7771,
+      "fixed_y": 72.0,
+      "fyp_y": 2304.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_y": 95.3856,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.5,
+       "12.0": 3.6,
+       "35.0": 14.945066666666667
+      }
+     }
+    }
+   }
+  },
+  "adverse": {
+   "AIA": {
+    "cost_pct": 73.02680555555557,
+    "fixed_share": 16.166057745158266,
+    "pool_scale": 1.0,
+    "cap_feasible": true
+   },
+   "Chubb": {
+    "cost_pct": 81.96631944444444,
+    "fixed_share": 15.250166269173906,
+    "pool_scale": 1.0,
+    "cap_feasible": true
+   },
+   "Manulife": {
+    "cost_pct": 53.97388888888889,
+    "fixed_share": 0.0,
+    "pool_scale": 1.0,
+    "cap_feasible": true
+   },
+   "Hybrid": {
+    "cost_pct": 50.03800347222223,
+    "fixed_share": 0.0,
+    "pool_scale": 1.0,
+    "cap_feasible": true
+   }
+  },
+  "new_agent": {
+   "10": {
+    "AIA": {
+     "earned": 36.0,
+     "cash_y1": 36.0
+    },
+    "Chubb": {
+     "earned": 39.51,
+     "cash_y1": 39.285
+    },
+    "Manulife": {
+     "earned": 36.75,
+     "cash_y1": 36.75
+    },
+    "Hybrid_FT": {
+     "earned": 36.0,
+     "cash_y1": 36.0
+    },
+    "Hybrid_PT": {
+     "earned": 36.0,
+     "cash_y1": 36.0
+    }
+   },
+   "20": {
+    "AIA": {
+     "earned": 79.38,
+     "cash_y1": 78.66
+    },
+    "Chubb": {
+     "earned": 95.4,
+     "cash_y1": 93.9
+    },
+    "Manulife": {
+     "earned": 83.34,
+     "cash_y1": 83.34
+    },
+    "Hybrid_FT": {
+     "earned": 80.2575,
+     "cash_y1": 79.4219
+    },
+    "Hybrid_PT": {
+     "earned": 77.7803,
+     "cash_y1": 77.1954
+    }
+   }
+  },
+  "sens": {
+   "AIA": {
+    "std": 58.36,
+    "prod_half": 54.31,
+    "k2_65_per_persisted": 78.4,
+    "fyc25": 49.3,
+    "fyc40": 79.41333333333333
+   },
+   "Chubb": {
+    "std": 88.08,
+    "prod_half": 73.39,
+    "k2_65_per_persisted": 106.67307692307692,
+    "fyc25": 69.35833333333333,
+    "fyc40": 116.19
+   },
+   "Manulife": {
+    "std": 50.814531249999995,
+    "prod_half": 45.77854166666667,
+    "k2_65_per_persisted": 72.95096153846153,
+    "fyc25": 42.977387500000006,
+    "fyc40": 74.84215277777778
+   },
+   "Hybrid": {
+    "std": 61.14781458333333,
+    "prod_half": 57.35445,
+    "k2_65_per_persisted": 67.83508974358973,
+    "fyc25": 56.147814583333336,
+    "fyc40": 71.14781458333333
+   }
+  },
+  "grid": {
+   "HIGH": {
+    "25": {
+     "AIA": {
+      "cost_pct": 51.73,
+      "fixed_share": 3.8662284941040017,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 121.60000000000001,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 2.5,
+       "20.0": 5.0,
+       "77.0": 27.566
+      }
+     },
+     "Chubb": {
+      "cost_pct": 69.72395833333334,
+      "fixed_share": 5.378352132666019,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 88.5,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 2.7925,
+       "20.0": 6.95,
+       "77.0": 32.7635
+      }
+     },
+     "Manulife": {
+      "cost_pct": 47.54197083333334,
+      "fixed_share": 7.975409096856785,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 95.14531666666666,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 2.5,
+       "20.0": 5.75,
+       "77.0": 28.102500000000003
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 63.49909583333334,
+      "fixed_share": 11.332182354565022,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 106.02999999999999,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 2.5,
+       "20.0": 5.82575,
+       "77.0": 31.787450000000003
+      }
+     }
+    },
+    "30": {
+     "AIA": {
+      "cost_pct": 61.636,
+      "fixed_share": 3.2448569018106297,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 136.32000000000002,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 3.0,
+       "20.0": 6.288,
+       "77.0": 33.0792
+      }
+     },
+     "Chubb": {
+      "cost_pct": 91.52175,
+      "fixed_share": 4.097386686771178,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 97.2,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 3.3510000000000004,
+       "20.0": 8.34,
+       "77.0": 42.9198
+      }
+     },
+     "Manulife": {
+      "cost_pct": 57.22286458333333,
+      "fixed_share": 6.6261392089955296,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 105.07437499999999,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 3.0,
+       "20.0": 6.8999999999999995,
+       "77.0": 34.839999999999996
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 68.49909583333333,
+      "fixed_share": 10.505004841000638,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 106.02999999999999,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 3.0,
+       "20.0": 6.82575,
+       "77.0": 35.63745
+      }
+     }
+    },
+    "40": {
+     "AIA": {
+      "cost_pct": 90.95333333333333,
+      "fixed_share": 2.198929854137653,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 168.96,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 4.0,
+       "20.0": 9.44,
+       "77.0": 51.12799999999999
+      }
+     },
+     "Chubb": {
+      "cost_pct": 123.52200000000002,
+      "fixed_share": 3.0358964395006556,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 114.60000000000001,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 5.56,
+       "20.0": 12.368,
+       "77.0": 57.226400000000005
+      }
+     },
+     "Manulife": {
+      "cost_pct": 80.52215277777778,
+      "fixed_share": 4.708849100359718,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 124.9325,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 4.3999999999999995,
+       "20.0": 9.200000000000001,
+       "77.0": 47.776
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 75.0,
+      "fixed_share": 9.594444444444445,
+      "pool_scale": 0.8882194520991754,
+      "cap_feasible": true,
+      "leader_m": 100.47674238028704,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "10.0": 4.0,
+       "20.0": 8.733447212570894,
+       "77.0": 42.27134861342328
+      }
+     }
+    }
+   },
+   "BASE": {
+    "25": {
+     "AIA": {
+      "cost_pct": 47.235076509512,
+      "fixed_share": 12.607865653385344,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 59.576225,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 1.75,
+       "17.0": 4.25,
+       "45.0": 13.275
+      }
+     },
+     "Chubb": {
+      "cost_pct": 58.34733250620347,
+      "fixed_share": 17.011160384409695,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 54.60874999999999,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 1.95475,
+       "17.0": 5.9075,
+       "45.0": 17.392500000000002
+      }
+     },
+     "Manulife": {
+      "cost_pct": 37.581319272125725,
+      "fixed_share": 10.089232470023923,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 22.005483333333334,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 1.75,
+       "17.0": 4.675,
+       "45.0": 14.174999999999999
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 57.09634408602151,
+      "fixed_share": 12.723234334084507,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 36.960141666666665,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 1.75,
+       "17.0": 4.951891666666667,
+       "45.0": 17.965891666666668
+      }
+     }
+    },
+    "30": {
+     "AIA": {
+      "cost_pct": 56.79275434243176,
+      "fixed_share": 10.486082347204672,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 64.16146666666667,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 2.1,
+       "17.0": 5.1000000000000005,
+       "45.0": 18.522000000000002
+      }
+     },
+     "Chubb": {
+      "cost_pct": 70.07942928039701,
+      "fixed_share": 14.163297867255201,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 57.530499999999996,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 2.3457,
+       "17.0": 7.0889999999999995,
+       "45.0": 22.977
+      }
+     },
+     "Manulife": {
+      "cost_pct": 44.97199958643507,
+      "fixed_share": 8.431172066030058,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 23.350491666666667,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 2.1,
+       "17.0": 5.864999999999999,
+       "45.0": 17.01
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 62.0963440860215,
+      "fixed_share": 11.698759019043488,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 36.960141666666665,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 2.1,
+       "17.0": 5.801891666666666,
+       "45.0": 20.215891666666668
+      }
+     }
+    },
+    "40": {
+     "AIA": {
+      "cost_pct": 78.53342638544251,
+      "fixed_share": 7.58318497191786,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 74.22750833333333,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 2.8000000000000003,
+       "17.0": 8.024,
+       "45.0": 25.776
+      }
+     },
+     "Chubb": {
+      "cost_pct": 95.32297766749379,
+      "fixed_share": 10.412555876377972,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 63.374,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 3.1275999999999997,
+       "17.0": 10.5128,
+       "45.0": 30.636
+      }
+     },
+     "Manulife": {
+      "cost_pct": 61.61451612903226,
+      "fixed_share": 6.153852865980821,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 26.040516666666665,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 2.8000000000000003,
+       "17.0": 7.82,
+       "45.0": 23.939999999999998
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 72.09634408602152,
+      "fixed_share": 10.076102673933233,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 36.960141666666665,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "7.0": 2.8000000000000003,
+       "17.0": 7.501891666666666,
+       "45.0": 24.715891666666668
+      }
+     }
+    }
+   },
+   "CONS": {
+    "25": {
+     "AIA": {
+      "cost_pct": 48.89548611111111,
+      "fixed_share": 24.144469141238044,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 33.98266666666667,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.25,
+       "12.0": 3.0,
+       "35.0": 10.325000000000001
+      }
+     },
+     "Chubb": {
+      "cost_pct": 54.13177083333333,
+      "fixed_share": 23.091799524693794,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 30.959999999999997,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.25,
+       "12.0": 3.3510000000000004,
+       "35.0": 13.527500000000002
+      }
+     },
+     "Manulife": {
+      "cost_pct": 30.813715277777774,
+      "fixed_share": 0.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 3.204,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.25,
+       "12.0": 3.0,
+       "35.0": 10.0625
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 49.95427083333334,
+      "fixed_share": 6.2557213785107635,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 7.948799999999999,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.25,
+       "12.0": 3.0,
+       "35.0": 13.195066666666667
+      }
+     }
+    },
+    "30": {
+     "AIA": {
+      "cost_pct": 56.094722222222224,
+      "fixed_share": 21.04575098667432,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 35.82586666666667,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.5,
+       "12.0": 3.6,
+       "35.0": 12.39
+      }
+     },
+     "Chubb": {
+      "cost_pct": 65.529375,
+      "fixed_share": 19.07541465182599,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 32.352,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.5,
+       "12.0": 5.0040000000000004,
+       "35.0": 16.233
+      }
+     },
+     "Manulife": {
+      "cost_pct": 39.30458333333333,
+      "fixed_share": 0.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 3.8447999999999998,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.5,
+       "12.0": 3.9600000000000004,
+       "35.0": 13.229999999999999
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 54.95427083333334,
+      "fixed_share": 5.686546200344604,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 7.948799999999999,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 1.5,
+       "12.0": 3.6,
+       "35.0": 14.945066666666667
+      }
+     }
+    },
+    "40": {
+     "AIA": {
+      "cost_pct": 75.7376388888889,
+      "fixed_share": 15.587435426756475,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 39.93893333333333,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 2.0,
+       "12.0": 4.8,
+       "35.0": 19.208000000000002
+      }
+     },
+     "Chubb": {
+      "cost_pct": 86.69958333333334,
+      "fixed_share": 14.417601007309724,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 35.136,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 2.234,
+       "12.0": 6.672,
+       "35.0": 23.828
+      }
+     },
+     "Manulife": {
+      "cost_pct": 54.18388888888889,
+      "fixed_share": 0.0,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 5.1264,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 2.0,
+       "12.0": 5.28,
+       "35.0": 17.64
+      }
+     },
+     "Hybrid": {
+      "cost_pct": 64.95427083333333,
+      "fixed_share": 4.8110770237394584,
+      "pool_scale": 1.0,
+      "cap_feasible": true,
+      "leader_m": 7.948799999999999,
+      "agent_income_m": {
+       "0.0": 0.0,
+       "5.0": 2.0,
+       "12.0": 4.8,
+       "35.0": 18.445066666666666
+      }
+     }
+    }
+   }
+  },
+  "contexts": [
+   {
+    "id": "NEW_CHANNEL",
+    "name": "Kênh đại lý mới trong công ty hiện hữu",
+    "short": "Kênh mới",
+    "verdict": "Chưa đủ bằng chứng",
+    "default_scenario": "CONS",
+    "concept": "Growth First có kiểm soát",
+    "recommendation": "Chưa chọn một chính sách cụ thể. Khởi đầu theo hướng Growth First có kiểm soát (thiết kế, chưa có số) và thu dữ liệu nền 6 tháng; đo FYP tăng thêm so với kênh ngân hàng (rủi ro ăn lẫn kênh).",
+    "why": "Mô hình hiện có giả định đội ngũ năng suất cao (kịch bản High) mà một kênh mới chưa có; ở kịch bản Thận trọng, thu nhập người bán và lãnh đạo sụt mạnh ở mọi phương án."
+   },
+   {
+    "id": "NEW_ENTRANT",
+    "name": "Công ty bảo hiểm mới gia nhập",
+    "short": "Công ty mới",
+    "verdict": "Chưa đủ bằng chứng",
+    "default_scenario": "CONS",
+    "concept": "Growth First có kiểm soát",
+    "recommendation": "Như kênh mới, thêm rủi ro chưa có thương hiệu, hệ thống và lãnh đạo; cần gói chuyển đổi cho quản lý tuyển từ hãng khác trước khi tuyển.",
+    "why": "Không có dữ liệu nền; thu hút lãnh đạo là UNKNOWN; tân binh trên thị trường chủ yếu có ngân hàng đứng sau (HYPOTHESIS về kênh)."
+   },
+   {
+    "id": "EXPANSION",
+    "name": "Đang mở rộng kênh đại lý",
+    "short": "Mở rộng",
+    "verdict": "Ứng viên thí điểm",
+    "default_scenario": "BASE",
+    "concept": "Balanced Hybrid (Chính sách Đề xuất 2026, điều chỉnh)",
+    "recommendation": "Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Chưa đủ điều kiện vào thí điểm cho tới khi có các điều kiện bên dưới.",
+    "why": "Có lực lượng nền để ghép văn phòng đối chứng; Đề xuất co chi trả mạnh khi K2 xấu nhưng yếu ở động lực bán thêm."
+   },
+   {
+    "id": "MATURE",
+    "name": "Kênh đại lý trưởng thành",
+    "short": "Trưởng thành",
+    "verdict": "Ứng viên thí điểm",
+    "default_scenario": "HIGH",
+    "concept": "Balanced Hybrid hoặc Quality First",
+    "recommendation": "Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Chưa đủ điều kiện vào thí điểm cho tới khi có các điều kiện bên dưới.",
+    "why": "Gần giả định mô hình nhất; rủi ro chính là sốc thu nhập khi chuyển đổi và vách đá K2 80%."
+   }
+  ],
+  "pilot_conditions": [
+   "Ngân sách thí điểm, hạn mức lỗ, ngưỡng dừng, thời gian chịu lỗ (một phê duyệt bằng văn bản) — chờ doanh nghiệp phê duyệt",
+   "Ý kiến Pháp chế sơ bộ (phân loại trợ cấp Full-time; Điều 51–52 TT 67/2023; NĐ 97/2026)",
+   "Chạy thử bảng lương đối soát với kết quả tính độc lập",
+   "Dữ liệu chính sách hiện hành (BAU) và dữ liệu nền của văn phòng đối chứng"
+  ],
+  "bench_ref": {
+   "min_wage_v1": 5.31,
+   "min_wage_v1_label": "Lương tối thiểu Vùng I 2026 (NĐ 293/2025, SOURCE CLAIM)",
+   "wage_earner": 10.1,
+   "wage_earner_label": "Thu nhập BQ lao động làm công 9T/2026 (Cục Thống kê, VERIFIED FACT)"
+  },
+  "pool_scale_worst_fyc40": 0.7196831713851729,
+  "tiers": [
+   {
+    "milestone_id": "M1",
+    "tier": "L1 · Cá nhân 30tr FYP/tháng",
+    "scheme": "AIA",
+    "title": "SA",
+    "month": 18.1
+   },
+   {
+    "milestone_id": "M1",
+    "tier": "L1 · Cá nhân 30tr FYP/tháng",
+    "scheme": "Chubb",
+    "title": "AR",
+    "month": 22.5
+   },
+   {
+    "milestone_id": "M1",
+    "tier": "L1 · Cá nhân 30tr FYP/tháng",
+    "scheme": "Manulife",
+    "title": "Đại Lý",
+    "month": 17.8
+   },
+   {
+    "milestone_id": "M1",
+    "tier": "L1 · Cá nhân 30tr FYP/tháng",
+    "scheme": "Hybrid",
+    "title": "Đại lý Full-time",
+    "month": 23.2
+   },
+   {
+    "milestone_id": "M2",
+    "tier": "L2 · Nhóm 150tr (5 ĐL)",
+    "scheme": "AIA",
+    "title": "SUM",
+    "month": 17.6
+   },
+   {
+    "milestone_id": "M2",
+    "tier": "L2 · Nhóm 150tr (5 ĐL)",
+    "scheme": "Chubb",
+    "title": "UM",
+    "month": 54.2
+   },
+   {
+    "milestone_id": "M2",
+    "tier": "L2 · Nhóm 150tr (5 ĐL)",
+    "scheme": "Manulife",
+    "title": "UM+",
+    "month": 11.0
+   },
+   {
+    "milestone_id": "M2",
+    "tier": "L2 · Nhóm 150tr (5 ĐL)",
+    "scheme": "Hybrid",
+    "title": "Trưởng nhóm",
+    "month": 27.3
+   },
+   {
+    "milestone_id": "M3",
+    "tier": "L3 · Ban 450tr (15 ĐL)",
+    "scheme": "AIA",
+    "title": "SDM",
+    "month": 25.6
+   },
+   {
+    "milestone_id": "M3",
+    "tier": "L3 · Ban 450tr (15 ĐL)",
+    "scheme": "Chubb",
+    "title": "DM",
+    "month": 86.6
+   },
+   {
+    "milestone_id": "M3",
+    "tier": "L3 · Ban 450tr (15 ĐL)",
+    "scheme": "Manulife",
+    "title": "UM+",
+    "month": 18.2
+   },
+   {
+    "milestone_id": "M3",
+    "tier": "L3 · Ban 450tr (15 ĐL)",
+    "scheme": "Hybrid",
+    "title": "Trưởng ban",
+    "month": 40.8
+   },
+   {
+    "milestone_id": "M4",
+    "tier": "L4 · Khu vực 1,2 tỷ (45 ĐL)",
+    "scheme": "AIA",
+    "title": "PAF",
+    "month": 136.3
+   },
+   {
+    "milestone_id": "M4",
+    "tier": "L4 · Khu vực 1,2 tỷ (45 ĐL)",
+    "scheme": "Chubb",
+    "title": "RD",
+    "month": 186.6
+   },
+   {
+    "milestone_id": "M4",
+    "tier": "L4 · Khu vực 1,2 tỷ (45 ĐL)",
+    "scheme": "Manulife",
+    "title": "PSM/SM",
+    "month": 105.1
+   },
+   {
+    "milestone_id": "M4",
+    "tier": "L4 · Khu vực 1,2 tỷ (45 ĐL)",
+    "scheme": "Hybrid",
+    "title": "Lãnh đạo khu vực",
+    "month": 106.0
+   }
+  ],
+  "hy_drop_k2_85_65": 27.8914,
+  "hy_ft_cliff": 23.62,
+  "group_month": {
+   "Thấp": [
+    3.0,
+    3.35,
+    3.0,
+    3.0
+   ],
+   "Nòng cốt": [
+    6.29,
+    8.34,
+    6.9,
+    6.83
+   ]
+  },
+  "payout_drop": {
+   "AIA": 12.6799,
+   "Chubb": 21.279,
+   "Manulife": 6.6839,
+   "Hybrid": 27.8914
+  }
+ }
+}

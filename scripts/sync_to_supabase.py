@@ -132,7 +132,7 @@ def build_payload(synced_at: str | None = None) -> dict:
     bench("M4", "AIA", "primary", "PAF", "net_management_fee", paf["total_earned"] + a4["total_earned"], paf["cash_paid_y1"] + a4["cash_paid_y1"],
           "[AIAVAD 2601-034 : 8], [AIAVAD 2601-035 : 6]", "[AIAVAD 2601-035 : 2-5], [AIAVAD 2601-034 : 3-5]", note="Dual Career: không có gián tiếp cấp 2–4")
     bench("M4", "Chubb", "primary", "RD", "net_management_fee", rd["total_earned"], rd["cash_paid_y1"], "[CHH0DCEB260003V : 3]", "[CHH0DCEB260003V : 5-10]",
-          note="RD bổ nhiệm theo hợp đồng; so sánh chính theo DEC-14")
+          note="RD bổ nhiệm theo hợp đồng; so sánh chính trong phạm vi 9 văn bản nguồn")
     bench("M4", "Manulife", "primary", "PSM/SM", "net_management_fee", psm["total_earned"], psm["cash_paid_y1"], "[0048M01_2026 : 5]", "[0048M01_2026 : 1-5]",
           note="PSM+ bổ nhiệm; đạt 100% chỉ tiêu là giả định A8")
     bench("M4", "Chubb", "secondary", "DM", "net_management_fee", dm4["total_earned"], dm4["cash_paid_y1"], "[CHH0DCEB260007V : 7]", "[CHH0DCEB260008V : 5-10]",

@@ -30,7 +30,7 @@ NAMES = {"AIA": "AIA Alpha", "Chubb": "Chubb Life", "Manulife": "Manulife", "Hyb
 # ---------------- Mốc so sánh bên ngoài (có nguồn) ----------------
 BENCH = {
     "min_wage": {"values": {"Vùng I": 5.31, "Vùng II": 4.73, "Vùng III": 4.14, "Vùng IV": 3.70}, "unit": "triệu đồng/tháng",
-                 "source": "Lương tối thiểu vùng 2026 — Nghị định 293/2025/NĐ-CP (đã dùng trong repo, wheel-check r2 câu 5)", "label": "SOURCE_CLAIM"},
+                 "source": "Lương tối thiểu vùng 2026 — Nghị định 293/2025/NĐ-CP", "label": "SOURCE_CLAIM"},
     "avg_income": {"values": {"Bình quân lao động cả nước": 9.2, "Lao động khu vực dịch vụ": 10.9}, "unit": "triệu đồng/tháng",
                    "source": "Cục Thống kê (Bộ Tài chính), thu nhập bình quân tháng quý III/2026 — đọc qua báo chí dẫn số liệu; "
                              "chưa mở được trang nso.gov.vn để đối chiếu bảng gốc",
@@ -248,16 +248,16 @@ def write_md(d: dict) -> str:
     w("| Câu hỏi | " + " | ".join(NAMES[s] for s in S) + " |")
     w("|---|" + "---|" * len(S))
     C = {s: d["schemes"][s]["company"] for s in S}
-    w("| Điểm tổng (rubric DEC-19) | " + " | ".join(f"**{vn(C[s]['score'], 2)}**" for s in S) + " |")
+    w("| Điểm thiết kế (thang chấm thiết kế — bản nháp, chỉ dùng nghiên cứu, **không xếp hạng**) | " + " | ".join(f"{vn(C[s]['score'], 2)}" for s in S) + " |")
     w("| Doanh số (điểm) | " + " | ".join(f"{vn(C[s]['sales_score'], 2)} — {C[s]['sales']}" for s in S) + " |")
     w("| Chất lượng (điểm) | " + " | ".join(f"{vn(C[s]['quality_score'], 2)} — {C[s]['quality']}" for s in S) + " |")
-    w("| Chi phí / ROI (điểm) | " + " | ".join(f"{vn(C[s]['cost_score'], 2)} — {C[s]['cost']}" for s in S) + " |")
+    w("| Chỉ số chi phí — không phải ROI (điểm) | " + " | ".join(f"{vn(C[s]['cost_score'], 2)} — {C[s]['cost']}" for s in S) + " |")
     w("| Chi phí / phí còn duy trì khi K2 65% | " + " | ".join(f"{vn(C[s]['cost_per_persisted_k65'])}%" for s in S) + " |")
     w("| Tỷ trọng cố định | " + " | ".join(f"{vn(C[s]['fixed_share'])}%" for s in S) + " |")
     w("| Pháp lý (cổng) | " + " | ".join("<br>".join(C[s]["legal"]) for s in S) + " |")
     w("| Vận hành | " + " | ".join(C[s]["ops"] for s in S) + " |")
     w("")
-    w("ROI ở đây là chỉ số thay thế (chi phí / FYP, chi phí / phí còn duy trì) — ROI thật cần biên lợi nhuận sản phẩm (VNB) từ Actuarial (`UNKNOWN`).")
+    w("Bảng dùng chỉ số chi phí (chi phí / FYP, chi phí / phí còn duy trì), không phải ROI — ROI thật cần biên lợi nhuận sản phẩm (VNB) từ Actuarial (`UNKNOWN`).")
     w("")
     w("## Đọc nhanh")
     w("")
@@ -266,7 +266,7 @@ def write_md(d: dict) -> str:
     w(f"- Đại lý năng suất thấp (10 tr FYP/tháng) nhận **dưới lương tối thiểu Vùng I** ở {len(low)}/4 phương án — không phương án nào giải được bài toán này bằng hoa hồng; "
       "đây là lý do tỷ lệ rời bỏ đại lý mới cao và cũng là lý do Đề xuất có trợ cấp Full-time gắn quota.")
     w(f"- Đại lý «Nòng cốt» (giữa) nhận dưới thu nhập bình quân lao động ở {len(mid_under)}/4 phương án.")
-    w("- Doanh nghiệp: xem Phần 3 — Đề xuất mạnh ở chất lượng và độ đơn giản, yếu nhất ở động lực bán thêm, chi phí cao hơn Manulife và AIA.")
+    w("- Doanh nghiệp: xem Phần 3 — trong mô phỏng, Đề xuất gắn chi trả với K2 nhiều hơn (độ nhạy chi phí, không đo chất lượng) và đơn giản hơn; động lực bán thêm thấp hơn 3 hãng đã mô hình hóa; tổng chi thu nhập kênh/FYP cao hơn Manulife và AIA.")
     w("")
     w("Nhãn: `VERIFIED FACT` (văn bản gốc có trang) · `MODEL_OUTPUT` (tính từ quy tắc + giả định) · `ASSUMPTION` · `PROPOSAL` · `SOURCE_CLAIM` (nguồn ngoài chưa đối chiếu toàn văn) · `UNKNOWN`.")
     return "\n".join(L) + "\n"

@@ -86,6 +86,11 @@ def render(tables: dict, full: bool) -> str:
     # ---------------- Đầu trang ----------------
     a("# Chính sách thu nhập đại lý BHNT tại Việt Nam 2026 — Khuyến nghị điều hành (Bước 1)")
     a("")
+    a("> **ĐÃ ĐƯỢC THAY THẾ (2026-11-28).** Bản này là Gói A đời trước, giữ lại để truy vết. Gói trả bài hiện hành: "
+      "`outputs/client/` (Package A, sinh bởi `scripts/build_client_package.py`). Một số câu dưới đây (so sánh mức trả, "
+      "\"an toàn\", điểm rubric) **không còn được dùng làm kết luận**: không xếp hạng khi phạm vi so sánh chưa tương đương; "
+      "rubric DEC-19 ở trạng thái DRAFT — RESEARCH USE ONLY.")
+    a("")
     a(f"> **Gói A{'' if full else ' — bản rút gọn (không có Manulife tầng đại lý & quản lý nhóm)'}.** "
       "Số liệu sinh tự động từ cùng nguồn với trang tương tác *W24 Strategy Lab* (`web/data/snapshot.json`); không gõ tay. "
       "Nhãn: `MODEL_OUTPUT` = kết quả mô phỏng · `PROPOSAL` = đề xuất, chưa ban hành · `ASSUMPTION` = giả định · "
@@ -109,7 +114,7 @@ def render(tables: dict, full: bool) -> str:
       f"{'; rẻ hơn ' + ', '.join(NAME[s] for s in be_ahead) + ' ngay ở cùng FYP' if be_ahead else ''}. Đây là chỉ tiêu tối thiểu của thí điểm — mức tăng thật vẫn `HYPOTHESIS`. | "
       f"4 nhóm năng suất: {be_txt or '—'} `PROPOSAL` | Trang 3, 7 |")
     a(f"| Chất lượng | Chi trả co mạnh nhất khi K2 xấu đi. | Khi K2 85% → 65%: đề xuất −{pct(drop('Hybrid'))}; hãng co mạnh nhất {NAME[top_drop]} −{pct(drop(top_drop))} | Trang 3 |")
-    a(f"| Chi phí / ROI | {'Không rẻ nhất khi chất lượng tốt (' + ', '.join(NAME[s] + ' ' + pct(v(s, 'cost_pct_fyp')) for s in cheaper) + ' thấp hơn)' if cheaper else 'Rẻ nhất ở K2 85%'}, "
+    a(f"| Chi phí / ROI | {'Tổng chi mô phỏng ở K2 85% giả định, không xếp hạng (' + ', '.join(NAME[s] + ' ' + pct(v(s, 'cost_pct_fyp')) for s in cheaper) + ' thấp hơn)' if cheaper else 'Tổng chi mô phỏng ở K2 85% giả định, không xếp hạng'}, "
       f"nhưng an toàn nhất khi xấu: đỉnh stress test không vượt trần 75% FYP. ROI hiện là proxy (chi phí / FYP), chưa phải VNB. | "
       f"Xấu nhất {pct(v('Hybrid', 'cost_pct_fyp_worst_case'))}; bán nghiêng bảo vệ thuần {pct(v('Hybrid', 'cost_pct_fyp_worst_fyc40'))} | Trang 6 |")
     a("")

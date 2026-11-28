@@ -95,7 +95,7 @@
    "vietnamese": "Hoa hồng thực thu năm thứ nhất",
    "company_and_memo": "AIA [AIAVAD 2604-069 : 3] · Chubb [CHH0DCEB260007V : 4] · Manulife [0046M01_2026 : 4]",
    "market_equivalent": "First-year commission — thước đo năng suất đại lý",
-   "note": "Repo giả định FYC ≈ 30% FYP (A1) vì thiếu biểu hoa hồng theo sản phẩm",
+   "note": "Mô hình giả định FYC ≈ 30% FYP (A1) vì thiếu biểu hoa hồng theo sản phẩm",
    "group": "Chỉ số",
    "companies": [
     "AIA",
@@ -175,7 +175,7 @@
    "vietnamese": "FYC dùng để xét thưởng / chỉ tiêu ở AIA",
    "company_and_memo": "AIA [AIAVAD 2604-069 : 3]",
    "market_equivalent": "Weighted / credited FYC",
-   "note": "Cách quy đổi nằm ở memo riêng của AIA, không có trong 9 PDF; repo coi = FYC",
+   "note": "Cách quy đổi nằm ở memo riêng của AIA, không có trong 9 PDF; mô hình coi = FYC",
    "group": "Chỉ số",
    "companies": [
     "AIA"
@@ -711,7 +711,7 @@
    "vietnamese": "Hiệu quả trên chi phí bỏ ra",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "ROI",
-   "note": "Đề bài yêu cầu; repo chỉ có chi phí mô phỏng, không phải ROI thực tế",
+   "note": "Đề bài yêu cầu; mô hình chỉ có chi phí mô phỏng, không phải ROI thực tế",
    "group": "Chỉ số",
    "companies": [
     "Chung"
@@ -739,7 +739,7 @@
    "vietnamese": "Chi phí vận hành văn phòng của công ty",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "OpEx",
-   "note": "Không có trong 9 PDF; repo giả định 15–25% FYP",
+   "note": "Không có trong 9 PDF; mô hình giả định 15–25% FYP",
    "group": "Chỉ số",
    "companies": [
     "Chung"
@@ -1854,7 +1854,10 @@
     "Chung"
    ],
    "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
-   "citations": []
+   "citations": [],
+   "aliases": [
+    "FT"
+   ]
   },
   {
    "abbr": "Part-time",
@@ -1868,7 +1871,10 @@
     "Chung"
    ],
    "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
-   "citations": []
+   "citations": [],
+   "aliases": [
+    "PT"
+   ]
   },
   {
    "abbr": "Quota",
@@ -1887,10 +1893,669 @@
   {
    "abbr": "Rubric",
    "english": "Scoring rubric",
-   "vietnamese": "Thang chấm 5 trụ cột (DEC-19): doanh số 30%, chất lượng 30%, chi phí/ROI 30%, đơn giản 10%; vận hành & pháp lý chỉ tham khảo (0%); cổng Điều 52 và trần 75% xét trước",
+   "vietnamese": "Thang chấm 5 trụ cột: doanh số 30%, “chất lượng” 30% (tên lịch sử của trụ; trên trang ghi là “Gắn chi trả với K2 — độ nhạy chi phí, không đo chất lượng”), chỉ số chi phí 30% (không phải ROI), đơn giản 10%; vận hành & pháp lý chỉ tham khảo (0%); cổng Điều 52 và trần 75% xét trước",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Compensation design scorecard",
    "note": "4 trụ cột tính bằng công thức; Vận hành & Pháp lý là đánh giá, không cộng vào tổng; điểm Chính sách Đề xuất 2026 là tự chấm",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "BAU",
+   "english": "Business As Usual",
+   "vietnamese": "Chính sách thu nhập hiện hành của doanh nghiệp đích — dùng làm nhóm đối chứng khi đo hiệu quả tăng thêm",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Baseline / control policy",
+   "note": "Dữ liệu BAU của doanh nghiệp đích chưa có (UNKNOWN) — xem Package A 05 §5",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "HH",
+   "english": "First-year commission rate",
+   "vietnamese": "Hoa hồng năm đầu, tính theo % phí năm đầu. Bộ chọn Cơ cấu sản phẩm: 25% nghiêng tiết kiệm · 30% chuẩn · 40% nghiêng bảo vệ thuần",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "FYC ÷ FYP",
+   "note": "Giả định mô hình (A1: FYC ≈ 30% FYP); tỷ lệ thật khác nhau theo sản phẩm",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "Persistency",
+   "english": "Persistency ratio",
+   "vietnamese": "Tỷ lệ duy trì hợp đồng: phần hợp đồng/phí còn hiệu lực sau một khoảng thời gian (P13 = tháng 13, P25 = tháng 25)",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "K2 — cách đo riêng của từng hãng",
+   "note": "Mô hình dùng K2 giả định để tính chi trả; persistency thật của doanh nghiệp đích chưa có (UNKNOWN), cần thí điểm",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": [],
+   "aliases": [
+    "persistency"
+   ]
+  },
+  {
+   "abbr": "Clawback",
+   "english": "Commission clawback",
+   "vietnamese": "Thu hồi hoa hồng/thưởng đã trả khi hợp đồng bị hủy sớm",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Chargeback",
+   "note": "Cả 3 hãng có điều khoản thu hồi khi hợp đồng hủy (Package A 01 §3); mức và thời hạn khác nhau theo văn bản từng hãng",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": [],
+   "aliases": [
+    "clawback"
+   ]
+  },
+  {
+   "abbr": "Active Ratio",
+   "english": "Active agent ratio",
+   "vietnamese": "Tỷ lệ đại lý hoạt động: số đại lý có hợp đồng trong tháng ÷ tổng số đại lý",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Activity rate",
+   "note": "Mỗi kịch bản năng suất giả định một tỷ lệ riêng (giả định tổng hợp, không phải số thị trường)",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "Productivity",
+   "english": "Agent productivity",
+   "vietnamese": "Năng suất: FYP bình quân mỗi đại lý hoạt động mỗi tháng",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "FYP per active agent",
+   "note": "Giả định theo kịch bản năng suất (giả định tổng hợp, không phải số thị trường)",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "Case Size",
+   "english": "Average case size",
+   "vietnamese": "Phí bình quân mỗi hợp đồng",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Average premium per policy",
+   "note": "Mô hình chưa dùng trực tiếp; case size thật là dữ liệu cần thu trong thí điểm",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "Growth First",
+   "english": "Growth First",
+   "vietnamese": "Hướng chiến lược ưu tiên tuyển nhanh, ra hợp đồng đầu tiên sớm, bán đều; hỗ trợ khởi nghiệp có điều kiện, thu hồi khi hủy",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Strategic option",
+   "note": "Chỉ ở mức thiết kế, chưa có số mô phỏng (Package A 04)",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "Quality First",
+   "english": "Quality First",
+   "vietnamese": "Hướng chiến lược ưu tiên bán đúng nhu cầu và giữ hợp đồng: hệ số K2 mạnh, phần trả chậm lớn",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Strategic option",
+   "note": "Kế thừa hướng Song Hành siết K2 đã thử ở mô hình 1 vùng (Package A 04)",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "Balanced Hybrid",
+   "english": "Balanced Hybrid",
+   "vietnamese": "Hướng cân bằng, chính là Chính sách Đề xuất 2026: thưởng tháng 5 bậc, trợ cấp Full-time khi đạt quota, hệ số K2 liên tục, trần tổng chi thu nhập kênh 75% FYP",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Strategic option",
+   "note": "Có số mô phỏng; PROPOSAL, chưa ban hành (Package A 04)",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "M1",
+   "english": "Milestone 1",
+   "vietnamese": "Mốc 1 — cá nhân, 30 triệu FYP/tháng (thu nhập cá nhân, gồm tự bán)",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Tầng 1 — Đại lý",
+   "note": "Mốc so sánh chuẩn hóa của W24 (trang So sánh)",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "M2",
+   "english": "Milestone 2",
+   "vietnamese": "Mốc 2 — nhóm 6 người, 150 triệu FYP/tháng (phí quản lý thuần, không gồm tự bán)",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Tầng 2 — Trưởng nhóm",
+   "note": "Mốc so sánh chuẩn hóa của W24",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "M3",
+   "english": "Milestone 3",
+   "vietnamese": "Mốc 3 — ban 15 người, 450 triệu FYP/tháng (phí quản lý thuần)",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Tầng 3 — Trưởng ban",
+   "note": "Mốc so sánh chuẩn hóa của W24",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "M4",
+   "english": "Milestone 4",
+   "vietnamese": "Mốc 4 — khu vực 45 người, 1,2 tỷ FYP/tháng (phí quản lý thuần)",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Tầng 4 — Lãnh đạo khu vực",
+   "note": "Mốc so sánh chuẩn hóa của W24",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "L1",
+   "english": "Tier 1",
+   "vietnamese": "Tầng 1 — đại lý (thu nhập cá nhân, 30 triệu FYP/tháng)",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "M1",
+   "note": "Cùng mốc với M1; dùng trong Package A",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "L2",
+   "english": "Tier 2",
+   "vietnamese": "Tầng 2 — trưởng nhóm 5 đại lý (phí quản lý thuần)",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "M2",
+   "note": "Cùng mốc với M2; dùng trong Package A",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "L3",
+   "english": "Tier 3",
+   "vietnamese": "Tầng 3 — trưởng ban 15 đại lý (phí quản lý thuần)",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "M3",
+   "note": "Cùng mốc với M3; dùng trong Package A",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "L4",
+   "english": "Tier 4",
+   "vietnamese": "Tầng 4 — lãnh đạo khu vực 45 đại lý (phí quản lý thuần)",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "M4",
+   "note": "Cùng mốc với M4; dùng trong Package A",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "Vùng lương tối thiểu",
+   "english": "Minimum-wage regions I–IV",
+   "vietnamese": "Theo NĐ 293/2025, cả nước chia 4 vùng lương tối thiểu I–IV (Vùng I cao nhất, gồm nội thành Hà Nội, TP.HCM); mỗi địa bàn thuộc một vùng theo danh mục của nghị định",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Minimum-wage region",
+   "note": "Dùng làm mốc so sánh thu nhập đại lý và hệ số vùng của Chính sách Đề xuất (SOURCE_CLAIM)",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": [],
+   "aliases": [
+    "Vùng I",
+    "Vùng II",
+    "Vùng III",
+    "Vùng IV"
+   ]
+  },
+  {
+   "abbr": "TNCN",
+   "english": "Personal income tax",
+   "vietnamese": "Thuế thu nhập cá nhân",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "PIT",
+   "note": "Thu nhập đại lý chịu TNCN theo quy định hiện hành; mô hình ghi rõ khi số là trước thuế",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "TT",
+   "english": "Circular",
+   "vietnamese": "Thông tư (văn bản hướng dẫn của Bộ), ví dụ TT 67/2023/TT-BTC",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Circular",
+   "note": "Điều 51–52 TT 67/2023 về chi hoa hồng, thưởng, hỗ trợ đại lý — trạng thái pháp lý giữ CONDITIONAL",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "NĐ",
+   "english": "Decree",
+   "vietnamese": "Nghị định của Chính phủ, ví dụ NĐ 293/2025 về lương tối thiểu vùng",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Decree",
+   "note": "Dùng làm mốc so sánh thu nhập (SOURCE_CLAIM)",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "BTC",
+   "english": "Ministry of Finance",
+   "vietnamese": "Bộ Tài chính (trong số hiệu văn bản, ví dụ TT-BTC)",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "MOF",
+   "note": "Cơ quan ban hành các thông tư về đại lý bảo hiểm",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "VBHN",
+   "english": "Consolidated document",
+   "vietnamese": "Văn bản hợp nhất",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Consolidated text",
+   "note": "Ngày hiệu lực từng điều khoản cần đối chiếu toàn văn hợp nhất; giữ CONDITIONAL",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "KPI",
+   "english": "Key Performance Indicator",
+   "vietnamese": "Chỉ số đo kết quả chính",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "KPI",
+   "note": "Thẻ KPI trên trang là kết quả mô phỏng hoặc trạng thái đo lường, không phải số thực tế",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "IAV",
+   "english": "Insurance Association of Vietnam",
+   "vietnamese": "Hiệp hội Bảo hiểm Việt Nam",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Industry association",
+   "note": "Nguồn số liệu thị trường được gắn nhãn nguồn (Package A 03)",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "ILP",
+   "english": "Investment-Linked Product",
+   "vietnamese": "Bảo hiểm liên kết đầu tư",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Unit-linked",
+   "note": "Loại sản phẩm; tỷ lệ hoa hồng khác sản phẩm truyền thống",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "UL",
+   "english": "Universal Life",
+   "vietnamese": "Bảo hiểm liên kết chung",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Universal life",
+   "note": "Loại sản phẩm; tỷ lệ hoa hồng khác sản phẩm truyền thống",
+   "group": "Chỉ số",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "FA",
+   "english": "— (văn bản không định nghĩa)",
+   "vietnamese": "Chưa xác định — 9 PDF không định nghĩa viết tắt này",
+   "company_and_memo": "Manulife [0046M01_2026 : 1]",
+   "market_equivalent": "UNKNOWN",
+   "note": "Chỉ xuất hiện trong danh sách nhận văn bản của Manulife (“Đồng gửi đến: … FA”) và nhãn vai trò của bảng quy tắc; không suy diễn nghĩa",
+   "group": "Chức danh",
+   "companies": [
+    "Manulife"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": [
+    {
+     "company": "Manulife",
+     "file_id": "0046M01_2026",
+     "source_id": "SRC-POL-MNL-002",
+     "page": 1,
+     "method": "text_search"
+    },
+    {
+     "company": "Manulife",
+     "file_id": "0047M01_2026",
+     "source_id": "SRC-POL-MNL-003",
+     "page": 1,
+     "method": "text_search"
+    },
+    {
+     "company": "Manulife",
+     "file_id": "0048M01_2026",
+     "source_id": "SRC-POL-MNL-001",
+     "page": 1,
+     "method": "text_search"
+    }
+   ]
+  },
+  {
+   "abbr": "VERIFIED_FACT",
+   "english": "Verified fact",
+   "vietnamese": "Sự thật đã kiểm: quan sát trực tiếp trong tài liệu gốc",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Evidence label",
+   "note": "Nhãn bằng chứng của dự án",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": [],
+   "aliases": [
+    "VERIFIED FACT"
+   ]
+  },
+  {
+   "abbr": "SOURCE_CLAIM",
+   "english": "Source claim",
+   "vietnamese": "Thông tin từ nguồn công khai hoặc bản tóm tắt, chưa đối chiếu toàn văn bản gốc",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Evidence label",
+   "note": "Dùng được nhưng cần kiểm lại trước khi ra quyết định",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": [],
+   "aliases": [
+    "SOURCE CLAIM"
+   ]
+  },
+  {
+   "abbr": "ASSUMPTION",
+   "english": "Assumption",
+   "vietnamese": "Giả định mô phỏng, có ghi phạm vi và mẫu số",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Evidence label",
+   "note": "Thay bằng số thật của doanh nghiệp thì kết quả tính lại",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "HYPOTHESIS",
+   "english": "Hypothesis",
+   "vietnamese": "Giả thuyết cần kiểm chứng bằng thí điểm hoặc dữ liệu",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Evidence label",
+   "note": "Chưa phải kết luận",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "PROPOSAL",
+   "english": "Proposal",
+   "vietnamese": "Đề xuất thiết kế, chưa phải chính sách đã ban hành",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Evidence label",
+   "note": "Chính sách Đề xuất 2026 mang nhãn này",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "UNKNOWN",
+   "english": "Unknown",
+   "vietnamese": "Chưa có dữ liệu — không quy về 0 hay hệ số mặc định",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Evidence label",
+   "note": "Ví dụ: doanh số thật, persistency thật, ROI thật",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "MODEL_OUTPUT",
+   "english": "Model output",
+   "vietnamese": "Kết quả mô phỏng của mô hình W24",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Evidence label",
+   "note": "Phụ thuộc giả định đang dùng; không phải số thực tế",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "CONDITIONAL",
+   "english": "Conditional",
+   "vietnamese": "Có điều kiện — chờ đối chiếu văn bản pháp lý hoặc dữ liệu bổ sung",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Evidence label",
+   "note": "Thường gắn với điều khoản pháp lý chưa đối chiếu toàn văn",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "CONFLICTING_EVIDENCE",
+   "english": "Conflicting evidence",
+   "vietnamese": "Các nguồn mâu thuẫn nhau; chưa tự phán xử, đã ghi nhận để quyết định",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Evidence label",
+   "note": "Ví dụ: Chubb W1 80% hay 50%",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": [],
+   "aliases": [
+    "CONFLICTING EVIDENCE"
+   ]
+  },
+  {
+   "abbr": "SOURCE_VERIFIED",
+   "english": "Source verified",
+   "vietnamese": "Quy tắc đã đối chiếu với văn bản nguồn",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Rule status",
+   "note": "Trạng thái trong thư viện quy tắc (trang Bằng chứng)",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "SOURCE_NOT_VERIFIED",
+   "english": "Source not verified",
+   "vietnamese": "Quy tắc chưa đối chiếu được với văn bản nguồn",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Rule status",
+   "note": "Không dùng như sự thật đã kiểm",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "MISSING_DEPENDENCY",
+   "english": "Missing dependency",
+   "vietnamese": "Quy tắc phụ thuộc văn bản khác không có trong 9 PDF",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Rule status",
+   "note": "Cần tài liệu bổ sung để mô hình hóa đầy đủ",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "TESTED_PASS",
+   "english": "Tested — pass",
+   "vietnamese": "Quy tắc đã có kiểm thử tính toán và đạt",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Rule status",
+   "note": "Trạng thái kiểm thử trong thư viện quy tắc",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "NOT_TESTED",
+   "english": "Not tested",
+   "vietnamese": "Quy tắc chưa có kiểm thử tính toán",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Rule status",
+   "note": "Trạng thái kiểm thử trong thư viện quy tắc",
+   "group": "Đề xuất W24",
+   "companies": [
+    "Chung"
+   ],
+   "english_status": "Diễn giải (văn bản không ghi tiếng Anh)",
+   "citations": []
+  },
+  {
+   "abbr": "NOT_IMPLEMENTED",
+   "english": "Not implemented",
+   "vietnamese": "Quy tắc chưa đưa vào mô hình tính",
+   "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
+   "market_equivalent": "Rule status",
+   "note": "Thường do thiếu tài liệu phụ thuộc hoặc ngoài phạm vi so sánh",
    "group": "Đề xuất W24",
    "companies": [
     "Chung"

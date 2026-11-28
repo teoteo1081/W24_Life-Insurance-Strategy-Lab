@@ -1,6 +1,6 @@
 # 03 — Chính sách Đề xuất 2026 & Phân vùng
 
-> `PROPOSAL` — không phải chính sách đã ban hành. Sinh bởi `scripts/build_phase2.py`; tham số ở `model/compensation/hybrid_scheme.py`. Kế thừa bộ tham số **Song Hành** đã hiệu chỉnh (hiệu chỉnh để không tầng nào thấp nhất thị trường ở K2 82%; trong K2 75–90% có điểm thấp hơn tối đa ~2%).
+> `PROPOSAL` — không phải chính sách đã ban hành. Sinh bởi `scripts/build_phase2.py`; tham số ở `model/compensation/hybrid_scheme.py`. Kế thừa bộ tham số **Song Hành** đã hiệu chỉnh (hiệu chỉnh để không tầng nào thấp hơn mức thấp nhất đã mô hình hóa trong mẫu 3 hãng ở K2 82%; trong K2 75–90% có điểm thấp hơn tối đa ~2%).
 
 ## 1. Khung chính sách
 
@@ -37,7 +37,7 @@ Hai cách đọc: **cùng FYP** (cùng năng suất ở mọi vùng) và **FYP v
 | M3 · Trưởng ban (phí thuần) | 40,8 | 40,8 | 40,8 | 36,3 | 40,8 | 31,8 | 40,8 | 28,6 | PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
 | M4 · Lãnh đạo khu vực (phí thuần) | 106,0 | 106,0 | 106,0 | 100,6 | 106,0 | 95,1 | 106,0 | 91,1 | PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
 
-## 4. Đáp ứng khác biệt vùng miền (`HYPOTHESIS` — repo không có dữ liệu hành vi theo vùng)
+## 4. Đáp ứng khác biệt vùng miền (`HYPOTHESIS` — chưa có dữ liệu hành vi theo vùng)
 
 | Miền | Giả thuyết hành vi | Cơ chế trong Chính sách Đề xuất 2026 |
 |---|---|---|
@@ -46,6 +46,8 @@ Hai cách đọc: **cùng FYP** (cùng năng suất ở mọi vùng) và **FYP v
 | Nam | Ưu tiên dòng tiền, tự chủ; quen mô hình HKD | Part-time thuần biến phí trả hàng tháng; lãnh đạo có thể chọn hình thức hợp đồng hộ kinh doanh như Manulife (cùng biểu phí — lợi ích thuế cần Pháp chế xác nhận) |
 
 ## 5. Chấm điểm so với 3 hãng (cùng Rubric 5 trụ cột, bản DEC-19)
+
+> **DRAFT — RESEARCH USE ONLY — NOT APPROVED FOR AUTOMATED PILOT OR DEPLOYMENT DECISIONS.** Điểm dưới đây là điểm thiết kế/mô phỏng, bên đề xuất tự chấm; chênh lệch giữa các phương án nhỏ hơn biên độ nhạy (Independent Audit W24-03) và phạm vi khoản được tính chưa tương đương (W24-12), nên **không dùng để xếp hạng** hay kết luận phương án nào tốt hơn.
 
 | Phương án | Điểm có trọng số (1–5) |
 |---|---:|

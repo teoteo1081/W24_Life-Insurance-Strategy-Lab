@@ -55,8 +55,9 @@ class TestHybridRules(unittest.TestCase):
         fyp = 360 / 12 / 0.30
         r3 = H.hybrid_agent_12m(fyp, 2, 85.0, "V4", "FULL_TIME", BASE)
         r1 = H.hybrid_agent_12m(fyp, 2, 85.0, "V1", "FULL_TIME", BASE)
-        self.assertGreater(r3["paid_next_years"], 0.0)          # 30% MDRT trả chậm → có MDRT
-        self.assertEqual(r1["paid_next_years"], 0.0)
+        # paid_next_years nay gồm cả thưởng nhất quán Q4 (trả năm sau, W24-05) -> so V4 với V1: chỉ V4 có MDRT (100% MDRT sang năm sau)
+        self.assertGreater(r3["paid_next_years"], r1["paid_next_years"])
+        self.assertGreater(r3["paid_next_years"] - r1["paid_next_years"], 0.0)
         # ngưỡng nhất quán: FYC 3,5tr/tháng ở V4 (≥ bậc 1 vùng 3,5) nhận thưởng nhất quán khi ngưỡng giãn còn 2,8; ngưỡng 4,0 cố định thì không
         from dataclasses import replace
         scaled = calc_proposal_agent_12m([3.5] * 12, [0.0] * 12, k2_pct=85.0, params=v3)

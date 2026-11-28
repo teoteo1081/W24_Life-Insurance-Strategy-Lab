@@ -102,23 +102,30 @@ def regional_params(base: ProposalParams, region: str, track: str) -> ProposalPa
 
 
 def hybrid_agent_12m(fyp_month: float, cc_month: int, k2: Optional[float], region: str, track: str,
-                     base: ProposalParams, fyc_rate: float = 0.30, syc_month: float = 0.0) -> Dict[str, float]:
+                     base: ProposalParams, fyc_rate: float = 0.30, syc_month: float = 0.0,
+                     is_new_agent: bool = False) -> Dict[str, float]:
     fyp_month = _fin(fyp_month, "fyp_month")
     fyc_rate = _fin(fyc_rate, "fyc_rate")
     if not 0.0 < fyc_rate <= 1.0:
         raise ValueError("fyc_rate must be in (0, 1]")
     p = regional_params(base, region, track)
     # Thưởng tính trên FYC chuẩn hóa (FYP × 30%); hoa hồng thật = FYP × tỷ lệ của sản phẩm
-    r = calc_proposal_agent_12m([fyp_month * NORMALIZED_FYC_RATE] * 12, [syc_month] * 12, k2_pct=k2, params=p)
+    # is_new_agent=True: đại lý mới chưa có K2 (K2=None hợp lệ); mặc định False -> K2=None vẫn là UNKNOWN và bị từ chối
+    r = calc_proposal_agent_12m([fyp_month * NORMALIZED_FYC_RATE] * 12, [syc_month] * 12, k2_pct=k2, is_new_agent=is_new_agent, params=p)
     commission = fyp_month * fyc_rate * 12
     adj = commission - r["fyc_total"]
     quota = FT_QUOTA_FYP_MONTH * _coef(region)
     allow_months = 12 if (track == "FULL_TIME" and fyp_month >= quota and cc_month >= FT_MIN_CC_MONTH and _k2_ok(k2)) else 0
     allowance = FT_ALLOWANCE_MONTH * _coef(region) * allow_months   # trợ cấp tỷ lệ theo hệ số vùng (Codex P1 9dea455: V3 đạt quota vượt trần 75%)
     total = r["total_earned"] + adj + allowance
+    # W24-05 (cùng quy tắc áp cho AIA [AIAVAD 2604-069 : 12]): khoản tính theo năm/quý chỉ xác định được sau kỳ -> trả năm sau.
+    # Đề xuất: phần 70% thưởng MDRT năm (30% còn lại đã là trả chậm) + thưởng nhất quán quý 4. Đầu vào đều theo tháng nên Q4 = 1/4.
+    # PROPOSAL: lịch chi trả của Đề xuất chưa được thiết kế chi tiết; đây là giả định nhất quán, không phải quy định.
+    annual_next = (r["bonus_annual_mdrt"] - r["deferred_post_y1"]) + r["bonus_q_consistency"] / 4.0
+    cash = r["cash_paid_y1"] + adj + allowance - annual_next
     return {"fyc_total": round(commission, 4), "bonuses": round(r["total_bonuses_earned"], 4), "allowance_fixed": round(allowance, 4),
-            "total_earned": round(total, 4), "cash_paid_y1": round(r["cash_paid_y1"] + adj + allowance, 4),
-            "paid_next_years": round(r["deferred_post_y1"] + r["accrued_t_plus_1_unpaid"], 4), "quota_fyp_month": round(quota, 4),
+            "total_earned": round(total, 4), "cash_paid_y1": round(cash, 4),
+            "paid_next_years": round(r["deferred_post_y1"] + r["accrued_t_plus_1_unpaid"] + annual_next, 4), "quota_fyp_month": round(quota, 4),
             "quota_met": allow_months > 0}
 
 

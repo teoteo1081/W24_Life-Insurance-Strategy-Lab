@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work — a strategy brief for an insurance executive
    IDEA central-bank style bulletin: finding as headline, ruled tables, one teal for the proposal
@@ -17,7 +17,7 @@
    TYPE Be Vietnam Pro (Vietnamese diacritics) for headlines and text
    LAYOUT title + finding across the top, sticky control bar, two charts side by side; stacks below 760px */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0d1416);--surface:light-dark(#ffffff,#121c1f);--tint:light-dark(#f3f6f6,#172327);
+  --bg:light-dark(#f7f5f0,#0d1416);--navy:light-dark(#0f2742,#cfe0f5);--surface:light-dark(#ffffff,#121c1f);--tint:light-dark(#f3f6f6,#172327);
   --ink:light-dark(#14161a,#e8eeee);--muted:light-dark(#4f5862,#a7b3b6);--line:light-dark(#dfe4e6,#26353a);
   --accent:light-dark(#0b5d63,#4fc1c4);--accent-ink:light-dark(#ffffff,#0d1416);--accent-soft:light-dark(#e3f1f1,#123236);
   --comp:light-dark(#5c6670,#8d9aa0);--alt:light-dark(#79838a,#7b8a90);
@@ -208,8 +208,12 @@ body.present #tabs button[data-tab="tune"],body.present #tabs button[data-tab="r
 .takeaway{font-size:17px;font-weight:600;line-height:1.45;margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;max-width:100ch}
 abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 abbr.gl{text-decoration:none;border-bottom:1px dotted currentColor;cursor:help}
-abbr.gl:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
-#gltip{position:fixed;z-index:60;padding:8px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}
+abbr.gl:focus-visible,.glb:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.glb{cursor:help;text-decoration:underline dotted;text-underline-offset:2px}
+#gltip{position:fixed;z-index:60;padding:10px 12px;border-radius:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:13.5px;line-height:1.45;box-shadow:0 10px 28px rgba(0,0,0,.28);pointer-events:none}
+#gltip .gtt{font-weight:700}#gltip .gte{color:var(--muted);font-weight:500}#gltip .gtv{margin-top:2px}
+#gltip .gtn{margin-top:6px;color:var(--muted);font-size:12.5px}#gltip .gts{margin-top:4px;color:var(--muted);font-size:12px}
+#gltip .gtc + .gtc{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 code{overflow-wrap:anywhere;word-break:break-word}   /* agy: đường dẫn dài tự xuống dòng trên 360–390px */
 #rq{min-width:min(22em,80vw)}   /* agy polish: không cụt placeholder */
 .glbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0 12px}.glbar input{min-width:min(22em,80vw)}.glbar input,.glbar select{display:block;margin-top:4px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
@@ -259,7 +263,57 @@ details.assume>summary{cursor:pointer;font-size:14.5px}details.assume ul{margin:
 #p-rubric td.n{white-space:normal;min-width:6.5em}#p-rubric td:first-child{min-width:11em}#p-rubric .ev{white-space:normal}
 /* Tab Tổng quan điều hành (1 màn hình): 4 KPI · 2 biểu đồ SVG thuần · 3 bước tiếp theo */
 #p-exec h2{margin:4px 0 2px}#p-exec .lede{margin:0 0 14px;color:var(--muted);max-width:100ch}
+.dctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px}.dctl .lb{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.drec{margin:0 0 14px;border-left:4px solid var(--s-plan)}.drec h3{margin:6px 0 4px;font-size:20px}.drec .lb{font-size:13px;color:var(--muted);font-weight:600}
+.dlead{font-size:16px;line-height:1.5;margin:4px 0 6px;max-width:95ch}.dcond ul{margin:4px 0 0;padding-left:0;list-style:none}.dcond li{margin:3px 0;font-size:14px}
+.dstory ol{margin:6px 0 0;padding-left:20px}.dstory li{margin:6px 0}.dstory .go{margin-left:6px}.dmore{margin-top:14px}.dmore summary{cursor:pointer;padding:4px 0}
+@media (max-width:980px){.dctl{grid-template-columns:1fr}}
+/* Thiết kế B (TJ chốt 2026-11-28): báo cáo phòng họp nền sáng + thanh Scenario Lab nền tối dính trên đầu */
+#p-exec .xeye{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin:4px 0 6px}
+#p-exec h2.xh{font:600 clamp(28px,4.2vw,44px)/1.1 "Newsreader",Georgia,serif;letter-spacing:-.01em;margin:0 0 10px;max-width:28ch;color:var(--navy)}
+.xlay{display:grid;grid-template-columns:1.4fr 1fr 1fr;border:1px solid var(--line);background:var(--surface);margin:0 0 16px;border-radius:4px}
+.xlay>div{padding:14px 16px;border-right:1px solid var(--line);font-size:14px;color:var(--muted)}.xlay>div:last-child{border-right:0}
+.xlay .lt{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--accent)}.xlay .lt span{display:block;letter-spacing:0;font-weight:500;color:var(--muted);font-size:12px}
+.xlay .orig{background:var(--tint);border-left:4px solid var(--navy)}
+.xlay blockquote{margin:6px 0 0;font:600 19px/1.4 "Newsreader",Georgia,serif;color:var(--ink)}.xlay ol{margin:6px 0 0;padding-left:18px}.xlay li{margin:3px 0}
+.dctl.card{position:sticky;top:0;z-index:6;background:#081325;color:#e6edf6;border:0;border-radius:10px;padding:12px 14px}
+.dctl .lb{color:#8ea0b8!important;font-size:11.5px!important;letter-spacing:.1em;text-transform:uppercase}.dctl .badge{background:#14243d;color:#a9b7ca;text-transform:none;letter-spacing:0}
+.dctl .seg button{background:transparent;border-color:#1d2f4c;color:#c3cfdd;min-height:34px;padding:4px 11px;border-radius:999px}
+.dctl .seg button[aria-pressed="true"]{background:#2dd4bf;border-color:#2dd4bf;color:#04121a}
+.drec.card{padding:0;overflow:hidden;border-left:0;border-radius:4px}.drec .drh{background:#0f2742;color:#fff;padding:9px 16px;font-size:12px;letter-spacing:.1em;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.drec .drh .badge{background:rgba(255,255,255,.14);color:#fff;letter-spacing:0;font-weight:500}.drec .drb{padding:12px 16px 14px}
+.drec h3{font:600 23px/1.25 "Newsreader",Georgia,serif}.drec h3 .badge{font:600 12.5px "Be Vietnam Pro",system-ui,sans-serif;vertical-align:middle}
+.xc .card .hd h3,.dstory>.lb{font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:600}
+.dstory ol{counter-reset:st;list-style:none;padding-left:0}.dstory li{counter-increment:st;position:relative;border-bottom:1px solid var(--line);padding:8px 0 8px 30px}
+.dstory li::before{content:counter(st);position:absolute;left:2px;top:4px;font:600 19px "Newsreader",Georgia,serif;color:var(--accent)}
+@media (max-width:980px){.xlay{grid-template-columns:1fr}.xlay>div{border-right:0;border-bottom:1px solid var(--line)}
+  .dctl.card{position:static;display:grid;grid-template-columns:1fr;gap:12px;padding:12px 14px}
+  .dctl .seg{flex-wrap:wrap}.dctl .seg button{white-space:normal}}
 .xk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+/* C10 · hướng dẫn nhanh phần mô phỏng + lựa chọn đang dùng + nhãn "đổi theo" */
+.dguide{margin:0 0 10px;padding:12px 16px}
+.dguide .dgh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.dguide .dga{display:flex;gap:6px;flex-wrap:wrap}
+.dsteps{margin:8px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 18px;font-size:13.5px;color:var(--muted)}
+.dsteps b{color:var(--ink)}
+@media (max-width:980px){.dsteps{grid-template-columns:1fr}}
+.dnow{display:grid;gap:4px;margin:-2px 0 14px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;font-size:13.5px;color:var(--muted)}
+.dnow b{color:var(--ink)}
+.dnow .lb{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.dep{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:0;text-transform:none;vertical-align:middle;
+  color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.dep.fixed{color:var(--muted);background:var(--tint);border-color:var(--line)}
+.xc .hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+@media (min-width:981px){.dctl{display:flex;flex-wrap:wrap;gap:8px 20px}.dctl>div{flex:none}.dctl .seg{flex-wrap:nowrap}.dctl .seg button{padding-inline:9px}}
+.dopt{list-style:none;padding:0;margin:6px 0 0;font-size:12.5px}.dopt li{margin:2px 0}
+.dfoot{margin:14px 0 0;text-align:center}
+@keyframes dflash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.dflash{animation:dflash 1.6s ease-out}
+@media (prefers-reduced-motion:reduce){.dflash{animation:none;outline:2px solid var(--accent)}}
+/* Thẻ KPI kiểu GA4 (AGY C10 · quick win): vạch màu trái, số lớn, đọc nhanh */
+.xk>.card{border-left:4px solid var(--comp)}
+.xk>.card:nth-child(1){border-left-color:var(--s-chubb)}.xk>.card:nth-child(2){border-left-color:var(--good)}
+.xk>.card:nth-child(3){border-left-color:var(--warn)}.xk>.card:nth-child(4){border-left-color:var(--accent)}
 .xk .card{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .xk .lb{font-size:13px;color:var(--muted);font-weight:600}.xk .v{font-size:28px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
 .xk .v small{font-size:15px;font-weight:600;color:var(--muted)}.xk .s{font-size:13px;color:var(--muted)}
@@ -311,15 +365,15 @@ footer{color:var(--muted);font-size:13.5px;padding-block:24px 40px;border-top:1p
   <button type="button" class="btn glbtn" id="guideOpen" aria-haspopup="dialog">? Hướng dẫn</button>
   <button type="button" class="btn glbtn" id="glOpen">📖 Từ điển &amp; 9 PDF</button>
   <div id="hero">
-  <h1>Chính sách thu nhập đại lý: trả ngang thị trường, chi phí co giãn theo chất lượng</h1>
-  <p class="sub">So sánh chính sách 2026 của AIA (kênh Alpha), Chubb Life và Manulife, và đề xuất Chính sách Đề xuất 2026 cho thị trường Việt Nam: chi trả giảm mạnh nhất khi tỷ lệ duy trì hợp đồng (K2) xấu đi, và giữ lại nhiều tiền trả chậm nhất.</p>
-  <div class="req"><b>Đề bài:</b> “Phân tích các chính sách thu nhập giữa các công ty, và đề xuất chính sách phù hợp tại thị trường VN, nhằm thúc đẩy gia tăng doanh số, chất lượng kinh doanh và hiệu quả về mặt chi phí (ROI).”</div>
+  <h1>Chính sách thu nhập đại lý: so sánh cơ chế 3 hãng và đề xuất thí điểm có điều kiện</h1>
+  <p class="sub">So sánh chính sách 2026 của AIA (kênh Alpha), Chubb Life và Manulife, và đề xuất Chính sách Đề xuất 2026 cho thị trường Việt Nam. Trong mô phỏng, chi trả của Chính sách Đề xuất co lại theo K2 giả định nhiều hơn 3 hãng đã mô hình hóa (độ nhạy chi phí, không phải bằng chứng chất lượng) và có tỷ trọng trả chậm cao hơn.</p>
+  <div class="req"><b>Đề bài:</b> “Bước 1: Phân tích các chính sách thu nhập giữa các công ty, và đề xuất chính sách phù hợp tại thị trường VN, nhằm thúc đẩy gia tăng doanh số, chất lượng kinh doanh và hiệu quả về mặt chi phí (ROI).”</div>
   <details class="assume"><summary><b>Đề bài không nêu ngân sách, chỉ tiêu hay quy mô — các giả định đang dùng</b></summary>
     <ul class="small">
-      <li><b>Ngân sách chi phí phân phối:</b> chưa có → trần tự đặt <b>tổng chi ≤ 75% FYP ở kịch bản xấu nhất</b>, cộng trần pháp lý Điều 52 TT 67/2023 cho thưởng & hỗ trợ (20–30% FYP, <span class="badge warn">CONDITIONAL</span>).</li>
+      <li><b>Ngân sách chi phí phân phối:</b> chưa có → trần tự đặt cho <b>tổng chi thu nhập kênh ≤ 75% FYP ở kịch bản xấu nhất</b>, cộng trần pháp lý Điều 52 TT 67/2023 cho thưởng & hỗ trợ (20–30% FYP, <span class="badge warn">CONDITIONAL</span>).</li>
       <li><b>Quy mô:</b> trang 1–3 dùng 1 khu vực <b>45 đại lý, 1,2 tỷ FYP/tháng</b> (1 lãnh đạo, 2 trưởng ban, 6 trưởng nhóm); nhóm Phân tích sâu dùng 1 vùng 12 tỷ FYP/năm. Hai mô hình khác nhau — không cộng trừ số giữa chúng.</li>
       <li><b>Chất lượng:</b> K2 85% là kịch bản chuẩn, K2 65% là kịch bản xấu.</li>
-      <li><b>ROI:</b> chưa có biên lợi nhuận (VNB) và chi phí vận hành của công ty → đo bằng <b>chi phí / FYP</b> và <b>chi phí / phí còn duy trì</b>, không phải ROI thực tế.</li>
+      <li><b>ROI:</b> chưa đo được — chưa có biên lợi nhuận (VNB) và chi phí vận hành của công ty. Trang chỉ báo <b>chỉ số chi phí</b> (chi phí / FYP, chi phí / phí còn duy trì), không phải ROI.</li>
       <li><b>Ưu tiên:</b> điểm tổng ở trang 2 cộng 5 tiêu chí theo mức quan trọng — đại lý bán đúng & giữ hợp đồng <b>25%</b> · an toàn chi phí <b>25%</b> · thu nhập đủ cạnh tranh để tuyển & giữ người <b>20%</b> · chính sách đơn giản, đại lý tự tính được <b>15%</b> · dễ vận hành & đúng luật <b>15%</b>.</li>
     </ul>
     <p class="small muted">Có số thật (ngân sách, chỉ tiêu, cơ cấu lực lượng) thì thay vào mô hình là tính lại — không cần đổi cấu trúc đề xuất.</p>
@@ -394,9 +448,9 @@ new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(brandTree))).obs
 brandTree(document.body);
 /* ---------- Trạng thái ---------- */
 const PLAN_META = {
-  song_hanh: {name: "Song Hành", star: true, desc: "Bản tiền thân của Chính sách Đề xuất 2026, tính trên mô hình 1 vùng 12 tỷ FYP/năm. Hiệu chỉnh ở K2 82%: tại đó không tầng nào bị trả thấp hơn đối thủ trả thấp nhất. Trong khoảng K2 75–90% có vài điểm thấp hơn tối đa khoảng 2% (lãnh đạo vùng ở K2 75–79%, đại lý FYC 15–35 tr/tháng); thưởng tái tục 50% như AIA; trả chậm 3 năm ở tầng quản lý và vùng. Chi phí thấp hơn nhờ cấu trúc: thưởng gắn K2, cắt chuỗi gián tiếp nhiều tầng, không phí cố định cao."},
+  song_hanh: {name: "Song Hành", star: true, desc: "Bản tiền thân của Chính sách Đề xuất 2026, tính trên mô hình 1 vùng 12 tỷ FYP/năm. Hiệu chỉnh ở K2 82%: tại đó không tầng nào thấp hơn mức thấp nhất đã mô hình hóa của AIA và Chubb Life trong mô hình này. Trong khoảng K2 75–90% có vài điểm thấp hơn tối đa khoảng 2% (lãnh đạo vùng ở K2 75–79%, đại lý FYC 15–35 tr/tháng); thưởng tái tục 50% như AIA; trả chậm 3 năm ở tầng quản lý và vùng. Chi phí thấp hơn nhờ cấu trúc: thưởng gắn K2, cắt chuỗi gián tiếp nhiều tầng, không phí cố định cao."},
   theo_chat: {name: "Song Hành siết K2", desc: "Biến thể của Song Hành, chỉ khác một điểm chính: sàn K2 65% (dưới mức này không có thưởng), giữ T+1 khi K2 dưới 70%, thưởng tháng thấp hơn 8%. Rẻ hơn khi K2 xấu, đổi lại thu nhập đại lý rơi đột ngột quanh ngưỡng 65%."},
-  can_bang: {name: "Tiết kiệm tối đa", desc: "Phương án ban đầu. Chi phí thấp nhất, nhưng mọi tầng đều bị trả thấp hơn đối thủ: rủi ro mất đại lý và quản lý giỏi. Dùng làm mốc so sánh."},
+  can_bang: {name: "Tiết kiệm tối đa", desc: "Phương án ban đầu. Chi phí mô phỏng thấp, nhưng trong mô hình 1 vùng thu nhập đại lý, quản lý trực tiếp và lãnh đạo vùng đều thấp hơn sàn thiết kế ở mọi mức K2 50–95% (đại lý, quản lý: so với AIA và Chubb Life; lãnh đạo vùng: gồm cả Manulife); quản lý gián tiếp chỉ thấp hơn ở một phần dải K2 — rủi ro mất đại lý và quản lý giỏi. Dùng làm mốc so sánh."},
   custom: {name: "Tự chỉnh", desc: "Bắt đầu từ Song Hành; kéo thông số ở tab “Tự chỉnh”."}
 };
 const state = {plan: "song_hanh", k2: 82, tab: "exec", exPeriod: "month", refOpen: false, tier: "agent", t1Open: "M2", t3Region: "V1", t3Basis: "regional_fyp",
@@ -454,10 +508,10 @@ function constraints(key, k2) {
   const e = planEnt(key, k2), fl = tierFloor(k2), ag = planAgent(key, k2, 15).total_3y;
   const aia = comp("AIA_Alpha_2026", k2);
   return [
-    {ok: ag >= fl.agent - 0.5, txt: "Đại lý (15tr FYC, 3 năm) không thấp nhất thị trường"},
-    {ok: e.role_mgr_direct_earned >= fl.mgr - 0.5, txt: "Quản lý trực tiếp không thấp nhất"},
-    {ok: e.role_leader_earned >= fl.leader - 0.5, txt: "Lãnh đạo vùng không thấp nhất (gồm Manulife)"},
-    {ok: e.earned_pct_fyp < aia.earned_pct_fyp, txt: "Tổng chi phí thấp hơn AIA (AIA chưa gồm gói Exchange/Pro)"},
+    {ok: ag >= fl.agent - 0.5, txt: "Đại lý (15tr FYC, 3 năm) đạt sàn thiết kế: không thấp hơn mức thấp nhất của AIA và Chubb Life (Manulife chưa mô hình hóa ở tầng này)"},
+    {ok: e.role_mgr_direct_earned >= fl.mgr - 0.5, txt: "Quản lý trực tiếp đạt sàn thiết kế (so với AIA và Chubb Life; Manulife chưa mô hình hóa ở tầng này)"},
+    {ok: e.role_leader_earned >= fl.leader - 0.5, txt: "Lãnh đạo vùng đạt sàn thiết kế (so với AIA, Chubb Life và Manulife)"},
+    {ok: e.earned_pct_fyp < aia.earned_pct_fyp, txt: "Tổng chi thu nhập kênh thấp hơn AIA (AIA chưa gồm gói Exchange/Pro)"},
     {ok: e.art52_bonus_pct_fyp <= 30, txt: "Thưởng đại lý ≤ 30% FYP (tham chiếu Điều 52 — CONDITIONAL)", cond: true}
   ];
 }
@@ -466,11 +520,11 @@ function constraints(key, k2) {
 const PRESETS = {
   ttbv: {name: "Tăng Trưởng Bền Vững", w: {G: 30, Q: 25, R: 25, P: 10, I: 10}},
   ba_tru: {name: "3 Trụ Cân Bằng", w: {G: 33, Q: 33, R: 34, P: 0, I: 0}},
-  chat_luong: {name: "Ưu tiên chất lượng", w: {G: 20, Q: 40, R: 20, P: 10, I: 10}},
+  chat_luong: {name: "Ưu tiên gắn chi trả với K2", w: {G: 20, Q: 40, R: 20, P: 10, I: 10}},
   tuyen_dung: {name: "Ưu tiên tuyển dụng", w: {G: 40, Q: 15, R: 15, P: 20, I: 10}},
   custom: {name: "Tự kéo trọng số", w: null}
 };
-const PILLARS = {G: "Doanh số", Q: "Chất lượng", R: "Chi phí & ROI", P: "Con người & giữ chân", I: "Triển khai"};
+const PILLARS = {G: "Doanh số", Q: "Gắn chi trả với K2 (độ nhạy chi phí, không đo chất lượng)", R: "Chi phí (chỉ số chi phí, không phải ROI)", P: "Con người & giữ chân", I: "Triển khai"};
 const QUAL = {
   anti: {aia: [3, "Vách đá FY 2027, thu hồi 6 tháng", ["AIA-CV-002", "AIA-CV-021"]],
          chubb: [5, "Top-up 0%, giữ T+1, phí âm đối xứng khi hủy", ["CHB-AG-001", "CHB-AG-005", "CHB-MG-002"]],
@@ -494,12 +548,12 @@ function criteria(k2) {
       note: "Căn cứ có từ trước khi chấm: bản đề xuất (Trang 3) coi vách đá FY <70% → 0% của AIA 2027 là rủi ro gãy lực lượng; tham số sàn K2 60% được đặt để tránh vách đá.",
       v: e => { let worst = 0; for (let k = 56; k <= 90; k++) { const a = e.plan ? planAgent(e.key, k, 15).total_3y : agentComp(e.key === "aia" ? "AIA" : "CHUBB", k, 15).total_3y;
         const b = e.plan ? planAgent(e.key, k - 1, 15).total_3y : agentComp(e.key === "aia" ? "AIA" : "CHUBB", k - 1, 15).total_3y; worst = Math.max(worst, a - b); } return worst; }},
-    {id: "R1", p: "R", name: "Tổng chi phí phân phối (% FYP)", up: false, unit: "%", v: e => e.ent.earned_pct_fyp},
+    {id: "R1", p: "R", name: "Tổng chi thu nhập kênh đại lý (% FYP; chưa gồm chi phí phân phối khác)", up: false, unit: "%", v: e => e.ent.earned_pct_fyp},
     {id: "R2", p: "R", name: "Chi phí trên mỗi đồng phí còn sống năm 2 (%)", up: false, unit: "%", v: e => e.ent.cost_per_persisted_y2_pct},
     {id: "R3", p: "R", name: "Tiền mặt chi năm 1 (% FYP)", up: false, unit: "%", v: e => e.ent.cash_y1_pct_fyp},
     {id: "R4", p: "R", name: `Chi phí trên phí còn sống khi K2 xấu đi (K2 ${low}%)`, up: false, unit: "%",
       v: e => e.plan ? planEnt(e.key, low).cost_per_persisted_y2_pct : comp(e.key === "aia" ? "AIA_Alpha_2026" : "Chubb_Agency_2026", low).cost_per_persisted_y2_pct},
-    {id: "P1", p: "P", name: "Số tầng không bị trả thấp nhất (đại lý, quản lý, lãnh đạo vùng)", up: true, unit: "/3",
+    {id: "P1", p: "P", name: "Số tầng đạt sàn thiết kế (không thấp hơn mức thấp nhất đã mô hình hóa; đại lý, quản lý, lãnh đạo vùng)", up: true, unit: "/3",
       v: e => { const fl = tierFloor(k2); return (e.agent(15) >= fl.agent - .5) + (e.ent.role_mgr_direct_earned >= fl.mgr - .5) + (e.ent.role_leader_earned >= fl.leader - .5); }},
     {id: "P2", p: "P", name: "Tỷ trọng trả chậm (giữ chân dài hạn)", up: true, unit: "%", v: e => e.ent.deferred_share_pct},
     {id: "I1", p: "I", name: "Độ đơn giản, dễ truyền thông (định tính)", up: true, qual: "simple"}
@@ -565,9 +619,9 @@ function renderOverview() {
   const plans = ["song_hanh", "theo_chat", "can_bang"].concat(key === "custom" ? ["custom"] : []);
   const cls = p => p === key ? "me" : "alt";
   const costItems = [{name: "AIA Alpha 2026", v: aia.earned_pct_fyp}, {name: "Chubb Life 2026", v: chb.earned_pct_fyp}]
-    .concat(plans.map(p => ({name: PLAN_META[p].name, v: planEnt(p, k2).earned_pct_fyp, cls: cls(p)}))).sort((x, y) => y.v - x.v);
+    .concat(plans.map(p => ({name: PLAN_META[p].name, v: planEnt(p, k2).earned_pct_fyp, cls: cls(p)})));   // thứ tự cố định — không sắp theo kết quả (LC3-01)
   const incItems = [{name: "AIA Alpha 2026", v: agA}, {name: "Chubb Life 2026", v: agC}]
-    .concat(plans.map(p => ({name: PLAN_META[p].name, v: planAgent(p, k2, 15).total_3y, cls: cls(p)}))).sort((x, y) => y.v - x.v);
+    .concat(plans.map(p => ({name: PLAN_META[p].name, v: planAgent(p, k2, 15).total_3y, cls: cls(p)})));   // thứ tự cố định (LC3-01)
   const dA = aia.earned_pct_fyp - e.earned_pct_fyp;
   const close = rank[0].e.key !== key
     ? `<p class="small muted">Theo bảng chấm điểm (góc nhìn “${esc(PRESETS[state.weightsPreset].name)}”), ${esc(rank[0].e.name)} được ${fmt(rank[0].total, 2)} điểm, ${esc(PLAN_META[key].name)} được ${fmt(me.total, 2)}. Chênh lệch nhỏ, chủ yếu do sàn K2 — xem tab Chấm điểm.</p>` : "";
@@ -575,18 +629,18 @@ function renderOverview() {
   <p class="finding" aria-live="polite">${esc(PLAN_META[key].name)}: chi phí ${pct(e.earned_pct_fyp)} FYP, ${dA >= 0 ? "thấp hơn AIA " + fmt(dA, 1) : "cao hơn AIA " + fmt(-dA, 1)} điểm; đại lý trung bình nhận ${fmt(ag)} triệu trong 3 năm (AIA ${fmt(agA)}, Chubb ${fmt(agC)}).</p>
   <p class="muted" style="max-width:90ch;margin:0 0 18px">${esc(PLAN_META[key].desc)}</p>
   <div class="grid g2">
-    <div class="card"><h3 style="margin-top:0">Tổng chi phí phân phối, % FYP (K2 ${k2}%)</h3>${barRows(costItems, "%", 1)}<p class="small muted" style="margin-bottom:0">Thấp hơn là tốt hơn. AIA chưa gồm gói Exchange/Exchange Pro.</p></div>
+    <div class="card"><h3 style="margin-top:0">Tổng chi thu nhập kênh đại lý, % FYP (K2 ${k2}%)</h3>${barRows(costItems, "%", 1)}<p class="small muted" style="margin-bottom:0">Chỉ gồm hoa hồng, thưởng và phí quản lý đã mô hình hóa — chưa gồm chi phí phân phối khác (văn phòng, đào tạo, tuyển dụng, marketing, công nghệ). Mô phỏng, không xếp hạng; thứ tự thanh cố định. AIA chưa gồm gói Exchange/Exchange Pro.</p></div>
     <div class="card"><h3 style="margin-top:0">Thu nhập 3 năm của đại lý trung bình, triệu VND</h3>${barRows(incItems, "", 0)}<p class="small muted" style="margin-bottom:0">Đại lý 15 triệu FYC/tháng, gồm hoa hồng, tái tục và thưởng. Manulife tầng đại lý: ${MNL_GAP}.</p></div>
   </div>
   <h2 style="margin-top:28px">Trả lời 3 vế của đề bài</h2>
   <div class="verdicts">
-    <div><b>Doanh số</b><span>Đại lý trung bình nhận ${fmt(ag)} triệu trong 3 năm, ${ag >= Math.min(agA, agC) - 0.5 ? "không thấp hơn đối thủ trả thấp nhất" : "<span class='no'>thấp hơn cả hai đối thủ</span>"}. Quản lý trực tiếp nhận ${fmt(e.role_mgr_direct_earned)} triệu/năm (AIA ${fmt(aia.role_mgr_direct_earned)}, Chubb ${fmt(chb.role_mgr_direct_earned)}). Trả ngang thị trường là điều kiện để giữ và tuyển được người.</span></div>
-    <div><b>Chất lượng</b><span>Thưởng nhân theo K2 và về 0 dưới sàn ${params(key).k2_hard_floor_pct}%. Đại lý trung bình nhận thêm ${fmt(planAgent(key, 85, 15).total_3y - planAgent(key, 60, 15).total_3y)} triệu nếu giữ K2 85% thay vì 60%. Áp dụng thêm cơ chế chống trục lợi của Chubb: giữ T+1, phí âm khi hủy, không trả hoa hồng phí đóng thêm.</span></div>
-    <div><b>Chi phí & ROI</b><span>Tổng chi phí ${pct(e.earned_pct_fyp)} FYP (AIA ${pct(aia.earned_pct_fyp)}, Chubb ${pct(chb.earned_pct_fyp)}); tiền mặt năm 1 ${pct(e.cash_y1_pct_fyp)}; chi phí trên mỗi đồng phí còn sống năm 2 là ${pct(e.cost_per_persisted_y2_pct)}. Đây là chi phí mô phỏng, không phải ROI thực tế — tab Thu nhập & chi phí cho phép nhập biên lợi nhuận thật.</span></div>
+    <div><b>Doanh số</b><span>Đại lý trung bình nhận ${fmt(ag)} triệu trong 3 năm, ${ag >= Math.min(agA, agC) - 0.5 ? "đạt sàn thiết kế (không thấp hơn mức thấp nhất của AIA và Chubb Life trong mô hình này)" : "<span class='no'>thấp hơn cả AIA và Chubb Life trong mô hình này</span>"}. Quản lý trực tiếp nhận ${fmt(e.role_mgr_direct_earned)} triệu/năm (AIA ${fmt(aia.role_mgr_direct_earned)}, Chubb ${fmt(chb.role_mgr_direct_earned)}). Mức trả cạnh tranh là điều kiện để giữ và tuyển được người (chưa kiểm chứng trên thị trường).</span></div>
+    <div><b>Cơ chế K2</b><span>Thưởng nhân theo K2 và về 0 dưới sàn ${params(key).k2_hard_floor_pct}%. Đại lý trung bình nhận thêm ${fmt(planAgent(key, 85, 15).total_3y - planAgent(key, 60, 15).total_3y)} triệu nếu giữ K2 85% thay vì 60%. Áp dụng thêm cơ chế chống trục lợi của Chubb: giữ T+1, phí âm khi hủy, không trả hoa hồng phí đóng thêm.</span></div>
+    <div><b>Chi phí (không phải ROI)</b><span>Tổng chi thu nhập kênh ${pct(e.earned_pct_fyp)} FYP (AIA ${pct(aia.earned_pct_fyp)}, Chubb ${pct(chb.earned_pct_fyp)}); tiền mặt năm 1 ${pct(e.cash_y1_pct_fyp)}; chi phí trên mỗi đồng phí còn sống năm 2 là ${pct(e.cost_per_persisted_y2_pct)}. Đây là chi phí mô phỏng, không phải ROI thực tế — tab Thu nhập & chi phí cho phép nhập biên lợi nhuận thật.</span></div>
   </div>
   <div class="grid g2" style="margin-top:20px">
     <div><h3 style="margin-top:0">Điều kiện tự đặt cho phương án</h3><ul class="checks">${cons.map(c => `<li><span class="${c.ok ? (c.cond ? "cond" : "ok") : "no"}">${c.ok ? "✓" : "✗"}</span><span>${esc(c.txt)}</span></li>`).join("")}</ul></div>
-    <div><h3 style="margin-top:0">Điểm chấm tổng hợp: ${fmt(me.total, 2)}/5, xếp ${rank.findIndex(t => t.e.key === key) + 1}/${rank.length}</h3>${close}<p class="small muted">Mọi con số là mô phỏng trên một vùng chuẩn 12 tỷ FYP/năm (20 đại lý × 15 triệu FYC/tháng, 4 quản lý, 1 lãnh đạo vùng). Pháp lý: CONDITIONAL, chờ đối chiếu toàn văn 44/2026/VBHN-TT-BTC.</p></div>
+    <div><h3 style="margin-top:0">Điểm thiết kế (nghiên cứu, không xếp hạng): ${fmt(me.total, 2)}/5</h3>${close}<p class="small muted">Mọi con số là mô phỏng trên một vùng chuẩn 12 tỷ FYP/năm (20 đại lý × 15 triệu FYC/tháng, 4 quản lý, 1 lãnh đạo vùng). Pháp lý: CONDITIONAL, chờ đối chiếu toàn văn 44/2026/VBHN-TT-BTC.</p></div>
   </div>`;
 }
 
@@ -659,8 +713,8 @@ function renderPackage() {
   const roles = K.roles.filter(r => ROLE_TIER[tier].some(t => r.Functional_Tier.startsWith(t)));
   const named = cos.map(([co, n], i) => ({n: co === "PLAN" ? PLAN_META[key].name : n.split(" (")[0], v: tot[i]})).filter(x => x.v != null);
   const me = named[0], comp2 = named.slice(1), hi = comp2.reduce((a, b) => b.v > a.v ? b : a), lo = comp2.reduce((a, b) => b.v < a.v ? b : a);
-  const pos = me.v >= hi.v - 0.5 ? "cao nhất" : me.v >= lo.v - 0.5 ? "không thấp hơn đối thủ trả thấp nhất" : "thấp hơn cả các đối thủ";
-  const take = `Ở cấp ${PKG_TIERS[tier].toLowerCase()}, ${hi.n} trả cao nhất (${fmt(hi.v)} ${unit}), ${lo.n} thấp nhất (${fmt(lo.v)} tr). ${me.n} ${fmt(me.v)} tr — ${pos}.${tier !== "leader" ? ` Manulife ở cấp này: ${MNL_GAP}.` : ""}`;
+  const pos = me.v >= lo.v - 0.5 ? "đạt sàn thiết kế (không thấp hơn mức thấp nhất đã mô hình hóa ở cấp này)" : "dưới sàn thiết kế";
+  const take = `Ở cấp ${PKG_TIERS[tier].toLowerCase()} (mô phỏng, không xếp hạng — phạm vi khoản chưa tương đương): ${comp2.map(x => `${x.n} ${fmt(x.v)}`).join(" · ")} ${unit}. ${me.n} ${fmt(me.v)} tr — ${pos}.${tier !== "leader" ? ` Manulife ở cấp này: ${MNL_GAP}.` : ""}`;
   $("p-package").innerHTML = `
   <h2>Gói thu nhập theo cấp: ${esc(PKG_TIERS[tier])}</h2>
   <p class="takeaway">${esc(take)}</p>
@@ -724,13 +778,13 @@ function renderCost() {
   const extra = (cur.total_earned - base.total_earned) / 1000;
   $("p-cost").innerHTML = `
   <h2>Chi phí toàn hệ thống (K2 = ${k2}%)</h2>
-  <div class="tbl-wrap"><table><thead><tr><th>Chính sách</th><th class="n">Tổng chi phí % FYP</th><th class="n">Tiền mặt năm 1</th><th class="n">Thưởng ĐL % FYP</th><th class="n">Chi phí / phí còn sống N2</th><th class="n">Biên gộp hòa vốn</th></tr></thead><tbody>
+  <div class="tbl-wrap"><table><thead><tr><th>Chính sách</th><th class="n">Tổng chi thu nhập kênh % FYP</th><th class="n">Tiền mặt năm 1</th><th class="n">Thưởng ĐL % FYP</th><th class="n">Chi phí / phí còn sống N2</th><th class="n">Biên gộp hòa vốn</th></tr></thead><tbody>
   ${ents.concat([{name: "AIA Alpha 2027", color: "var(--s-aia27)", ent: comp("AIA_Alpha_2027", k2)}]).map(x => `<tr class="${x.key === state.plan ? "plan" : ""}"><td><span class="dot" style="background:${x.color}"></span>${esc(x.name)}</td>
     <td class="n">${pct(x.ent.earned_pct_fyp)}</td><td class="n">${pct(x.ent.cash_y1_pct_fyp)}</td><td class="n">${pct(x.ent.art52_bonus_pct_fyp)}</td>
     <td class="n">${pct(x.ent.cost_per_persisted_y2_pct)}</td><td class="n">${pct(x.plan ? x.ent.breakeven_gross_margin_pct : x.ent.earned_pct_fyp + state.opex)}</td></tr>`).join("")}
   </tbody></table></div>
   <div class="grid g2" style="margin-top:12px">
-    <div class="card"><h3 style="margin-top:0">Tổng chi phí % FYP khi K2 thay đổi</h3>
+    <div class="card"><h3 style="margin-top:0">Tổng chi thu nhập kênh % FYP khi K2 thay đổi</h3>
       ${lineChart(series.map(s => ({name: s[0], color: s[1], dash: s[3], w: s[0] === PLAN_META[state.plan].name ? 3 : 2, pts: ks.map(k => [k, s[2](k)])})), {xlabel: "K2 (%)", xticks: [50, 60, 70, 80, 90], marker: k2, yd: 0, label: "Chi phí theo K2"})}
       <p class="small muted">K2 là <b>kịch bản</b>, không phải kết quả mô hình dự báo. Chi phí giảm khi K2 thấp vì thưởng bị cắt theo K2.</p></div>
     <div class="card"><h3 style="margin-top:0">Đánh đổi: ${esc(PLAN_META[state.plan].name)} phải bán thêm bao nhiêu?</h3>
@@ -756,7 +810,8 @@ function renderRubric() {
   });
   $("p-rubric").innerHTML = `
   <h2>Chấm điểm 5 chính sách (K2 = ${k2}%)</h2>
-  <p class="callout small"><b>Trang này khác bảng điểm ở trang 2.</b> Trang 2 chấm đề xuất cuối cùng (<b>Chính sách Đề xuất 2026</b>) với AIA, Chubb, Manulife. Trang này là công cụ thiết kế: so <b>3 biến thể của bộ tham số Song Hành</b> (nền của Chính sách Đề xuất 2026) với AIA và Chubb, cho kéo K2 và trọng số để thấy kết quả đổi thế nào. Biến thể dẫn đầu thay đổi theo trọng số — đó là lý do Chính sách Đề xuất 2026 giữ Song Hành và bổ sung chốt chặn K2, phân vùng.</p>
+  <p class="small"><b>Đời trước — chỉ để nghiên cứu.</b> Rubric 14 chỉ số trên mô hình 1 vùng 12 tỷ; điểm đổi khi thêm/bớt phương án (chuẩn hóa min-max). Không dùng để xếp hạng hay kết luận.</p>
+  <p class="callout small"><b>Trang này khác bảng điểm ở trang 2.</b> Trang 2 chấm đề xuất cuối cùng (<b>Chính sách Đề xuất 2026</b>) với AIA, Chubb, Manulife. Trang này là công cụ thiết kế: so <b>3 biến thể của bộ tham số Song Hành</b> (nền của Chính sách Đề xuất 2026) với AIA và Chubb, cho kéo K2 và trọng số để thấy kết quả đổi thế nào. Điểm từng biến thể đổi theo trọng số (bảng điểm chỉ dùng nghiên cứu, không phải xếp hạng) — đó là lý do Chính sách Đề xuất 2026 giữ Song Hành và bổ sung chốt chặn K2, phân vùng.</p>
   <p class="muted small">Mỗi tiêu chí đo bằng số từ mô hình (hoặc định tính có bằng chứng), quy về thang 1–5 <b>tương đối trong nhóm so sánh</b>: tốt nhất = 5, kém nhất = 1. Trụ = trung bình tiêu chí; tổng = trung bình trụ theo trọng số. Pháp lý là <b>cổng bắt buộc</b>, không cộng điểm: mọi phương án đang ở trạng thái <span class="badge warn">CONDITIONAL</span> chờ đối chiếu toàn văn 44/2026/VBHN-TT-BTC.</p>
   <div class="card" style="margin:10px 0">
     <div class="ctl"><span class="lbl">Góc nhìn chấm điểm</span><div class="seg" id="wSeg">${Object.entries(PRESETS).map(([k, p]) => `<button type="button" data-w="${k}" aria-pressed="${state.weightsPreset === k}">${esc(p.name)}</button>`).join("")}</div></div>
@@ -767,11 +822,11 @@ function renderRubric() {
     const top = Math.max(...r.vals.map(v => v.score));
     return `<tr><td>${esc(r.c.id)} · ${esc(r.c.name)}${r.c.note ? `<div class="small muted">${esc(r.c.note)}</div>` : ""}</td>${r.vals.map(v => `<td class="n ${Math.abs(v.score - top) < 1e-9 ? "win" : ""}" title="${esc(v.note || "")}"><span class="score">${fmt(v.score, 1)}</span><div class="small muted">${r.c.qual ? esc(v.note) : fmt(v.raw, r.c.unit === "%" ? 1 : 0) + (r.c.unit === "%" ? "%" : r.c.unit === "/3" ? "/3" : "tr")}</div>${v.rules ? v.rules.map(id => ruleChip(id)).join("") : ""}</td>`).join("")}</tr>`;
   }).join("")).join("")}
-  <tr><th>Tổng điểm</th>${sc.totals.map(t => `<th class="n ${t === best ? "win" : ""}">${fmt(t.total, 2)}</th>`).join("")}</tr>
+  <tr><th>Tổng điểm</th>${sc.totals.map(t => `<th class="n">${fmt(t.total, 2)}</th>`).join("")}</tr>
   </tbody></table></div>
-  <h3>Độ nhạy: phương án dẫn đầu ở từng góc nhìn</h3>
-  <div class="tbl-wrap"><table><thead><tr><th>Góc nhìn</th><th>Dẫn đầu</th><th>Dẫn đầu nếu bỏ Q3</th><th>Thứ tự</th></tr></thead><tbody>
-  ${sens.map(s => `<tr><td>${esc(s.name)}</td><td><b>${esc(s.win)}</b></td><td>${esc(s.win2)}</td><td class="small">${s.list.map(t => esc(t.e.name) + " " + fmt(t.total, 2)).join(" · ")}</td></tr>`).join("")}</tbody></table></div>
+  <h3>Độ nhạy trọng số (chỉ nghiên cứu — không phải xếp hạng)</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Góc nhìn</th><th>Điểm từng phương án (xếp theo tên)</th></tr></thead><tbody>
+  ${sens.map(s => `<tr><td>${esc(s.name)}</td><td class="small">${s.list.slice().sort((x, y) => x.e.name.localeCompare(y.e.name)).map(t => esc(t.e.name) + " " + fmt(t.total, 2)).join(" · ")}</td></tr>`).join("")}</tbody></table></div>
   <p class="note">Bảng chấm điểm do người làm bài thiết kế (chưa được hiệu chỉnh độc lập). Điểm tương đối thay đổi khi thêm/bớt phương án. Tiêu chí định tính (Q2, I1) có nêu căn cứ để người đọc tự đánh giá lại. Q1 và R4 thưởng cho việc cắt thưởng mạnh khi K2 thấp; Q3 đo mặt trái của cơ chế đó (cú sốc thu nhập). Cột “nếu bỏ Q3” cho thấy kết luận phụ thuộc Q3 đến đâu.</p>`;
   document.querySelectorAll("#wSeg button").forEach(b => b.onclick = () => {
     state.weightsPreset = b.dataset.w; if (PRESETS[b.dataset.w].w) state.weights = Object.assign({}, PRESETS[b.dataset.w].w); renderAll(); });
@@ -791,7 +846,8 @@ const TUNE = [
 function renderTune() {
   const p = state.custom, k2 = state.k2;
   const get = t => t[1] == null ? p[t[0]] : p[t[0]][t[1]];
-  const show = (t, v) => t[6].startsWith("%") ? fmt(v * 100, 1) + t[6] : fmt(v, t[5] < 1 ? 1 : 0) + " " + t[6];
+  /* tham số *_pct đã lưu theo % (vd. sàn K2 = 60) — chỉ nhân 100 với tham số lưu dạng tỷ lệ (0,105 → 10,5%) */
+  const show = (t, v) => t[0].endsWith("_pct") ? fmt(v, 0) + t[6] : t[6].startsWith("%") ? fmt(v * 100, 1) + t[6] : fmt(v, t[5] < 1 ? 1 : 0) + " " + t[6];
   let ok = true, msg = ""; try { E.validate(JSON.parse(JSON.stringify(p))); } catch (er) { ok = false; msg = er.message; }
   const e = ok ? planEnt("custom", k2) : null, sh = planEnt("song_hanh", k2), cons = ok ? constraints("custom", k2) : [];
   const d = (a, b, suf) => { const x = a - b; return `<span class="${Math.abs(x) < 1e-9 ? "muted" : ""}">${x > 0 ? "+" : ""}${fmt(x, 1)}${suf}</span>`; };
@@ -804,7 +860,7 @@ function renderTune() {
     <div class="card">${ok ? `
       <div class="badges">${cons.map(c => `<span class="badge ${c.ok ? (c.cond ? "warn" : "good") : "bad"}">${c.ok ? "✓" : "✗"} ${esc(c.txt)}</span>`).join("")}</div>
       <div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>Chỉ số (K2 ${k2}%)</th><th class="n">Tự chỉnh</th><th class="n">so với Song Hành</th></tr></thead><tbody>
-        <tr><td>Tổng chi phí % FYP</td><td class="n">${pct(e.earned_pct_fyp)}</td><td class="n">${d(e.earned_pct_fyp, sh.earned_pct_fyp, " điểm")}</td></tr>
+        <tr><td>Tổng chi thu nhập kênh % FYP</td><td class="n">${pct(e.earned_pct_fyp)}</td><td class="n">${d(e.earned_pct_fyp, sh.earned_pct_fyp, " điểm")}</td></tr>
         <tr><td>Tiền mặt năm 1 % FYP</td><td class="n">${pct(e.cash_y1_pct_fyp)}</td><td class="n">${d(e.cash_y1_pct_fyp, sh.cash_y1_pct_fyp, " điểm")}</td></tr>
         <tr><td>Chi phí / phí còn sống N2</td><td class="n">${pct(e.cost_per_persisted_y2_pct)}</td><td class="n">${d(e.cost_per_persisted_y2_pct, sh.cost_per_persisted_y2_pct, " điểm")}</td></tr>
         <tr><td>Đại lý 3 năm — 5tr FYC</td><td class="n">${fmt(planAgent("custom", k2, 5).total_3y)}</td><td class="n">${d(planAgent("custom", k2, 5).total_3y, planAgent("song_hanh", k2, 5).total_3y, "tr")}</td></tr>
@@ -858,24 +914,24 @@ function renderMethod() {
     <tr><th>Tổng</th><th></th>${yrs.map(r => `<th class="n">${fmt(180 + r.syc + r.b.total, 1)}</th>`).join("")}</tr>
   </tbody></table></div>
   <p class="small muted">Hệ số K2 của phương án: ≥ 85% → 1,20 · ≥ 80% → 1,10 · ≥ 75% → 1,00 · ≥ 70% → 0,85 · ≥ sàn ${p.k2_hard_floor_pct}% → 0,60 · dưới sàn → 0. Đối thủ dùng đúng công thức trong tài liệu của họ (mỗi công thức gắn mã quy tắc — xem tab Bằng chứng).</p>
-  <h3>2. Tổng chi phí toàn hệ thống — 1 vùng 12.000tr FYP/năm</h3>
+  <h3>2. Tổng chi thu nhập kênh toàn hệ thống — 1 vùng 12.000tr FYP/năm</h3>
   <div class="tbl-wrap"><table><thead><tr><th>Lớp chi phí</th><th class="n">${esc(PLAN_META[key].name)}</th><th class="n">AIA Alpha 2026</th><th class="n">Chubb Life 2026</th></tr></thead><tbody>
     ${layerNames.map((n, i) => `<tr><td>${n}</td><td class="n">${fmt(mine[i], 1)}</td><td class="n">${fmt(lay(a)[i], 1)}</td><td class="n">${fmt(lay(c)[i], 1)}</td></tr>`).join("")}
-    <tr><th>Tổng chi phí</th><th class="n">${fmt(e.total_earned, 1)}</th><th class="n">${fmt(a.total_earned_vnd_m, 1)}</th><th class="n">${fmt(c.total_earned_vnd_m, 1)}</th></tr>
+    <tr><th>Tổng chi thu nhập kênh</th><th class="n">${fmt(e.total_earned, 1)}</th><th class="n">${fmt(a.total_earned_vnd_m, 1)}</th><th class="n">${fmt(c.total_earned_vnd_m, 1)}</th></tr>
     <tr><td>÷ 12.000tr FYP</td><td class="n">${pct(e.earned_pct_fyp)}</td><td class="n">${pct(a.earned_pct_fyp)}</td><td class="n">${pct(c.earned_pct_fyp)}</td></tr>
   </tbody></table></div>
   <p class="small muted">Phương án ${esc(PLAN_META[key].name)}: C = 3.600 × min(trần ${fmt(p.mgr_direct_max_rate * 100, 1)}%, ${fmt(p.mgr_direct_base_rate * 100, 1)}% × ${fmt(kf, 2)}); D = C × 50% × ${fmt(p.mgr_indirect_l1_rate * 100, 0)}%; E = ${fmt(p.rd_base_monthly, 2)}tr × 12 × 131,25% + 3.600 × ${fmt(p.rd_direct_fyc_rate * 100, 2)}% × ${fmt(kf, 2)}; F (chỉ khi K2 ≥ 75%) = 3.600 × ${fmt(p.mgr_deferred_3y_rate * 100, 2)}% + phần override vùng × ${fmt(p.rd_deferred_3y_share * 100, 0)}%. Doanh thu chỉ tính một lần, không cộng trùng giữa các tầng.</p>
   <h3>3. Các chỉ số khác</h3>
   <div class="tbl-wrap"><table><thead><tr><th>Chỉ số</th><th>Công thức</th><th class="n">Giá trị</th></tr></thead><tbody>
-    ${tr("Tiền mặt năm 1 (% FYP)", "(tổng chi phí − lớp F trả chậm) ÷ 12.000", e.cash_y1_pct_fyp)}
-    ${tr("Chi phí / phí còn sống năm 2 (%)", "tổng chi phí ÷ (12.000 × K2)", e.cost_per_persisted_y2_pct)}
+    ${tr("Tiền mặt năm 1 (% FYP)", "(tổng chi thu nhập kênh − lớp F trả chậm) ÷ 12.000", e.cash_y1_pct_fyp)}
+    ${tr("Chi phí / phí còn sống năm 2 (%)", "tổng chi thu nhập kênh ÷ (12.000 × K2)", e.cost_per_persisted_y2_pct)}
     ${tr("Thưởng đại lý (% FYP)", "lớp B ÷ 12.000 — so ngưỡng tham chiếu 30% Điều 52 (CONDITIONAL)", e.art52_bonus_pct_fyp)}
-    ${tr("Biên gộp hòa vốn (%)", "tổng chi phí % FYP + OpEx " + state.opex + "%", e.breakeven_gross_margin_pct)}
+    ${tr("Biên gộp hòa vốn (%)", "tổng chi thu nhập kênh % FYP + OpEx " + state.opex + "%", e.breakeven_gross_margin_pct)}
   </tbody></table></div>
   <h3>4. Bảng chấm điểm</h3>
   <p class="small">Mỗi tiêu chí: điểm = 1 + 4 × (giá trị − kém nhất) ÷ (tốt nhất − kém nhất) trong nhóm 5 chính sách đang so (tiêu chí “thấp hơn tốt hơn” thì đảo chiều). Điểm trụ = trung bình các tiêu chí của trụ. Tổng = Σ (điểm trụ × trọng số) ÷ Σ trọng số. Hai tiêu chí định tính chấm 1–5 kèm lý do và mã quy tắc.</p>
   <h3>5. “Cần bán thêm bao nhiêu”</h3>
-  <p class="small">Lợi nhuận = (biên đóng góp − OpEx) × FYP − chi phí phân phối. Khi FYP tăng (1 + u) nhờ thêm đại lý cùng năng suất, mọi chi phí tăng theo tỷ lệ trừ phí cơ bản lãnh đạo vùng. Giải u sao cho lợi nhuận phương án đang xem = lợi nhuận phương án Cân bằng ở FYP hiện tại.</p>`;
+  <p class="small">Lợi nhuận = (biên đóng góp − OpEx) × FYP − tổng chi thu nhập kênh (mô phỏng); OpEx đại diện cho chi phí phân phối khác. Khi FYP tăng (1 + u) nhờ thêm đại lý cùng năng suất, mọi chi phí tăng theo tỷ lệ trừ phí cơ bản lãnh đạo vùng. Giải u sao cho lợi nhuận phương án đang xem = lợi nhuận phương án Cân bằng ở FYP hiện tại.</p>`;
 }
 
 /* Một nguồn đếm duy nhất cho số tài liệu/trang: DATA.pdfs (mục lục PDF), không ghi cứng số */
@@ -896,7 +952,7 @@ function renderEvidence() {
     <td class="n">${n ? im + `<div class="bar"><i style="width:${im / n * 100}%"></i></div>` : "—"}</td><td class="n">${n ? tp + `<div class="bar"><i style="width:${tp / n * 100}%"></i></div>` : "—"}</td>
     <td class="small">${/^public$/i.test(s.confidentiality || "") ? "Văn bản pháp luật công khai" : "Chính sách thu nhập của hãng"}</td><td>${f.url ? `<a class="ev" target="_blank" rel="noopener" href="${evUrl(f.sid)}">${DOC}Xem toàn văn</a>` : '<span class="muted small">chưa có bản online</span>'}</td></tr>`; }).join("")}
   </tbody></table></div>
-  <p class="note">Độ phủ: ${fmt(cov.pages)} trang trong ${cov.docs.length} tài liệu đã đọc và phân loại (tự kiểm của người trích xuất). Thư viện ${K.rules.length} quy tắc trích từ ${cov.ruled.length} tài liệu (${fmt(cov.ruledPages)} trang)${cov.unruled.length ? `; ${cov.unruled.length} tài liệu bổ sung sau (${cov.unruled.map(f => esc(f.file_id)).join(", ")} — ${fmt(cov.pages - cov.ruledPages)} trang) mới dùng cho bảng so sánh ở trang 1–2 và ma trận quyền lợi, <b>chưa trích thành quy tắc</b> nên cột quy tắc để “—”` : ""}.${DATA.public_build ? ' Bản công khai: 2 văn bản Manulife ghi "thông tin mật" đã được lược khỏi danh sách.' : ""} Một số quy tắc phụ thuộc văn bản chưa có (ví dụ Chubb 260005V, biểu hoa hồng AIA) nên chưa lập trình được — hiển thị đúng trạng thái, không giấu.</p>
+  <p class="note">Độ phủ: ${fmt(cov.pages)} trang trong ${cov.docs.length} tài liệu đã đọc và phân loại (tự kiểm của người trích xuất). Thư viện ${K.rules.length} quy tắc trích từ ${cov.ruled.length} tài liệu (${fmt(cov.ruledPages)} trang)${cov.unruled.length ? `; ${cov.unruled.length} tài liệu bổ sung sau (${cov.unruled.map(f => esc(f.file_id)).join(", ")} — ${fmt(cov.pages - cov.ruledPages)} trang) mới dùng cho bảng so sánh ở trang 1–2 và ma trận quyền lợi, <b>chưa trích thành quy tắc</b> nên cột quy tắc để “—”` : ""}.${DATA.public_build ? "" : ""} Một số quy tắc phụ thuộc văn bản chưa có (ví dụ Chubb 260005V, biểu hoa hồng AIA) nên chưa lập trình được — hiển thị đúng trạng thái, không giấu.</p>
   <h2 style="margin-top:20px">Kiểm mẫu độc lập 14 quy tắc ↔ trang PDF</h2>
   <div class="tbl-wrap"><table><thead><tr><th>Quy tắc</th><th>Trang</th><th>Kết quả</th><th>Bằng chứng trên trang</th></tr></thead><tbody>
   ${K.spot_check.map(s => `<tr><td>${ruleChip(s.rule, true)}</td><td class="small">${esc(s.where)}</td><td>${esc(s.result)}</td><td class="small">${esc(s.evidence)}</td></tr>`).join("")}</tbody></table></div>
@@ -934,7 +990,7 @@ function renderAssume() {
     <div class="card" style="grid-column:1/-1"><h3 style="margin-top:0">Thuật ngữ</h3><p class="small">Rê chuột (hoặc chạm) vào chữ có gạch chấm để xem giải nghĩa. Bảng đầy đủ ${GL.length} thuật ngữ, kèm trang tài liệu gốc: trang <b>Phụ lục: Từ điển &amp; ${(DATA.pdfs || []).length} PDF</b>.</p></div>
     <div class="card"><h3 style="margin-top:0">Pháp lý — CONDITIONAL</h3><p class="small">Ngưỡng Điều 51/52 TT 67/2023, NĐ 97/2026, TT 96/2026 đang tham chiếu từ bản tóm tắt công khai (SOURCE_NOT_VERIFIED). Cần Pháp chế đối chiếu toàn văn hợp nhất 44/2026/VBHN-TT-BTC trước khi ban hành. Hai mâu thuẫn trong tài liệu gốc (Chubb W1 80% vs 50%; AIA làm tròn FY) đang chờ quyết định.</p></div>
     <div class="card"><h3 style="margin-top:0">Thuế & bối cảnh thu nhập</h3>
-      <p class="small">Thuế TNCN áp gần như giống nhau cho mọi hãng nên <b>không đổi thứ hạng</b>; chỉ ảnh hưởng thu nhập thực nhận. Bằng chứng duy nhất trong bộ tài liệu: AIA tạm khấu trừ 10% thuế trên phí giới thiệu chuyên viên mới ${ruleChip("AIA-CV-013")} (trang 8). Mức thuế chung cho thu nhập đại lý: <b>chưa đối chiếu văn bản</b>.</p>
+      <p class="small">Thuế TNCN áp gần như giống nhau cho mọi hãng nên <b>không đổi kết quả so sánh</b>; chỉ ảnh hưởng thu nhập thực nhận. Bằng chứng duy nhất trong bộ tài liệu: AIA tạm khấu trừ 10% thuế trên phí giới thiệu chuyên viên mới ${ruleChip("AIA-CV-013")} (trang 8). Mức thuế chung cho thu nhập đại lý: <b>chưa đối chiếu văn bản</b>.</p>
       <div class="sl"><div class="row"><span>Thu nhập bình quân tham chiếu (triệu/tháng) — nhập từ nguồn chính thức</span></div>
         <input type="number" id="avgInc" aria-label="Thu nhập bình quân tham chiếu, triệu đồng mỗi tháng" min="1" step="0.1" placeholder="ví dụ: số GSO mới nhất" value="${state.avgIncome || ""}" style="font:inherit;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text)"></div>
       <p class="small" id="avgOut">${state.avgIncome ? `Đại lý trung bình (15tr FYC) năm 1 theo ${esc(PLAN_META[state.plan].name)}: ${fmt(ag15 / 12, 1)}tr/tháng ≈ <b>${fmt(ag15 / 12 / state.avgIncome, 1)} lần</b> mức tham chiếu.` : "Chưa nhập số tham chiếu."}</p></div>
@@ -956,14 +1012,14 @@ function renderAll() {
   document.querySelectorAll("#planSeg button").forEach(b => b.onclick = () => { state.plan = b.dataset.plan; renderAll(); });
   $("k2").value = state.k2;
   /* Nhóm "Phân tích sâu" gập mặc định (máy tính) để menu chính chỉ còn đề bài + 3 trang + phụ lục */
-  $("tabs").innerHTML = TABS.map(([k, n, , grp], i) => (grp === "ref" && (!TABS[i - 1] || TABS[i - 1][3] !== "ref") ? `<button type="button" class="navsep" id="refToggle" aria-expanded="${state.refOpen}">${state.refOpen ? "▾" : "▸"} Phân tích sâu &amp; công cụ (${TABS.filter(t => t[3] === "ref").length})</button>` : "")
+  $("tabs").innerHTML = TABS.map(([k, n, , grp], i) => (grp === "ref" && (!TABS[i - 1] || TABS[i - 1][3] !== "ref") ? `<button type="button" class="navsep" id="refToggle" aria-expanded="${state.refOpen}">${state.refOpen ? "▾" : "▸"} Phụ lục: mô hình 1 vùng đời trước &amp; công cụ (${TABS.filter(t => t[3] === "ref").length})</button>` : "")
     + `<button type="button" data-tab="${k}" class="${grp === "ref" ? "ref" : ""}" ${state.tab === k ? 'aria-current="page"' : ""}><span class="stepn">${k === "exec" ? "★" : k === "glossary" ? "📖" : grp === "ref" ? "·" : i}</span>${n}</button>`).join("");
   $("glOpen").textContent = `📖 Từ điển & ${(DATA.pdfs || []).length} PDF`;
-  document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.onclick = () => { state.tab = b.dataset.tab; showTab(); window.scrollTo(0, 0); });
+  document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.onclick = () => navGo(b.dataset.tab));
   $("refToggle").onclick = () => {   // chỉ đổi hiện/ẩn — không vẽ lại cả trang (trước đây ~160ms, gây giật)
     state.refOpen = !state.refOpen;
     $("refToggle").setAttribute("aria-expanded", state.refOpen);
-    $("refToggle").firstChild.textContent = (state.refOpen ? "▾" : "▸") + " Phân tích sâu & công cụ (" + TABS.filter(t => t[3] === "ref").length + ")";
+    $("refToggle").firstChild.textContent = (state.refOpen ? "▾" : "▸") + " Phụ lục: mô hình 1 vùng đời trước & công cụ (" + TABS.filter(t => t[3] === "ref").length + ")";
     const t = TABS.find(x => x[0] === state.tab) || TABS[0];
     $("tabs").classList.toggle("refclosed", !state.refOpen && t[3] !== "ref");
   };
@@ -1050,10 +1106,10 @@ function execSummaryHtml() {
   const es = DATA.exec_summary;
   if (!es || !es.agent || !es.agent.length) return "";
   const vtag = v => /^Thơm/.test(v) ? "good" : /^(Không|Thấp)/.test(v) ? "bad" : "";
-  return `<details class="exsum"><summary><b>Tóm tắt nhanh — 2 góc nhìn</b> <span class="muted small">(đại lý/quản lý “kèo thơm hay không?” · công ty: tổng chi & stress test) — bấm để mở</span></summary>
-  <p class="small muted">Tổng hợp từ kết quả mô hình, không tính lại. K2 85%, hoa hồng năm đầu 30% FYP, triệu đồng. Tháng = năm / 12, Quý = năm / 4 — bình quân quy đổi, đã gồm thưởng quý/năm/M-Star/MDRT nếu có. L1 = thu nhập cá nhân gồm tái tục; L2–L4 = phí quản lý thuần. Chính sách Đề xuất 2026: Vùng I, Full-time. “Kèo thơm?” so với mức thấp nhất của các hãng cùng tầng (≥1,2 lần = thơm).${DATA.public_build ? ' Bản công khai: Manulife tầng 1–3 đã lược.' : ""}</p>
-  <div class="tbl-wrap"><table class="exsum-t"><thead><tr><th>Tầng</th><th>Hãng · chức danh</th><th class="n">Tháng</th><th class="n">Quý</th><th class="n">Năm</th><th>Kèo thơm?</th><th>Nhận xét</th></tr></thead><tbody>
-  ${es.agent.map(r => `<tr class="${r.scheme === "Hybrid" ? "hl" : ""}"><td class="small">${esc(r.tier)}</td><td><b>${esc(r.name)}</b><div class="small muted">${esc(r.title)}</div></td><td class="n">${fmt(r.month, 1)}</td><td class="n">${fmt(r.quarter, 1)}</td><td class="n">${fmt(r.year, 0)}</td><td><span class="badge ${vtag(r.verdict)}">${esc(r.verdict)}</span></td><td class="small">${linkifyCites(r.comment)}</td></tr>`).join("")}
+  return `<details class="exsum"><summary><b>Tóm tắt nhanh — 2 góc nhìn</b> <span class="muted small">(đại lý/quản lý: thu nhập có hấp dẫn không · công ty: tổng chi & stress test) — bấm để mở</span></summary>
+  <p class="small muted">Tổng hợp từ kết quả mô hình, không tính lại. K2 85%, hoa hồng năm đầu 30% FYP, triệu đồng. Tháng = năm / 12, Quý = năm / 4 — bình quân quy đổi, đã gồm thưởng quý/năm/M-Star/MDRT nếu có. L1 = thu nhập cá nhân gồm tái tục; L2–L4 = phí quản lý thuần. Chính sách Đề xuất 2026: Vùng I, Full-time. “Mức hấp dẫn” so với mức thấp nhất đã mô hình hóa của các hãng cùng tầng (≥1,2 lần = hấp dẫn), không phải xếp hạng.${DATA.public_build ? "" : ""}</p>
+  <div class="tbl-wrap"><table class="exsum-t"><thead><tr><th>Tầng</th><th>Hãng · chức danh</th><th class="n">Tháng</th><th class="n">Quý</th><th class="n">Năm</th><th>Mức hấp dẫn</th><th>Nhận xét</th></tr></thead><tbody>
+  ${es.agent.map(r => `<tr class="${r.scheme === "Hybrid" ? "hl" : ""}"><td class="small">${esc(r.tier)}</td><td><b>${esc(r.name)}</b><div class="small muted">${esc(r.title)}</div></td><td class="n">${fmt(r.month, 1)}</td><td class="n">${fmt(r.quarter, 1)}</td><td class="n">${fmt(r.year, 0)}</td><td><span class="badge ${vtag(r.verdict)}">${esc(vlabel(r.verdict))}</span></td><td class="small">${linkifyCites(r.comment)}</td></tr>`).join("")}
   </tbody></table></div>
   <h3>Góc nhìn công ty — khu vực 45 đại lý, 1,2 tỷ FYP/tháng</h3>
   <div class="tbl-wrap"><table><thead><tr><th>Chính sách</th><th class="n">Tổng chi / tháng</th><th class="n">/ quý</th><th class="n">/ năm</th><th class="n">Tổng chi / FYP</th><th>Đỉnh stress test</th><th class="n">Chi trả giảm khi K2 85→65%</th><th class="n">Trả chậm</th><th>Nhận xét cho Ban Giám đốc</th></tr></thead><tbody>
@@ -1094,10 +1150,10 @@ function renderT2() {
   const cls = s => s === "Hybrid" ? "me" : "";
   $("p-t2").innerHTML = `
   <h2>2 · Phân tích Hành vi & Hiệu quả chi phí</h2>
-  <p class="note">Khu vực Mốc 4 dùng chung: 45 đại lý, 1,2 tỷ FYP/tháng, 1 lãnh đạo + 2 trưởng ban + 6 trưởng nhóm. <b>"ROI" ở đây là chi phí / FYP và chi phí / phí còn duy trì — không phải ROI thực tế</b> (VNB, biên lợi nhuận thật chưa có). Số Chính sách Đề xuất 2026 là đề xuất.</p>
+  <p class="note">Khu vực Mốc 4 dùng chung: 45 đại lý, 1,2 tỷ FYP/tháng, 1 lãnh đạo + 2 trưởng ban + 6 trưởng nhóm. <b>Trang này đo chỉ số chi phí (chi phí / FYP, chi phí / phí còn duy trì), không phải ROI</b> — VNB và biên lợi nhuận thật chưa có. Số Chính sách Đề xuất 2026 là đề xuất.</p>
   <div class="grid g2">
     <div class="card"><h3 style="margin-top:0">Tầng 1 — Tổng chi / FYP (K2 85%)</h3>${barRows(sc.map(s => ({name: SNAME[s], v: v(s, "cost_pct_fyp", 85), cls: cls(s)})), "%", 1)}<p class="small muted">Trần đề xuất 75% FYP, kiểm ở kịch bản xấu nhất (cột "Kịch bản xấu nhất" dưới đây — gồm trường hợp mọi đại lý đạt quota).</p></div>
-    <div class="card"><h3 style="margin-top:0">Tầng 2 — Độ nhạy chi trả khi K2 giảm (85% → 65%)</h3>${barRows(sc.map(s => ({name: SNAME[s], v: v(s, "payout_drop_k2_85_to_65", 0), cls: cls(s)})), "%", 1)}<p class="small muted">Cao = chi trả gắn chặt chất lượng.</p></div>
+    <div class="card"><h3 style="margin-top:0">Tầng 2 — Độ nhạy chi trả khi K2 giảm (85% → 65%)</h3>${barRows(sc.map(s => ({name: SNAME[s], v: v(s, "payout_drop_k2_85_to_65", 0), cls: cls(s)})), "%", 1)}<p class="small muted">Độ nhạy chi phí mô phỏng theo K2 giả định; không chứng minh chất lượng hợp đồng (chưa đo được).</p></div>
   </div>
   <div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Phương án</th><th>Tổng chi / FYP</th><th>Khi năng suất −50%</th><th>Chi phí / phí còn duy trì (K2 85%)</th><th>(K2 65%)</th><th>Kịch bản xấu nhất</th><th>Tầng 3 — tiền mặt năm 1</th><th>Trả các năm sau</th><th>Phần cố định</th></tr></thead><tbody>
   ${sc.map(s => `<tr class="${s === "Hybrid" ? "hl" : ""}"><th scope="row">${esc(SNAME[s])}${confTag(R.find(x => x.scheme === s))}</th><td>${pct(v(s, "cost_pct_fyp", 85))}</td><td>${pct(v(s, "cost_pct_fyp_half_production", 85))}</td><td>${pct(v(s, "cost_per_persisted_pct", 85))}</td><td>${pct(v(s, "cost_per_persisted_pct", 65))}</td><td title="${esc((R.find(x => x.scheme === s && x.metric === "cost_pct_fyp_worst_case") || {}).note || "")}">${pct(v(s, "cost_pct_fyp_worst_case", 85))}</td><td>${pct(v(s, "cash_y1_share", 85))}</td><td>${pct(v(s, "deferred_share", 85))}</td><td>${pct(v(s, "fixed_share", 85))}</td></tr>`).join("")}
@@ -1125,16 +1181,17 @@ function renderT2() {
   ${TR.map(t => `<tr><td>${esc(SNAME[t.scheme])}${confTag(t)}</td><td><b>${esc(t.trap)}</b>${lblTag(t.label)}</td><td class="small">${esc(t.value_text)}</td><td class="small">${linkifyCites(t.citation)}</td></tr>`).join("")}
   </tbody></table></div>
   <h3>Bảng chấm điểm 5 tiêu chí</h3>
+  <p class="small"><b>DRAFT — RESEARCH USE ONLY.</b> Điểm thiết kế do bên đề xuất tự chấm; chênh lệch giữa các phương án nhỏ hơn biên độ nhạy và phạm vi khoản được tính giữa các hãng chưa tương đương, nên bảng này <b>không xếp hạng</b> và không dùng để quyết định thí điểm hay triển khai.</p>
   <p class="small" style="margin:0 0 6px">Trước khi chấm, mỗi phương án phải qua <b>cổng</b>: thưởng + hỗ trợ đại lý ≤ 30% FYP (Điều 52, ở kịch bản xấu nhất); riêng Đề xuất 2026 còn cam kết tổng chi ≤ 75% FYP. Trượt cổng là loại, không bù bằng điểm. Sau đó chấm 1–5 điểm (5 = tốt nhất); con số trong ngoặc là <b>trọng số</b>: 30% cho mỗi vế của đề bài, 10% cho độ đơn giản.</p>
   <ul class="small" style="margin:0 0 10px;padding-left:20px">
-    <li><b>Thúc đẩy doanh số</b> — (a) đại lý bán gấp 1,5 thì thu nhập tăng bao nhiêu (tăng mạnh hơn tỷ lệ = có động lực bán thêm); (b) đại lý và quản lý nhận bao nhiêu so với hãng trả cao nhất trong 3 hãng, tức có tuyển và giữ được người không.</li>
-    <li><b>Chất lượng kinh doanh</b> — chi trả có giảm khi tỷ lệ duy trì (K2) xấu đi, có “vách đá” làm thu nhập rơi đột ngột không, có khuyến khích để đội phẳng không.</li>
-    <li><b>Hiệu quả chi phí / ROI</b> — tổng chi trên doanh thu phí ở kịch bản chuẩn, ở kịch bản tốn nhất, và khi năng suất giảm một nửa.</li>
+    <li><b>Thúc đẩy doanh số</b> — (a) đại lý bán gấp 1,5 thì thu nhập tăng bao nhiêu (tăng mạnh hơn tỷ lệ = có động lực bán thêm); (b) đại lý và quản lý nhận bao nhiêu so với mức cao nhất trong mẫu 3 hãng đã mô hình hóa (phạm vi khoản chi chưa tương đương, không xếp hạng), tức có tuyển và giữ được người không.</li>
+    <li><b>Gắn chi trả với K2 (cơ chế, không đo chất lượng)</b> — chi trả mô phỏng có giảm khi K2 giả định xấu đi, có “vách đá” làm thu nhập rơi đột ngột không, có khuyến khích để đội phẳng không. Đây là độ nhạy chi phí; chất lượng hợp đồng thật chưa đo được.</li>
+    <li><b>Hiệu quả chi phí</b> (chỉ số chi phí, không phải ROI) — tổng chi thu nhập kênh trên doanh thu phí ở kịch bản chuẩn, ở kịch bản tốn nhất, và khi năng suất giảm một nửa.</li>
     <li><b>Độ đơn giản & dễ tính</b> — số khoản thưởng / phí; càng ít khoản, đại lý càng tự tính được thu nhập của mình.</li>
     <li><b>Vận hành & Pháp lý</b> — đánh giá có dẫn chứng, không phải công thức; <b>chỉ để tham khảo, không cộng vào điểm tổng</b> (Đề xuất 2026 tự chấm, pháp lý chưa đối chiếu).</li>
   </ul>
   <div class="tbl-wrap"><table><thead><tr><th>Trụ cột (trọng số)</th>${SC4.map(s => `<th>${esc(SNAME[s])}</th>`).join("")}</tr></thead><tbody>
-  ${pillars.map(p => { const w = (RB.find(r => r.pillar === p) || {}).weight || 0; return `<tr><th scope="row">${esc(p)} (${fmt(w * 100)}%)</th>${SC4.map(s => { const r = RB.find(x => x.scheme === s && x.pillar === p); return `<td title="${r ? esc(r.evidence) : ""}">${r ? fmt(r.score, 2) : "—"}${r && r.method === "judgement" ? ' <span class="small muted">(đánh giá)</span>' : ""}</td>`; }).join("")}</tr>`; }).join("")}
+  ${pillars.map(p => { const w = (RB.find(r => r.pillar === p) || {}).weight || 0; return `<tr><th scope="row">${esc(pillarLabel(p))} (${fmt(w * 100)}%)</th>${SC4.map(s => { const r = RB.find(x => x.scheme === s && x.pillar === p); return `<td title="${r ? esc(r.evidence) : ""}">${r ? fmt(r.score, 2) : "—"}${r && r.method === "judgement" ? ' <span class="small muted">(đánh giá)</span>' : ""}</td>`; }).join("")}</tr>`; }).join("")}
   <tr class="hl"><th scope="row">Điểm có trọng số (1–5)</th>${SC4.map(s => `<td><b>${RB.some(r => r.scheme === s) ? fmt(ws(s), 2) : "—"}</b></td>`).join("")}</tr></tbody></table></div>
   <p class="note">4 trụ cột tính điểm đều bằng công thức công khai (rê chuột vào điểm để xem căn cứ); mọi mốc chấm là đề xuất của bên thiết kế, chốt trước khi tính điểm. "Vận hành & Pháp lý" là đánh giá, không cộng vào tổng. Điểm Chính sách Đề xuất 2026 là tự chấm của bên thiết kế — cần kiểm toán độc lập.</p>`;
 }
@@ -1156,7 +1213,7 @@ function execAgentChart(rows, per) {
       const r = val(m, s), x = x0 + j * (bw + 2);
       if (!r) { g += `<text x="${x + bw / 2}" y="${T + ph - 4}" text-anchor="middle" font-size="11" fill="var(--muted)">—</text>`; return; }
       const v = r[per], yy = Math.min(y(v), T + ph - 4);
-      g += `<path class="hit" d="M${x},${T + ph}V${yy + 3}q0,-3 3,-3h${bw - 6}q3,0 3,3V${T + ph}Z" fill="${XCOL[s]}"><title>${esc(XNAME[s])} · ${esc(r.title)}: ${fmt(v, 1)} tr — ${esc(r.verdict)}</title></path>`;
+      g += `<path class="hit" d="M${x},${T + ph}V${yy + 3}q0,-3 3,-3h${bw - 6}q3,0 3,3V${T + ph}Z" fill="${XCOL[s]}"><title>${esc(XNAME[s])} · ${esc(r.title)}: ${fmt(v, 1)} tr — ${esc(vlabel(r.verdict))}</title></path>`;
       if (s === "Hybrid") g += `<text x="${x + bw / 2}" y="${yy - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${fmt(v, per === "month" ? 1 : 0)}</text>`;
     });
     g += `<text x="${L + i * gw + gw / 2}" y="${H - 22}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">L${i + 1}</text><text x="${L + i * gw + gw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${["Cá nhân", "Nhóm", "Ban", "Khu vực"][i]}</text>`;
@@ -1181,7 +1238,11 @@ function execCostChart(rows) {
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tổng chi trên FYP của các chính sách, vạch trần 75% và đỉnh stress test">${g}</svg>`;
 }
 /* Đề bài + 9 văn bản nguồn (đọc DATA.pdfs — bản công khai tự không có 2 văn bản mật) */
-const DE_BAI = "Phân tích các chính sách thu nhập giữa các công ty, và đề xuất chính sách phù hợp tại thị trường VN, nhằm thúc đẩy gia tăng doanh số, chất lượng kinh doanh và hiệu quả về mặt chi phí (ROI).";
+/* Lớp Editable Content (DEC-26, web/content/vi.json do build nhúng vào DATA.content). Số liệu chỉ qua {{bind:đường.dẫn}} trỏ vào DATA. */
+function cbind(s) { return String(s).replace(/\{\{bind:([a-z_.]+)\}\}/gi, (m, path) => { let v = DATA; for (const k of path.split(".")) v = v == null ? undefined : (k === "length" ? (Array.isArray(v) ? v.length : typeof v === "object" ? Object.keys(v).length : undefined) : v[k]); if (v == null) throw new Error("vi.json binding: " + path); return typeof v === "number" ? fmt(v, Number.isInteger(v) ? 0 : 1) : String(v); }); }
+function ctext(k) { const t = ((DATA.content || {}).text || {})[k]; if (t == null) throw new Error("vi.json thiếu khóa: " + k); return cbind(t); }
+function clist(k) { return (((DATA.content || {}).lists || {})[k] || []).map(x => `<li>${esc(cbind(x))}</li>`).join(""); }
+const DE_BAI = "Bước 1: Phân tích các chính sách thu nhập giữa các công ty, và đề xuất chính sách phù hợp tại thị trường VN, nhằm thúc đẩy gia tăng doanh số, chất lượng kinh doanh và hiệu quả về mặt chi phí (ROI).";   // nguyên văn SRC-REQ-001 (ANCHOR_SPEC.md §1)
 const DOC_SHORT = {"AIAVAD 2604-069": "Chuyên viên tư vấn (Alpha)", "AIAVAD 2601-034": "Cấp quản lý (CQL)", "AIAVAD 2601-035": "Lãnh đạo vùng PAF+",
   "CHH0DCEB260007V": "Đại lý", "CHH0DCEB260008V": "Phí dịch vụ cấp quản lý", "CHH0DCEB260003V": "Phí dịch vụ giám đốc vùng",
   "0048M01_2026": "Biểu phí PSM+ & hộ kinh doanh"};
@@ -1196,8 +1257,8 @@ function execBriefHtml() {
   const hidden = "";
   return `<div class="card xbrief">
     <div><span class="lb">Đề bài</span><blockquote>“${esc(DE_BAI)}”</blockquote>
-      <p class="small muted" style="margin:8px 0 0">Đề bài không nêu ngân sách, chỉ tiêu hay quy mô — bài tự đặt giả định: trần tổng chi 75% FYP, khu vực 45 đại lý · 1,2 tỷ FYP/tháng, K2 85% (chuẩn) / 65% (xấu), ROI đo bằng chi phí / FYP.</p>
-      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="go" data-go="answer">Xem đủ giả định đang dùng</button><button type="button" class="go" id="guideOpen2">? Hướng dẫn đọc báo cáo</button><a class="go" href="../interview/W24_Tom_Tat_2_Trang.pdf" target="_blank" rel="noopener" style="text-decoration:none">⬇ Bản tóm tắt 2 trang (PDF)</a></div></div>
+      <p class="small muted" style="margin:8px 0 0">Đề bài không nêu ngân sách, chỉ tiêu hay quy mô — bài tự đặt giả định: trần tổng chi 75% FYP, khu vực 45 đại lý · 1,2 tỷ FYP/tháng, K2 85% (chuẩn) / 65% (xấu). Chi phí thu nhập kênh / FYP chỉ là chỉ số tham khảo — <b>ROI thật = UNKNOWN</b> (cần VNB và so với chính sách hiện hành).</p>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="go" data-go="answer">Xem đủ giả định đang dùng</button><button type="button" class="go" id="guideOpen2">? Hướng dẫn đọc báo cáo</button></div></div>
     <div><span class="lb">Tài liệu nguồn · ${pdfs.length} PDF, ${fmt(pdfs.reduce((a, f) => a + f.pages, 0))} trang — bấm để mở bên phải</span>
       <div class="xdocs">${cos.map(c => `<div><h4>${c}</h4>${pdfs.filter(f => docCo(f.file_id) === c).map(item).join("")}${c === "Manulife" ? hidden : ""}</div>`).join("")}</div>
       <div style="margin-top:8px"><button type="button" class="go" data-go="glossary">Từ điển & mục lục từng PDF</button></div></div>
@@ -1238,21 +1299,229 @@ function renderLens() {
   <ul class="small">${S.map(s => X(s).risks.length ? `<li><b>${esc(X(s).name)}:</b> ${X(s).risks.map(r => `${esc(r.trap)} — ${esc(r.text)}`).join("; ")}</li>` : "").join("")}</ul>
   <h3>Phần 3 · Doanh nghiệp được gì</h3>
   <div class="tbl-wrap"><table><thead><tr><th>Câu hỏi</th>${S.map(s => `<th>${esc(X(s).name)}</th>`).join("")}</tr></thead><tbody>
-  <tr class="hl"><th scope="row">Điểm tổng (thang 1–5)</th>${S.map(s => `<td><b>${fmt(C(s).score, 2)}</b></td>`).join("")}</tr>
+  <tr><th scope="row">Điểm thiết kế (1–5) — nghiên cứu, không xếp hạng</th>${S.map(s => `<td>${fmt(C(s).score, 2)}</td>`).join("")}</tr>
   <tr><th scope="row">Doanh số</th>${S.map(s => `<td class="small"><b>${fmt(C(s).sales_score, 2)}</b> — ${esc(C(s).sales)}</td>`).join("")}</tr>
-  <tr><th scope="row">Chất lượng</th>${S.map(s => `<td class="small"><b>${fmt(C(s).quality_score, 2)}</b> — ${esc(C(s).quality)}</td>`).join("")}</tr>
-  <tr><th scope="row">Chi phí / ROI</th>${S.map(s => `<td class="small"><b>${fmt(C(s).cost_score, 2)}</b> — ${esc(C(s).cost)}</td>`).join("")}</tr>
+  <tr><th scope="row">Gắn chi trả với K2 (độ nhạy chi phí, không đo chất lượng)</th>${S.map(s => `<td class="small"><b>${fmt(C(s).quality_score, 2)}</b> — ${esc(C(s).quality)}</td>`).join("")}</tr>
+  <tr><th scope="row">Chỉ số chi phí (không phải ROI)</th>${S.map(s => `<td class="small"><b>${fmt(C(s).cost_score, 2)}</b> — ${esc(C(s).cost)}</td>`).join("")}</tr>
   <tr><th scope="row">Chi phí / phí còn duy trì khi K2 65%</th>${S.map(s => `<td>${fmt(C(s).cost_per_persisted_k65, 1)}%</td>`).join("")}</tr>
   <tr><th scope="row">Tỷ trọng cố định</th>${S.map(s => `<td>${fmt(C(s).fixed_share, 1)}%</td>`).join("")}</tr>
   <tr><th scope="row">Pháp lý (cổng)</th>${S.map(s => `<td class="small">${C(s).legal.map(esc).join("<br>")}</td>`).join("")}</tr>
   <tr><th scope="row">Vận hành</th>${S.map(s => `<td class="small">${linkifyCites(C(s).ops)}</td>`).join("")}</tr>
   </tbody></table></div>
-  <p class="note">ROI ở đây là chỉ số thay thế (chi phí / FYP, chi phí / phí còn duy trì). ROI thật cần biên lợi nhuận sản phẩm (VNB) — chưa có.</p>`;
+  <p class="note">Bảng dùng chỉ số chi phí (chi phí / FYP, chi phí / phí còn duy trì), không phải ROI. ROI thật cần biên lợi nhuận sản phẩm (VNB) — chưa có.</p>`;
+}
+/* ---------- Trang đầu · Decision Brief (Concept A, PO duyệt 2026-11-28) ----------
+   Một nguồn số với Package A: DATA.client = outputs/client/client_numbers.json (scripts/build_client_package.py).
+   Không có engine mới: mọi tổ hợp bối cảnh × kịch bản × cơ cấu sản phẩm là số đã tính sẵn bằng Python. */
+const CTX_DEFAULT = "NEW_CHANNEL";
+const SCEN_ORDER = ["CONS", "BASE", "HIGH"], SCEN_NAME = {CONS: "Thận trọng", BASE: "Cơ sở", HIGH: "Năng suất cao"};
+/* Nhãn hiển thị của trụ rubric (key dữ liệu Rubric V3 giữ nguyên): không gọi K2 là chất lượng, không gọi chỉ số chi phí là ROI */
+const pillarLabel = p => p === "Chất lượng kinh doanh (hành vi)" ? "Gắn chi trả với K2 — độ nhạy chi phí, không đo chất lượng"
+  : p === "Hiệu quả chi phí / ROI" ? "Hiệu quả chi phí — chỉ số chi phí, không phải ROI" : p;
+/* Nhãn hiển thị chuyên nghiệp cho kết luận "mức hấp dẫn" (dữ liệu giữ nhãn gốc của build_exec_summary.py) */
+const vlabel = v => String(v).replace(/^Không thơm/, "Chưa hấp dẫn").replace(/^Thơm/, "Hấp dẫn");
+const MIX_ORDER = ["25", "30", "40"], MIX_NAME = {"25": "Nghiêng tiết kiệm (HH 25%)", "30": "Chuẩn (HH 30%)", "40": "Nghiêng bảo vệ thuần (HH 40%)"};
+const MIX_SHORT = {"25": "25% tiết kiệm", "30": "30% chuẩn", "40": "40% bảo vệ"};   // nhãn nút gọn; tên đầy đủ ở dòng "Đang dùng"
+const SC_ALL = ["AIA", "Chubb", "Manulife", "Hybrid"];
+function decisionCostChart(row) {
+  const W = 560, L = 168, R = 70, T = 26, RH = 38, H = T + SC_ALL.length * RH + 26, pw = W - L - R, CAP = 75;
+  const xmax = Math.max(100, Math.ceil(Math.max(...SC_ALL.map(s => row[s].cost_pct), CAP) / 20) * 20), x = v => L + v / xmax * pw;
+  let g = "";
+  for (let v = 0; v <= xmax; v += 20) g += `<line x1="${x(v)}" x2="${x(v)}" y1="${T - 4}" y2="${T + SC_ALL.length * RH}" stroke="var(--line)"/><text x="${x(v)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${v}%</text>`;
+  SC_ALL.forEach((s, i) => {
+    const r = row[s], yc = T + i * RH + RH / 2, bh = 16, me = s === "Hybrid";
+    g += `<text x="${L - 8}" y="${yc + 4}" text-anchor="end" font-size="12.5" font-weight="${me ? 700 : 500}" fill="var(--ink)">${esc(XNAME[s])}</text>`;
+    g += `<path d="M${L},${yc - bh / 2}H${x(r.cost_pct) - 3}q3,0 3,3v${bh - 6}q0,3 -3,3H${L}Z" fill="${me ? "var(--accent)" : "var(--comp)"}"><title>${esc(XNAME[s])}: ${fmt(r.cost_pct, 1)}% FYP · cố định ${fmt(r.fixed_share, 1)}% tổng chi${r.pool_scale < 1 ? ` · trần 75% kích hoạt, quỹ biến đổi còn ${fmt(r.pool_scale * 100, 0)}%` : ""}</title></path>`;
+    const lx = Math.abs(x(r.cost_pct) - x(CAP)) < 44 ? Math.max(x(r.cost_pct), x(CAP)) + 6 : x(r.cost_pct) + 5;
+    g += `<text x="${lx}" y="${yc + 5}" font-size="12" font-weight="700" fill="var(--ink)">${fmt(r.cost_pct, 1)}%</text>`;
+  });
+  g += `<line x1="${x(CAP)}" x2="${x(CAP)}" y1="${T - 12}" y2="${T + SC_ALL.length * RH}" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 3"/><text x="${x(CAP)}" y="${T - 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bad)">Trần thiết kế 75%</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chi phí thu nhập kênh đại lý trên FYP của 4 phương án ở kịch bản đang chọn, vạch trần 75%">${g}</svg>`;
+}
+function decisionSellerChart(row, mix, bench) {
+  const groups = mix.filter(([n, f]) => f > 0).sort((a, b) => a[1] - b[1]);
+  const W = 560, L = 150, R = 54, T = 30, BH = 9, GAP = 12, GH = SC_ALL.length * BH + GAP, H = T + groups.length * GH + 28, pw = W - L - R;
+  const inc = (s, f) => row[s].agent_income_m[f.toFixed(1)];
+  const vmax = Math.max(bench.wage_earner, ...groups.flatMap(([n, f]) => SC_ALL.map(s => inc(s, f) || 0))) * 1.08, x = v => L + v / vmax * pw;
+  let g = "";
+  groups.forEach(([n, f], gi) => {
+    const y0 = T + gi * GH;
+    g += `<text x="${L - 8}" y="${y0 + 2 * BH + 2}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">${fmt(f, 0)}tr FYP/tháng</text><text x="${L - 8}" y="${y0 + 3 * BH + 6}" text-anchor="end" font-size="10.5" fill="var(--muted)">${n} đại lý</text>`;
+    SC_ALL.forEach((s, i) => { const v = inc(s, f) || 0, y = y0 + i * BH;
+      g += `<rect x="${L}" y="${y}" width="${Math.max(1, x(v) - L)}" height="${BH - 2}" rx="2" fill="${XCOL[s]}"><title>${esc(XNAME[s])}: ${fmt(v, 1)} tr/tháng (earned/12, năm đầu)</title></rect>`; });
+    g += `<text x="${x(Math.max(...SC_ALL.map(s => inc(s, f) || 0))) + 4}" y="${y0 + 2 * BH + 2}" font-size="10.5" fill="var(--muted)">${fmt(Math.min(...SC_ALL.map(s => inc(s, f) || 0)), 1)}–${fmt(Math.max(...SC_ALL.map(s => inc(s, f) || 0)), 1)}tr</text>`;
+  });
+  [[bench.min_wage_v1, "Lương tối thiểu V1", "var(--bad)"], [bench.wage_earner, "Lao động làm công", "var(--muted)"]].forEach(([v, lab, col], i) => {
+    g += `<line x1="${x(v)}" x2="${x(v)}" y1="${T - 8}" y2="${T + groups.length * GH - GAP + 4}" stroke="${col}" stroke-width="1.6" stroke-dasharray="4 3"/><text x="${x(v) + (i ? 4 : -4)}" y="${T + groups.length * GH - GAP + 16}" text-anchor="${i ? "start" : "end"}" font-size="10.5" font-weight="700" fill="${col}">${lab} ${fmt(v, 1)}tr</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Thu nhập tháng của người bán theo nhóm năng suất, so với lương tối thiểu và thu nhập lao động làm công">${g}</svg>`;
+}
+function decisionHtml() {
+  const C = DATA.client;
+  if (!C) return '<p class="muted">Chưa có dữ liệu gói trả bài (chạy scripts/build_client_package.py rồi dựng lại HTML).</p>';
+  const ctx = C.contexts.find(c => c.id === state.ctx) || C.contexts[0];
+  const scen = state.scen || ctx.default_scenario, mixR = state.mixRate || "30", row = C.grid[scen][mixR], sc = C.scenarios[scen], st = sc.stats, B = C.bench_ref;
+  const seg = (id, items, cur, key) => `<div class="seg" id="${id}" role="group">${items.map(([k, n]) => `<button type="button" data-${key}="${k}" aria-pressed="${k === cur}">${esc(n)}</button>`).join("")}</div>`;
+  const others = s => SC_ALL.filter(x => x !== s);
+  const active = sc.mix.filter(([n, f]) => f > 0), below = active.filter(([n, f]) => (row.Hybrid.agent_income_m[f.toFixed(1)] || 0) < B.min_wage_v1);
+  const drop = C.payout_drop, go = (t, label) => `<button type="button" class="go" data-go="${t}">${label} →</button>`;
+  const pa = (f, label) => `<button type="button" class="go" data-doc="${f}">${label}</button>`;
+  const dep = which => which === "fixed" ? '<span class="dep fixed" title="Giả định tham chiếu cố định — không đổi khi đổi bộ chọn">Giả định cố định</span>'
+    : `<span class="dep" title="Thay đổi khi bạn đổi ${which}">Đổi theo ${which}</span>`;
+  return `
+  <div class="card dguide" id="dGuide"><div class="dgh"><b>Cách dùng phần mô phỏng</b><span class="dga"><button type="button" class="go" id="dReset">↺ Về mặc định</button> <button type="button" class="go" id="dPresent" aria-pressed="${document.body.classList.contains("present")}">${document.body.classList.contains("present") ? "Thoát trình bày" : "Chế độ trình bày"}</button></span></div>
+    <ol class="dsteps">
+      <li><b>Chọn bối cảnh doanh nghiệp</b> — đổi khuyến nghị và điều kiện thí điểm.<ul class="dopt">${C.contexts.map(c => `<li><b>${esc(c.short)}:</b> ${esc(c.name)}</li>`).join("")}</ul></li>
+      <li><b>Chọn kịch bản năng suất</b> — đổi chi phí và thu nhập người bán.<ul class="dopt">${SCEN_ORDER.map(k => { const s = C.scenarios[k].stats; return `<li><b>${esc(SCEN_NAME[k])}:</b> ${s.active}/${s.agents} đại lý hoạt động, ${fmt(s.fyp_per_active, 1)}tr FYP/người/tháng</li>`; }).join("")}</ul></li>
+      <li><b>Chọn cơ cấu sản phẩm</b> — tỷ lệ HH đổi chi phí và thu nhập người bán.<ul class="dopt">${MIX_ORDER.map(k => `<li><b>${k}%:</b> ${esc(MIX_NAME[k].replace(/\s*\(HH \d+%\)/, ""))}</li>`).join("")}</ul></li>
+      <li><b>Đọc kết quả</b> — nhãn trên mỗi thẻ cho biết nó <span class="dep">Đổi theo …</span> lựa chọn nào hay là <span class="dep fixed">Giả định cố định</span>. Thẻ vừa đổi được làm nổi bật.</li></ol></div>
+  <div class="card dctl">
+    <div><span class="lb">① Bối cảnh doanh nghiệp</span>${seg("dCtx", C.contexts.map(c => [c.id, c.short]), ctx.id, "ctx")}</div>
+    <div><span class="lb">② Kịch bản năng suất</span>${seg("dScen", SCEN_ORDER.map(k => [k, SCEN_NAME[k]]), scen, "scen")}</div>
+    <div><span class="lb">③ Cơ cấu sản phẩm · tỷ lệ HH</span>${seg("dMix", MIX_ORDER.map(k => [k, MIX_SHORT[k]]), mixR, "mix")}</div>
+  </div>
+  <div class="dnow" id="dNow"><span class="lb">Đang dùng</span>
+    <span><b>${esc(ctx.short)}:</b> ${esc(ctx.name)}.</span>
+    <span><b>${esc(SCEN_NAME[scen])}:</b> ${st.agents} đại lý, ${st.active} hoạt động (${fmt(st.active_ratio, 0)}%), ${fmt(st.org_fyp_m, 0)}tr FYP/tháng, năng suất ${fmt(st.fyp_per_active, 1)}tr/đại lý hoạt động — ${scen === "HIGH" ? "mô hình W24 hiện hành" : "giả định tổng hợp, không phải số thị trường"}.</span>
+    <span><b>${esc(MIX_NAME[mixR])}:</b> hoa hồng năm đầu ${mixR}% FYP. Cố định cho mọi lựa chọn: K2 85%, cùng một tổng FYP cho 4 phương án.</span></div>
+  <div class="card drec"><div class="drh"><span>CÂU TRẢ LỜI · ${esc(ctx.name)} ${dep("bối cảnh")}</span>${ctx.id === CTX_DEFAULT ? '<span class="badge">giả thuyết làm việc — chưa được chị Nhi xác nhận</span>' : ""}</div><div class="drb">
+    <h3><span class="badge ${/^Ứng/.test(ctx.verdict) ? "good" : "bad"}">${esc(ctx.verdict)}</span> ${esc(ctx.concept)}</h3>
+    <p class="dlead">${esc(ctx.recommendation)}</p>
+    <p class="small muted">Vì sao: ${esc(ctx.why)}</p>
+    <div class="dcond"><span class="lb">Điều kiện trước khi vào thí điểm</span><ul>${C.pilot_conditions.map(c => `<li><span class="box" aria-hidden="true">☐</span> ${esc(c)} <span class="badge">chưa có</span></li>`).join("")}</ul></div>
+  </div></div>
+  <div class="xk">
+    <div class="card"><span class="lb">Tác động doanh số ${dep("fixed")}</span><span class="v">Chưa đo được</span><span class="s">Cần thí điểm có văn phòng đối chứng. Mô phỏng: động lực bán thêm của Đề xuất thấp hơn 3 hãng đã mô hình hóa.</span></div>
+    <div class="card"><span class="lb">Chất lượng kinh doanh ${dep("fixed")}</span><span class="v">Chưa đo được</span><span class="s">Persistency thật cần P13 (tháng 13–15). Khi K2 85%→65%, chi trả của Đề xuất giảm −${fmt(drop.Hybrid, 1)}% (3 hãng: −${fmt(Math.min(...others("Hybrid").map(s => drop[s])), 1)}% đến −${fmt(Math.max(...others("Hybrid").map(s => drop[s])), 1)}%) — <b>độ nhạy chi phí</b>, không phải bằng chứng chất lượng. Rủi ro: Full-time mất trọn trợ cấp khi K2 xuống 79% (−${fmt(C.hy_ft_cliff, 1)}%).</span></div>
+    <div class="card"><span class="lb">Tổng chi thu nhập kênh / FYP ${dep("kịch bản · cơ cấu SP")}</span><span class="v">${pct(row.Hybrid.cost_pct, 1)} <small>Đề xuất</small></span><span class="s">${others("Hybrid").map(s => `${esc(XNAME[s])} ${pct(row[s].cost_pct, 1)}`).join(" · ")}. Chưa gồm chi phí phân phối khác; không phải ROI.</span></div>
+    <div class="card"><span class="lb">Thu nhập đại lý dưới lương tối thiểu ${dep("kịch bản · cơ cấu SP")}</span><span class="v">${below.length}/${active.length} <small>nhóm</small></span><span class="s">nhóm đại lý hoạt động (Đề xuất) có thu nhập tháng dưới lương tối thiểu Vùng I. Lãnh đạo khu vực: ${fmt(row.Hybrid.leader_m, 1)} tr/tháng.</span></div>
+  </div>
+  <div class="grid g2 xc">
+    <div class="card"><div class="hd"><h3>Hình 1 · Tổng chi thu nhập kênh đại lý / FYP</h3>${dep("kịch bản · cơ cấu SP")}</div>
+      ${decisionCostChart(row)}
+      <p class="small muted" style="margin:4px 0 0">${esc(SCEN_NAME[scen])}: ${fmt(st.org_fyp_m, 0)}tr FYP/tháng, ${st.active}/${st.agents} đại lý hoạt động, ${fmt(st.fyp_per_active, 1)}tr/đại lý hoạt động · ${esc(MIX_NAME[mixR])} · K2 85%. Tỷ lệ thấp hơn ở kịch bản yếu <b>không phải hiệu quả</b>: thưởng rơi bậc thấp, phí cơ bản lãnh đạo chạm sàn.${row.Hybrid.pool_scale < 1 ? ` Trần 75% của Đề xuất kích hoạt: quỹ thưởng + phí quản lý biến đổi còn ${fmt(row.Hybrid.pool_scale * 100, 0)}%.` : ""}</p></div>
+    <div class="card"><div class="hd"><h3>Hình 2 · Thu nhập tháng của đại lý theo nhóm năng suất</h3>${dep("kịch bản · cơ cấu SP")}</div>
+      <div class="xleg">${SC_ALL.map(s => `<span><i style="background:${XCOL[s]}"></i>${esc(XNAME[s])}</span>`).join("")}</div>
+      ${decisionSellerChart(row, sc.mix, B)}
+      <p class="small muted" style="margin:4px 0 0">Thu nhập được hưởng năm đầu chia 12 (thâm niên 13 tháng, K2 85%) — không phải tiền thực nhận từng tháng (UNKNOWN). Mốc: ${esc(B.min_wage_v1_label)}; ${esc(B.wage_earner_label)}.</p></div>
+  </div>
+  <div class="card dstory"><span class="lb">Đọc theo mạch đề bài</span><ol>
+    <li>Các công ty trả khác nhau thế nào? ${go("t1", "So sánh thu nhập")}</li>
+    <li>Cơ chế nào thúc đẩy doanh số, chất lượng; chi phí ra sao? ${go("t2", "Hành vi & chi phí")}</li>
+    <li>Người bán nhận gì, doanh nghiệp được gì? ${go("lens", "Hai góc nhìn")}</li>
+    <li>Thiết kế Chính sách Đề xuất 2026 và phân vùng ${go("t3", "Đề xuất & vùng")}</li>
+    <li>Thí điểm, dữ liệu cần cho ROI thật, giới hạn: ${pa("06_Pilot_Proposal.md", "Kế hoạch thí điểm")} ${pa("07_Limitations_and_Required_Data.md", "Giới hạn & dữ liệu cần")} ${pa("01_Executive_Summary.md", "Tóm tắt điều hành")}</li>
+  </ol><div id="pkgDoc"></div></div>`;
+}
+/* Package A nhúng trong trang (Codex LC2-01): Markdown tối giản → HTML (tiêu đề, bảng, danh sách, đậm, mã) */
+function mdLite(md) {
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const out = [], lines = md.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (/^\|/.test(l)) { const rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]); i--;
+      const cells = r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      out.push(`<div class="tw"><table><thead><tr>${cells(rows[0]).map(c => `<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${rows.slice(2).map(r => `<tr>${cells(r).map(c => `<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`); continue; }
+    let m;
+    if ((m = l.match(/^(#{1,3}) (.*)/))) out.push(`<h${m[1].length + 2}>${inl(m[2])}</h${m[1].length + 2}>`);
+    else if ((m = l.match(/^\s*(?:- |\d+\. )(.*)/))) out.push(`<p class="small" style="margin:2px 0 2px 14px">• ${inl(m[1])}</p>`);
+    else if (/^> /.test(l)) out.push(`<p class="small muted">${inl(l.slice(2))}</p>`);
+    else if (l.trim()) out.push(`<p class="small">${inl(l)}</p>`);
+  }
+  return out.join("");
+}
+/* Làm nổi bật thẻ/hình vừa đổi theo lựa chọn (AGY C10 BUG-07) — chỉ phần có nhãn "Đổi theo" tương ứng */
+function flashChanged(key) {
+  const want = key === "ctx" ? "bối cảnh" : "kịch bản";
+  document.querySelectorAll("#p-exec .dep:not(.fixed)").forEach(d => {
+    if (!d.textContent.includes(want) && !(key === "mix" && d.textContent.includes("cơ cấu"))) return;
+    const c = d.closest(".card"); if (!c) return;
+    c.classList.remove("dflash"); void c.offsetWidth; c.classList.add("dflash");
+  });
+}
+/* ---------- Lịch sử điều hướng (C14, DEC-30) ----------
+   Mỗi mục lịch sử lưu {tab, y}; y được cập nhật liên tục khi người đọc cuộn. Mọi thao tác điều hướng đi qua navGo()
+   (luôn thêm mục lịch sử, kể cả bấm lại mục đang mở). Back/Forward đọc {tab, y} của mục đích: mở đúng tab rồi về đúng vị trí.
+   Bản Báo cáo (web/report/report.js) chỉ thay NAV.arrive / NAV.afterRestore, dùng chung cơ chế này. */
+const NAV = {restoring: false,
+  arrive: tab => { if (tab === "glossary" && window.matchMedia("(max-width:980px)").matches) {
+      const side = document.querySelector(".side"); window.scrollTo(0, $("p-glossary").getBoundingClientRect().top + window.scrollY - (side ? side.offsetHeight : 0) - 8);
+    } else window.scrollTo(0, 0); },
+  afterRestore: () => {}};
+try { history.scrollRestoration = "manual"; } catch (e) {}
+function navSnap(extra) {
+  try { history.replaceState(Object.assign({}, history.state || {}, {w24: 1, tab: state.tab, y: Math.round(window.scrollY)}, extra || {}), ""); } catch (e) {}
+}
+function navGo(tab, hash) {
+  navSnap();
+  history.pushState({w24: 1, tab, y: null}, "", hash || "#" + tab);
+  state.tab = tab; showTab(); NAV.arrive(tab);
+}
+let navTimer = null;
+window.addEventListener("scroll", () => { if (NAV.restoring) return; clearTimeout(navTimer); navTimer = setTimeout(() => { if (!NAV.restoring) navSnap(); }, 150); }, {passive: true});
+window.addEventListener("popstate", ev => {
+  const s = ev.state; if (!s || !s.w24) return;
+  NAV.restoring = true;
+  if (s.tab && s.tab !== state.tab) { state.tab = s.tab; showTab(); }
+  const put = () => { if (typeof s.y === "number") window.scrollTo({top: s.y, behavior: "instant"}); else NAV.arrive(s.tab); };
+  setTimeout(put, 60);
+  setTimeout(() => { put(); NAV.restoring = false; NAV.afterRestore(s); navSnap(); }, 350);   // lần 2: sau khi bảng gập / font ổn định
+});
+/* Tổng chiều cao các thanh dính/cố định nằm phía trên và chồng theo chiều ngang lên el (C8-02). */
+function stickyTopOffset(el) {
+  const br = el.getBoundingClientRect();
+  return [...document.querySelectorAll(".side, .rtop, #p-exec .dctl")].filter(x => {
+    const cs = getComputedStyle(x), r = x.getBoundingClientRect();
+    return (cs.position === "sticky" || cs.position === "fixed") && cs.display !== "none" && r.height > 0 && r.height < innerHeight * 0.4 && r.left < br.right && r.right > br.left;
+  }).reduce((a, x) => a + x.offsetHeight, 0) + 8;
 }
 function renderExec() {
+  state.ctx = state.ctx || CTX_DEFAULT;
+  const keepScroll = (document.querySelector("#p-exec .dctl") || {}).scrollLeft || 0;   // C8-03
+  $("p-exec").innerHTML = `
+  <div class="xeye">BƯỚC 1 · BÁO CÁO CHIẾN LƯỢC THU NHẬP ĐẠI LÝ</div>
+  <h2 class="xh">Trả thu nhập đại lý thế nào để tăng doanh số, giữ chất lượng và kiểm soát chi phí?</h2>
+  <p class="lede">Chọn bối cảnh doanh nghiệp để xem khuyến nghị và điều kiện. So sánh 3 hãng (AIA Alpha, Chubb Life, Manulife) và Chính sách Đề xuất 2026 là <b>mô phỏng</b>, <b>không xếp hạng</b> vì phạm vi so sánh chưa tương đương; chưa được kiểm chứng trên thị trường.</p>
+  <div class="xlay">
+    <div class="orig"><div class="lt">${esc(ctext("layer1_title"))} <span>${esc(ctext("layer1_sub"))}</span></div><blockquote>“${esc(DE_BAI)}”</blockquote></div>
+    <div><div class="lt">${esc(ctext("layer2_title"))} <span>${esc(ctext("layer2_sub"))}</span></div><ol>${clist("objectives")}</ol></div>
+    <div><div class="lt">${esc(ctext("layer3_title"))} <span>${esc(ctext("layer3_sub"))}</span></div><ol>${clist("approach")}</ol></div>
+  </div>
+  ${decisionHtml()}
+  <details class="card dmore"><summary><b>Chi tiết mô hình khu vực 45 đại lý · K2 85% · mọi đại lý bán đều</b> <span class="small muted">(thu nhập 4 tầng, tổng chi & đỉnh stress test, đề bài và 9 PDF nguồn)</span></summary>
+  ${execDetailHtml()}
+  ${execBriefHtml()}
+  <p class="dfoot"><button type="button" class="go" data-collapse="dmore">▲ Thu gọn chi tiết</button></p>
+  </details>`;
+  const bind = (id, key, fn) => document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { fn(b.dataset[key]); state.lastPick = key; renderExec(); flashChanged(key); });
+  bind("dCtx", "ctx", v => { state.ctx = v; state.scen = null; });
+  bind("dScen", "scen", v => { state.scen = v; });
+  bind("dMix", "mix", v => { state.mixRate = v; });
+  $("dReset").onclick = () => $("resetAll").click();
+  $("dPresent").onclick = () => $("presentBtn").click();
+  document.querySelectorAll("#p-exec [data-doc]").forEach(b => b.onclick = () => {
+    const f = b.dataset.doc, md = ((DATA.client || {}).docs || {})[f], box = $("pkgDoc");
+    box.innerHTML = md ? `<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb">Package A · ${esc(f)}</span><button type="button" class="go" id="pkgClose">Đóng</button></div>${mdLite(md)}<p class="dfoot"><button type="button" class="go" id="pkgClose2">▲ Đóng tài liệu</button></p></div>` : '<p class="muted">Không có nội dung.</p>';
+    const c = $("pkgClose"); if (c) c.onclick = () => { box.innerHTML = ""; };
+    const c2 = $("pkgClose2"); if (c2) c2.onclick = () => { box.innerHTML = ""; const s = document.querySelector("#p-exec .dstory"); if (s) { s.style.scrollMarginTop = stickyTopOffset(s) + "px"; s.scrollIntoView({block: "start", behavior: "instant"}); } };
+    box.style.scrollMarginTop = stickyTopOffset(box) + "px";   // C8-02: không để thanh dính che tiêu đề / nút Đóng
+    box.scrollIntoView({behavior: "smooth", block: "start"});
+  });
+  if (state.execMoreOpen) document.querySelector("#p-exec details.dmore").open = true;
+  document.querySelectorAll("#p-exec [data-collapse]").forEach(b => b.onclick = () => {
+    const d = b.closest("details"); d.open = false;
+    const s = d.querySelector("summary"); s.style.scrollMarginTop = stickyTopOffset(s) + "px"; s.scrollIntoView({block: "start", behavior: "instant"});
+  });
+  document.querySelector("#p-exec details.dmore").ontoggle = e => { state.execMoreOpen = e.target.open; };
+  { const d = document.querySelector("#p-exec .dctl"); if (d) d.scrollLeft = keepScroll; }   // C8-03: không nhảy về đầu hàng
+  document.querySelectorAll("#xPer button").forEach(b => b.onclick = () => { state.exPeriod = b.dataset.p; renderExec(); });
+  document.querySelectorAll("#p-exec [data-go]").forEach(b => b.onclick = () => navGo(b.dataset.go));
+}
+
+function execDetailHtml() {
   const es = DATA.exec_summary, R = DB("roi_analysis"), RB = DB("rubric_scores"), RG = DB("hybrid_regional");
   const v = (s, m, k) => { const r = R.find(x => x.scheme === s && x.metric === m && +x.k2 === k); return r ? +r.value : null; };
-  if (!es || !es.company || !es.company.length || v("Hybrid", "cost_pct_fyp", 85) == null) { $("p-exec").innerHTML = '<p class="muted">Đang nạp dữ liệu…</p>'; return; }
+  if (!es || !es.company || !es.company.length || v("Hybrid", "cost_pct_fyp", 85) == null) { return '<p class="muted">Đang nạp dữ liệu…</p>'; }
   const per = state.exPeriod || "month", co = es.company, hy = co.find(r => r.scheme === "Hybrid"), others = co.filter(r => r.scheme !== "Hybrid");
   const worst = v("Hybrid", "cost_pct_fyp_worst_case", 85), worst40 = v("Hybrid", "cost_pct_fyp_worst_fyc40", 85), CAP = 75;
   const safe = Math.max(worst, worst40 == null ? 0 : worst40) <= CAP + 0.005;
@@ -1264,37 +1533,23 @@ function renderExec() {
   const notGood = es.agent.filter(r => r.scheme !== "Hybrid" && /^Không/.test(r.verdict)).map(r => `${XNAME[r.scheme]} ${tierOf(r)}`);
   const cheaper = others.filter(r => r.cost_pct < hy.cost_pct);
   const go = (t, label) => `<button type="button" class="go" data-go="${t}">${label} →</button>`;
-  $("p-exec").innerHTML = `
-  <h2>Tổng quan điều hành</h2>
-  <p class="lede">Đề xuất <b>Chính sách Đề xuất 2026</b> — thiết kế thu nhập đại lý cho thị trường Việt Nam: trả ngang thị trường, chi phí co giãn theo chất lượng hợp đồng. Khu vực chuẩn 45 đại lý, 1,2 tỷ FYP/tháng, giả định tỷ lệ duy trì K2 85%. Số liệu là mô phỏng <span class="tag ADAPT">MODEL_OUTPUT</span>.</p>
-  ${execBriefHtml()}
+  return `
   <div class="xk">
-    <div class="card"><span class="lb">Tổng chi / FYP · Mốc 4 chuẩn</span><span class="v">${pct(hy.cost_pct, 1)}</span><span class="s">≈ ${fmt(hy.month, 1)} tr/tháng · ${fmt(hy.year, 0)} tr/năm</span><span class="s">${others.map(r => `${esc(XNAME[r.scheme])} ${pct(r.cost_pct, 1)}`).join(" · ")}${cheaper.length ? ` — ${cheaper.map(r => esc(XNAME[r.scheme])).join(", ")} rẻ hơn khi chất lượng tốt` : ""}</span></div>
-    <div class="card"><span class="lb">Đỉnh stress test <span class="badge ${safe ? "good" : "bad"}">${safe ? "✓ An toàn" : "✗ Vượt trần"}</span></span><span class="v">${pct(worst, 1)} <small>/ trần 75%</small></span><span class="s">Kịch bản xấu nhất, hoa hồng chuẩn 30% FYP.</span>${worst40 != null ? `<span class="s">Bán nghiêng bảo vệ thuần (hoa hồng 40%): ${pct(worst40, 1)} — trần chặn đúng mức.</span>` : ""}</div>
-    <div class="card"><span class="lb">Điểm chấm 5 tiêu chí ${scored[0] === "Hybrid" ? (wsc("Hybrid") - wsc(scored[1]) >= 0.1 ? '<span class="badge good">Dẫn đầu</span>' : '<span class="badge">Sát nút</span>') : ""}</span><span class="v">${fmt(wsc("Hybrid"), 2)} <small>/ 5</small></span><span class="s">${scored.filter(s => s !== "Hybrid").map(s => `${esc(XNAME[s])} ${fmt(wsc(s), 2)}`).join(" · ")}</span><span class="s">Bên thiết kế tự chấm — cần kiểm định độc lập.</span></div>
+    <div class="card"><span class="lb">Tổng chi / FYP · Mốc 4 chuẩn</span><span class="v">${pct(hy.cost_pct, 1)}</span><span class="s">≈ ${fmt(hy.month, 1)} tr/tháng · ${fmt(hy.year, 0)} tr/năm</span><span class="s">${others.map(r => `${esc(XNAME[r.scheme])} ${pct(r.cost_pct, 1)}`).join(" · ")}${cheaper.length ? ` — ${cheaper.map(r => esc(XNAME[r.scheme])).join(", ")} có tổng chi mô phỏng thấp hơn ở K2 85% giả định (phạm vi khoản chưa tương đương, không xếp hạng)` : ""}</span></div>
+    <div class="card"><span class="lb">Đỉnh stress test <span class="badge ${safe ? "good" : "bad"}">${safe ? "✓ Trong trần (lưới đã chạy)" : "✗ Vượt trần"}</span></span><span class="v">${pct(worst, 1)} <small>/ trần 75%</small></span><span class="s">Kịch bản xấu nhất, hoa hồng chuẩn 30% FYP.</span>${worst40 != null ? `<span class="s">Bán nghiêng bảo vệ thuần (hoa hồng 40%): ${pct(worst40, 1)} — trần chặn đúng mức.</span>` : ""}</div>
     <div class="card"><span class="lb">Cơ chế cốt lõi</span><span class="mech">2 đường ray · K2 ≥ 80% · ${nReg} vùng</span><span class="s">Full-time / Part-time · trợ cấp & phần trả chậm chỉ chi khi K2 ≥ 80% · hệ số vùng theo lương tối thiểu (NĐ 293/2025).</span></div>
   </div>
   <div class="grid g2 xc">
     <div class="card"><div class="hd"><h3>Góc nhìn đại lý / quản lý — thu nhập 4 tầng</h3><div class="seg" id="xPer">${[["month", "Tháng"], ["quarter", "Quý"], ["year", "Năm"]].map(([k, n]) => `<button type="button" data-p="${k}" aria-pressed="${per === k}">${n}</button>`).join("")}</div></div>
       <div class="xleg">${["AIA", "Chubb", "Manulife", "Hybrid"].map(s => `<span><i style="background:${XCOL[s]}"></i>${esc(XNAME[s])}</span>`).join("")}</div>
       ${execAgentChart(es.agent, per)}
-      <p class="xsum"><b>Kèo thơm ở tầng nào:</b> Chính sách Đề xuất 2026 thơm ở ${good.join(", ") || "—"}${low.length ? `; <b>${low.join(", ")} thấp hơn cả các hãng</b> (đánh đổi có chủ đích: ít phí cố định, trả chậm)` : ""}.${notGood.length ? ` Không thơm: ${notGood.join(", ")} (quản lý thu ít hơn tự bán).` : ""}</p>
-      <p class="small muted" style="margin:4px 0 0">L1 = thu nhập cá nhân; L2–L4 = phí quản lý thuần. Rê chuột vào cột để xem chức danh.</p></div>
+      <p class="xsum"><b>Tầng có thu nhập hấp dẫn:</b> Chính sách Đề xuất 2026 hấp dẫn ở ${good.join(", ") || "—"}${low.length ? `; <b>${low.join(", ")} thấp hơn cả các hãng</b> (đánh đổi có chủ đích: ít phí cố định, trả chậm)` : ""}.${notGood.length ? ` Chưa hấp dẫn: ${notGood.join(", ")} (quản lý thu ít hơn tự bán).` : ""}</p>
+      <p class="small muted" style="margin:4px 0 0">L1 = thu nhập cá nhân; L2–L4 = phí quản lý thuần. Rê chuột vào cột để xem chức danh. «Hấp dẫn / Thấp hơn» là so với mức <b>thấp nhất đã mô hình hóa</b> của 3 hãng ở cùng tầng, không phải xếp hạng; thu nhập lãnh đạo Chubb và Manulife là <b>cận dưới</b> (chưa gồm phí phát triển/chuyển cấp CHB-46, CHB-61/62, Manulife A.IV).</p></div>
     <div class="card"><div class="hd"><h3>Góc nhìn công ty — Tổng chi / FYP</h3></div>
       <div class="xleg"><span><i style="background:var(--s-plan)"></i>Tổng chi (K2 85%)</span><span>◇ Đỉnh stress test</span><span><i style="background:var(--bad);width:3px"></i>Trần 75%</span></div>
       ${execCostChart(co)}
-      <p class="small muted" style="margin:4px 0 0">◇ = kịch bản xấu nhất, gồm trường hợp bán nghiêng bảo vệ thuần (hoa hồng 40%). Trần 75% là trần tổng chi trả hệ thống đại lý, không phải tổng chi phí khai thác trên báo cáo tài chính.${DATA.public_build ? " Bản công khai không có Manulife." : ""}</p></div>
-  </div>
-  <div class="card xnext"><h3 style="margin:0">Quyết định & 3 bước tiếp theo</h3>
-    <p class="small" style="margin:4px 0 0"><b>Đề nghị:</b> duyệt Chính sách Đề xuất 2026 ở dạng thí điểm — chưa ban hành toàn quốc khi chưa có số thật về giá trị hợp đồng mới (VNB) và tỷ lệ duy trì.</p>
-    <ol class="small">
-      <li><b>Ghép cơ cấu sản phẩm & chi phí vượt định mức từ bộ phận Định phí (Actuarial)</b> → tính VNB thật, thay thước đo "chi phí / FYP" bằng ROI thật.</li>
-      <li><b>Thí điểm tại 1 văn phòng Vùng I và 1 văn phòng Vùng III</b>, mỗi nơi ghép với 1 văn phòng đối chứng giữ chính sách cũ. Sau 1 quý đọc số sớm: FYP / đại lý hoạt động, tỷ lệ hoạt động, phí kỳ 2. K2 chỉ đo đủ ở tháng 13–15.</li>
-      <li><b>Đánh giá K2 & ban hành chính thức</b> khi K2 nhóm thí điểm không thấp hơn đối chứng và tổng chi / FYP vẫn ≤ 75% ở kịch bản xấu nhất.</li>
-    </ol>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${go("answer", "Trả lời đề bài chi tiết")}${go("t1", "Bảng số 2 góc nhìn")}${go("t2", "Chi phí & stress test")}</div></div>`;
-  document.querySelectorAll("#xPer button").forEach(b => b.onclick = () => { state.exPeriod = b.dataset.p; renderExec(); });
-  document.querySelectorAll("#p-exec [data-go]").forEach(b => b.onclick = () => { state.tab = b.dataset.go; showTab(); window.scrollTo(0, 0); });
+      <p class="small muted" style="margin:4px 0 0">◇ = kịch bản xấu nhất, gồm trường hợp bán nghiêng bảo vệ thuần (hoa hồng 40%). Trần 75% là trần tổng chi trả hệ thống đại lý, không phải tổng chi phí khai thác trên báo cáo tài chính.${DATA.public_build ? "" : ""}</p></div>
+  </div>`;
 }
 /* ---------- Trang 0: Trả lời đề bài — 3 câu hỏi, mỗi câu 1 kết luận + số + lý do hợp VN. Số đọc từ DB (bản công khai tự bỏ Manulife). ---------- */
 /* Vế doanh số: hòa vốn phần FYP giữ lại sau chi trả kênh đại lý (build_phase2 mục 1b) — chỉ đọc snapshot */
@@ -1312,7 +1567,7 @@ function breakevenHtml(R) {
   return `<div class="tbl-wrap"><table><thead><tr><th>So với cơ chế của</th><th>Chênh chi trả / năm (cùng FYP)</th><th>Hòa vốn bằng thêm đại lý</th><th>Hòa vốn bằng tăng năng suất</th></tr></thead><tbody>
   ${rows.map(r => `<tr><th scope="row">${esc(SNAME[r.c])}</th><td>${r.ex == null ? "—" : r.ex >= 0 ? "chi thêm " + fmt(r.ex, 2) + " tỷ" : "tiết kiệm " + fmt(-r.ex, 2) + " tỷ"}</td><td><b>${cell(r.ag)}</b></td><td><b>${cell(r.pr)}</b></td></tr>`).join("")}
   </tbody></table></div>
-  <p class="small muted" style="max-width:100ch">${MIX_NOTE} Hòa vốn = phần FYP còn lại sau chi trả kênh đại lý bằng mức của cơ chế so sánh — <b>không phải lợi nhuận</b> (chưa trừ văn phòng, marketing; biên lợi nhuận thật chưa có dữ liệu). Thí điểm phải vượt mức này mới coi là thắng. <span class="badge">PROPOSAL</span></p>`;
+  <p class="small muted" style="max-width:100ch">${MIX_NOTE} Hòa vốn = phần FYP còn lại sau chi trả kênh đại lý bằng mức của cơ chế so sánh — <b>không phải lợi nhuận</b> (chưa trừ văn phòng, marketing; biên lợi nhuận thật chưa có dữ liệu). Đây là ngưỡng mô phỏng, không phải tiêu chí thành công của thí điểm (tiêu chí thành công đo bằng kết quả so với văn phòng đối chứng). <span class="badge">PROPOSAL</span></p>`;
 }
 function renderAnswer() {
   const R = DB("roi_analysis"), B = DB("benchmark_results"), TR = DB("behavior_traps");
@@ -1332,14 +1587,14 @@ function renderAnswer() {
   <div class="ans">
   <div class="q"><h3>Câu 1 · Phân tích — các công ty trả thu nhập thế nào?</h3>
     <p class="a">Ở đại lý cá nhân, các hãng trả gần ngang nhau; khác biệt lớn nằm ở tầng quản lý — nơi quyết định chi phí và động cơ của cả hệ thống.</p>
-    <div class="kpis">${["AIA", "Chubb", "Manulife"].map(co => m1(co) && m1(co).income_vnd_m_month != null ? `<div><b>${fmt(m1(co).income_vnd_m_month, 1)} tr</b><span>${esc(SNAME[co])} · ${esc(m1(co).title)} / tháng</span></div>` : "").join("")}<div><b>${fmt(c85("Chubb"), 0)}%</b><span>Chubb: tổng chi / FYP — cao nhất</span></div></div>
+    <div class="kpis">${["AIA", "Chubb", "Manulife"].map(co => m1(co) && m1(co).income_vnd_m_month != null ? `<div><b>${fmt(m1(co).income_vnd_m_month, 1)} tr</b><span>${esc(SNAME[co])} · ${esc(m1(co).title)} / tháng</span></div>` : "").join("")}<div><b>${fmt(c85("Chubb"), 0)}%</b><span>Chubb: tổng chi mô phỏng / FYP (phạm vi khoản chưa tương đương, không xếp hạng)</span></div></div>
     <ul>
       <li><b>AIA Alpha:</b> dồn tiền cho mở rộng lực lượng toàn thời gian; lãnh đạo vùng có phí cố định cao và chuỗi phí gián tiếp nhiều tầng. Tổng chi ${fmt(c85("AIA"), 1)}% FYP.</li>
       <li><b>Chubb Life:</b> trả rất cao và trả ngay cho người bán giỏi và quản lý trực tiếp, gần như không giữ lại trả chậm → tổng chi ${fmt(c85("Chubb"), 1)}% FYP.</li>
-      ${comps.includes("Manulife") ? `<li><b>Manulife:</b> tổng chi thấp nhất nhóm (${fmt(c85("Manulife"), 1)}% FYP) nhưng ${mnlTrap ? esc(mnlTrap.value_text.replace(/→/g, "—")) : "quản lý nhận ít"} — rủi ro không ai muốn lên làm quản lý.</li>` : `<li><b>Manulife:</b> bản công khai chỉ có tầng lãnh đạo vùng (PSM/SM); hai tầng dưới thuộc văn bản ghi "thông tin mật".</li>`}
+      ${comps.includes("Manulife") ? `<li><b>Manulife:</b> tổng chi mô phỏng ${fmt(c85("Manulife"), 1)}% FYP nhưng ${mnlTrap ? esc(mnlTrap.value_text.replace(/→/g, "—")) : "quản lý nhận ít"} — rủi ro không ai muốn lên làm quản lý.</li>` : `<li><b>Manulife:</b> bản công khai chỉ có tầng lãnh đạo vùng (PSM/SM); hai tầng dưới thuộc văn bản ghi "thông tin mật".</li>`}
     </ul>${go("t1", "Trang 1 · So sánh thu nhập & quyền lợi theo 4 mốc")}</div>
   <div class="q"><h3>Câu 2 · Đề xuất — chính sách nào hợp thị trường Việt Nam?</h3>
-    <p class="a">Chính sách Đề xuất 2026: giữ thu nhập đại lý ngang thị trường, nhưng mọi khoản thưởng lớn đều gắn với tỷ lệ duy trì hợp đồng (K2) và một phần được trả chậm. <span class="tag ADAPT">PROPOSAL</span></p>
+    <p class="a">Chính sách Đề xuất 2026: mọi khoản thưởng lớn đều gắn với tỷ lệ duy trì hợp đồng (K2) và một phần được trả chậm; mức thu nhập so với thị trường chưa được kiểm chứng. <span class="tag ADAPT">PROPOSAL</span></p>
     <ul>
       <li><b>Hai đường ray đại lý:</b> Full-time — thưởng tháng đủ 100% cộng trợ cấp 3 tr/tháng khi đạt quota, ≥2 hợp đồng/tháng và K2 ≥80%; Part-time — thưởng 70%, không trợ cấp.</li>
       <li><b>Quản lý:</b> phí quản lý nhân hệ số K2; gián tiếp tối đa 2 đời và phải qua ngưỡng doanh số nhóm; một phần trả chậm 3 năm.</li>
@@ -1349,23 +1604,23 @@ function renderAnswer() {
     <p class="vn"><b>Vì sao hợp Việt Nam:</b> (1) hợp đồng mới nhỏ đi và hơn một nửa là bảo vệ thuần <span class="muted">(số tóm tắt IAV/Bộ Tài chính)</span> → ngưỡng thưởng thấp, không tính phí đóng thêm vào doanh số; (2) Điều 52 Thông tư 67/2023 giới hạn thưởng & hỗ trợ ở 20–30% FYP → không thể đua thưởng, phải cạnh tranh bằng cấu trúc; (3) thu nhập và sức mua giữa thành phố lớn và tỉnh khác nhau → hệ số vùng neo lương tối thiểu vùng; thu nhập bình quân đầu người 2025 của thành phố lớn bằng 84–87% Hà Nội/TP.HCM, cả nước 73% <span class="muted">(số tóm tắt của Cục Thống kê)</span>.</p>
     ${go("t3", "Trang 3 · Chính sách Đề xuất 2026 & vùng")}</div>
   <div class="q"><h3>Câu 3 · Tác động — doanh số, chất lượng, chi phí (ROI)?</h3>
-    <p class="a">Chất lượng và chi phí đã đo được: đề xuất co chi trả mạnh nhất khi chất lượng xấu đi. Với doanh số, mô hình tính được <b>mức phải bán thêm để hòa vốn</b>; mức tăng thật cần thí điểm.</p>
+    <p class="a">Chất lượng và ROI thật chưa đo được (cần thí điểm, P13 và VNB). Mô phỏng cho thấy chi trả của đề xuất co mạnh khi K2 giảm — đó là độ nhạy chi phí, chưa phải bằng chứng chất lượng tốt hơn. Với doanh số, mô hình tính được <b>mức phải bán thêm để hòa vốn</b>; mức tăng thật cần thí điểm.</p>
     <div class="kpis">
-      <div><b>−${fmt(drop("Hybrid"), 1)}%</b><span>chi trả khi K2 85% → 65% (đối thủ mạnh nhất: −${fmt(drop(topDropComp), 1)}%)</span></div>
+      <div><b>−${fmt(drop("Hybrid"), 1)}%</b><span>chi trả khi K2 85% → 65% (mức co lớn nhất trong 3 hãng đã mô hình hóa: −${fmt(drop(topDropComp), 1)}%)</span></div>
       <div><b>${fmt(c85("Hybrid"), 1)}%</b><span>tổng chi / FYP ở K2 85%</span></div>
       <div><b>${fmt(c65("Hybrid"), 1)}%</b><span>tổng chi / FYP ở K2 65%</span></div>
       <div><b>${fmt(def("Hybrid"), 1)}%</b><span>chi trả được giữ lại trả chậm</span></div>
     </div>
     <ul>
-      <li><b>Chất lượng:</b> đại lý và quản lý bán ẩu (K2 thấp) tự mất phần lớn thưởng; trợ cấp Full-time chỉ trả khi K2 ≥80%.</li>
-      <li><b>Chi phí / ROI:</b> ở K2 85%, đề xuất ${lo85 === "Hybrid" ? "có tổng chi thấp nhất" : `<b>không</b> rẻ nhất — ${esc(SNAME[lo85])} thấp hơn (${fmt(c85(lo85), 1)}%)`}; ở K2 65%, đề xuất ${lo65 === "Hybrid" ? "<b>thấp nhất</b>" : `cao hơn ${esc(SNAME[lo65])} (${fmt(c65(lo65), 1)}%)`}. So với: ${esc(names)}. Đây là chi phí mô phỏng, chưa phải ROI thật (thiếu biên lợi nhuận VNB của công ty).${v("Hybrid", "cost_pct_fyp_fyc40", 85) != null ? ` <b>Nếu bán nghiêng bảo vệ thuần</b> (hoa hồng 40%): đề xuất tốn ${fmt(v("Hybrid", "cost_pct_fyp_fyc40", 85), 1)}% FYP${minBy(all, s => v(s, "cost_pct_fyp_fyc40", 85) ?? 1e9) === "Hybrid" ? " — <b>thấp nhất</b>" : ""}, vì thưởng tính trên FYC chuẩn hóa; kịch bản xấu nhất bị trần tổng chi 75% chặn lại, quỹ thưởng còn trả ${fmt(v("Hybrid", "pool_paid_share_worst_fyc40", 85), 0)}%.` : ""}</li>
+      <li><b>Cơ chế K2 (thiết kế, tác động lên chất lượng thật chưa đo):</b> khi K2 thấp, đại lý và quản lý mất phần lớn thưởng; trợ cấp Full-time chỉ trả khi K2 ≥80%.</li>
+      <li><b>Chi phí (không phải ROI):</b> tổng chi mô phỏng / FYP của đề xuất ${fmt(c85("Hybrid"), 1)}% ở K2 85% và ${fmt(c65("Hybrid"), 1)}% ở K2 65%. So với: ${esc(names)}. Không xếp thứ tự: phạm vi khoản giữa các hãng chưa tương đương (một số khoản quản lý/lãnh đạo bị loại khỏi so sánh). Đây là chi phí mô phỏng, chưa phải ROI thật (thiếu biên lợi nhuận VNB của công ty).${v("Hybrid", "cost_pct_fyp_fyc40", 85) != null ? ` <b>Nếu bán nghiêng bảo vệ thuần</b> (hoa hồng 40%): đề xuất tốn ${fmt(v("Hybrid", "cost_pct_fyp_fyc40", 85), 1)}% FYP, vì thưởng tính trên FYC chuẩn hóa; kịch bản xấu nhất bị trần tổng chi 75% chặn lại, quỹ thưởng còn trả ${fmt(v("Hybrid", "pool_paid_share_worst_fyc40", 85), 0)}%.` : ""}</li>
       <li><b>Doanh số — mức phải đạt:</b> ${(() => { const b = breakevenRows(R), need = b.filter(r => r.ag > 0), ahead = b.filter(r => r.ag <= 0);
         return !b.length ? "—" : (need.length ? need.map(r => `so với ${esc(SNAME[r.c])}: thêm đại lý <b>+${fmt(r.ag, 1)}%</b> hoặc tăng năng suất <b>${r.pr == null ? "chưa hòa vốn trong +100%" : "+" + fmt(r.pr, 1) + "%"}</b> FYP`).join("; ") : "")
-          + (ahead.length ? `${need.length ? "; " : ""}rẻ hơn ${ahead.map(r => esc(SNAME[r.c])).join(", ")} ngay ở cùng FYP` : "") + " (cơ cấu 4 nhóm năng suất; hòa vốn phần FYP còn lại sau chi trả kênh đại lý, không phải lợi nhuận)."; })()}</li>
+          + (ahead.length ? `${need.length ? "; " : ""}tổng chi mô phỏng thấp hơn ${ahead.map(r => esc(SNAME[r.c])).join(", ")} ngay ở cùng FYP` : "") + " (cơ cấu 4 nhóm năng suất; hòa vốn phần FYP còn lại sau chi trả kênh đại lý, không phải lợi nhuận)."; })()}</li>
       <li><b>Doanh số — có đạt được không:</b> <span class="badge warn">Giả thuyết</span> mô hình chưa đo được doanh số tăng thêm. Cơ chế kỳ vọng: thưởng nhập môn 6 tháng đầu với ngưỡng thấp, đường ray Full-time có trợ cấp gắn quota, thưởng đều đặn theo quý. <b>Cách đo:</b> thí điểm 6–12 tháng ở một vùng, ghép cặp với một vùng đối chứng tương đồng (quy mô, năng suất, K2 lịch sử) giữ chính sách cũ — chuẩn ngành, tránh hiệu ứng “mới lạ” của vài tháng đầu. Đọc sớm sau 3 tháng: FYP trên mỗi đại lý hoạt động, tỷ lệ đại lý hoạt động, số hợp đồng / đại lý, tỷ lệ hủy trong 21 ngày cân nhắc, tỷ lệ đóng phí kỳ 2. K2 (tỷ lệ duy trì năm 2) chỉ đo được sau khoảng 13 tháng — theo dõi đến tháng 13–15 rồi mới chốt áp dụng toàn quốc.</li>
     </ul>${go("t2", "Trang 2 · Phân tích hành vi & hiệu quả chi phí")}</div>
   </div>`;
-  document.querySelectorAll("#p-answer [data-go]").forEach(b => b.onclick = () => { state.tab = b.dataset.go; showTab(); window.scrollTo(0, 0); });
+  document.querySelectorAll("#p-answer [data-go]").forEach(b => b.onclick = () => navGo(b.dataset.go));
   postRender("p-answer");
 }
 function renderT3() {
@@ -1386,7 +1641,7 @@ function renderT3() {
       <li><b>Chốt chặn K2 ≥80%</b>: trợ cấp chỉ khi K2 ≥80%; phần trả chậm nhận đủ khi ≥80%, 50% khi 75–<80%, 0 dưới 75%.</li>
       <li><b>Giảm (chưa xóa) bẫy đội phẳng</b>: override trực tiếp đủ tỷ lệ tới 60tr FYC/tháng, phần vượt 50%.</li>
       <li><b>Trần chi phí</b>: tổng chi / FYP ≤ 75% ở kịch bản xấu nhất.</li></ul><p class="small"><b>Rủi ro còn mở:</b> vách đá trợ cấp ở K2 80% và quota; lách vùng (đăng ký mã vùng thấp) — xem 03 mục 6.</p></div>
-    <div class="card"><h3 style="margin-top:0">Điểm chấm tổng hợp (1–5, xem trang 2)</h3>${barRows(SC4.filter(s => RB.some(r => r.scheme === s)).map(s => ({name: SNAME[s], v: ws(s), cls: s === "Hybrid" ? "me" : ""})), "", 2)}<p class="small muted">Tự chấm, cần kiểm toán độc lập.</p></div>
+    <div class="card"><h3 style="margin-top:0">Điểm chấm thiết kế (1–5) — chỉ để nghiên cứu, không xếp hạng</h3>${barRows(SC4.filter(s => RB.some(r => r.scheme === s)).map(s => ({name: SNAME[s], v: ws(s), cls: s === "Hybrid" ? "me" : ""})), "", 2)}<p class="small muted">Tự chấm theo thang chấm thiết kế (bản nháp, chỉ dùng để nghiên cứu); chênh lệch nằm trong biên độ nhạy và phạm vi so sánh chưa tương đương, nên không dùng để kết luận phương án nào tốt hơn.</p></div>
   </div>
   <h3>Chọn vùng</h3>
   <div class="seg" id="t3Reg">${regs.map(r => `<button type="button" data-r="${r}" aria-pressed="${r === reg}">${esc((RG.find(x => x.region === r) || {}).region_name || r)}</button>`).join("")}</div>
@@ -1402,7 +1657,7 @@ function renderT3() {
     <tr><th scope="row">Trung</th><td class="small">K2 cao, hợp đồng nhỏ → hệ số vùng 2/3 hạ quota nhưng giữ số hợp đồng và K2; thưởng tháng theo hệ số K2 liên tục.</td></tr>
     <tr><th scope="row">Nam</th><td class="small">Dòng tiền, tự chủ, quen hộ kinh doanh → Part-time thuần biến phí trả hàng tháng; lãnh đạo có thể chọn hợp đồng hộ kinh doanh (lợi ích thuế cần Pháp chế xác nhận).</td></tr>
   </tbody></table></div>
-  <p class="note">Repo không có dữ liệu hành vi theo vùng — các dòng trên là giả thuyết cần kiểm chứng.</p>`;
+  <p class="note">Chưa có dữ liệu hành vi theo vùng — các dòng trên là giả thuyết cần kiểm chứng.</p>`;
   document.querySelectorAll("#t3Reg button").forEach(b => b.onclick = () => { state.t3Region = b.dataset.r; renderT3(); postRender("p-t3"); });
   document.querySelectorAll("#t3Basis button").forEach(b => b.onclick = () => { state.t3Basis = b.dataset.b; renderT3(); postRender("p-t3"); });
 }
@@ -1416,8 +1671,9 @@ function glReindex() {
   GL = DATA.glossary || []; GL_BY = {};
   GL.forEach(e => {
     const t = glTerm(e);
-    if (/\s\/\s/.test(t)) return;                     // "PSM / SM", "PSSM / SSM": chỉ tra cứu trong bảng
-    (GL_BY[t] = GL_BY[t] || []).push(e);
+    /* "PSM / SM" → tra được cả "PSM" và "SM"; tên gọi khác (FT, PT…) trỏ về cùng mục — một nguồn định nghĩa */
+    const keys = (/\s\/\s/.test(t) ? t.split(/\s\/\s/) : [t]).concat(e.aliases || []);
+    keys.forEach(k => { (GL_BY[k] = GL_BY[k] || []).push(e); });
   });
   const keys = Object.keys(GL_BY).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   GLOSS_RE = keys.length ? new RegExp("(?<![\\p{L}\\p{N}+])(" + keys.join("|") + ")(?![\\p{L}\\p{N}+])", "gu") : /$^/u;
@@ -1443,37 +1699,50 @@ function glossify(root) {
     while ((m = GLOSS_RE.exec(txt))) {
       if (m.index > last) frag.append(txt.slice(last, m.index));
       const ab = document.createElement("abbr");
-      ab.className = "gl"; ab.tabIndex = 0; ab.dataset.tip = glTip(m[1]); ab.textContent = m[1];
+      ab.className = "gl"; ab.tabIndex = 0; ab.dataset.tip = glTip(m[1]); ab.dataset.term = m[1]; ab.textContent = m[1];
       ab.setAttribute("aria-label", m[1] + ": " + ab.dataset.tip);
       frag.append(ab); last = m.index + m[1].length;
     }
     if (last < txt.length) frag.append(txt.slice(last));
     n.replaceWith(frag);
   });
+  root.querySelectorAll(".badge,.tag").forEach(b => {
+    const t = b.textContent.trim().replace(/^[✓✗]\s*/, "");
+    if (!b.dataset.term && GL_BY[t]) { b.dataset.term = t; b.dataset.tip = glTip(t); b.classList.add("glb"); b.tabIndex = 0; b.setAttribute("aria-label", t + ": " + b.dataset.tip); }
+  });
 }
 /* Tooltip dùng chung: rê chuột (desktop), chạm (mobile), Tab (bàn phím). */
 const GLT = document.createElement("div"); GLT.id = "gltip"; GLT.setAttribute("role", "tooltip"); GLT.hidden = true; document.body.append(GLT);
 let glPinned = null;
+function glCard(t) {
+  const es = GL_BY[t] || [];
+  return es.map(e => `<div class="gtc"><div class="gtt">${esc(t)}${glEn(e) !== t ? ` <span class="gte">— ${esc(glEn(e))}</span>` : ""}${es.length > 1 ? ` <span class="gte">(${esc(e.companies.join("/"))})</span>` : ""}</div>`
+    + `<div class="gtv">${esc(e.vietnamese)}</div>${e.note ? `<div class="gtn">${esc(e.note)}</div>` : ""}<div class="gts">Nguồn: ${esc(e.company_and_memo)}</div></div>`).join("");
+}
 function glShow(ab) {
-  GLT.textContent = ab.dataset.tip; GLT.hidden = false;
-  const r = ab.getBoundingClientRect(), w = Math.min(340, window.innerWidth - 24);
+  const t = ab.dataset.term; if (t && GL_BY[t]) GLT.innerHTML = glCard(t); else GLT.textContent = ab.dataset.tip;
+  GLT.hidden = false;
+  const r = ab.getBoundingClientRect(), w = Math.min(380, window.innerWidth - 24);
+  const topSafe = (document.querySelector(".rtop") || {offsetHeight: 0}).offsetHeight + 8;   // không để header dính che
   GLT.style.maxWidth = w + "px";
   const left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12));
   GLT.style.left = left + "px";
   const below = r.bottom + 8, h = GLT.offsetHeight;
-  GLT.style.top = (below + h > window.innerHeight - 8 ? Math.max(8, r.top - h - 8) : below) + "px";
+  GLT.style.top = (below + h > window.innerHeight - 8 ? Math.max(topSafe, r.top - h - 8) : below) + "px";
 }
 function glHide() { GLT.hidden = true; glPinned = null; }
-document.addEventListener("mouseover", ev => { const ab = ev.target.closest && ev.target.closest("abbr.gl"); if (ab && !glPinned) glShow(ab); });
-document.addEventListener("mouseout", ev => { const ab = ev.target.closest && ev.target.closest("abbr.gl"); if (ab && !glPinned) GLT.hidden = true; });
-document.addEventListener("focusin", ev => { if (ev.target.matches && ev.target.matches("abbr.gl")) glShow(ev.target); });
-document.addEventListener("focusout", ev => { if (ev.target.matches && ev.target.matches("abbr.gl") && !glPinned) GLT.hidden = true; });
+const GL_SEL = "abbr.gl,.glb";
+document.addEventListener("mouseover", ev => { const ab = ev.target.closest && ev.target.closest(GL_SEL); if (ab && !glPinned) glShow(ab); });
+document.addEventListener("mouseout", ev => { const ab = ev.target.closest && ev.target.closest(GL_SEL); if (ab && !glPinned) GLT.hidden = true; });
+document.addEventListener("focusin", ev => { if (ev.target.matches && ev.target.matches(GL_SEL)) glShow(ev.target); });
+document.addEventListener("focusout", ev => { if (ev.target.matches && ev.target.matches(GL_SEL) && !glPinned) GLT.hidden = true; });
 document.addEventListener("click", ev => {
-  const ab = ev.target.closest && ev.target.closest("abbr.gl");
+  const ab = ev.target.closest && ev.target.closest(GL_SEL);
   if (ab) { if (glPinned === ab) glHide(); else { glPinned = ab; glShow(ab); } return; }
   if (glPinned) glHide();
 });
 window.addEventListener("scroll", () => { if (!GLT.hidden) glHide(); }, {passive: true});
+glossify($("hero")); glossify($("scopeNote"));   // chữ tĩnh ngoài các trang (hero Trả lời đề bài, ghi chú quy mô)
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !GLT.hidden) glHide(); });
 
 /* ---------- Trang Từ điển & 9 PDF ---------- */
@@ -1527,7 +1796,7 @@ function takeawayFor(id) {
   if (id === "p-tiers") return `Ở K2 ${k2}%, mỗi người theo ${nm}: đại lý ${fmt(e.role_agent_earned)} tr/năm (AIA ${fmt(a.role_agent_earned)}, Chubb ${fmt(c.role_agent_earned)}), quản lý trực tiếp ${fmt(e.role_mgr_direct_earned)} tr, lãnh đạo vùng ${fmt(e.role_leader_earned)} tr.`;
   if (id === "p-cost") return `${nm} tốn ${pct(e.earned_pct_fyp)} FYP, ${e.earned_pct_fyp < a.earned_pct_fyp ? "thấp hơn" : "cao hơn"} AIA ${fmt(Math.abs(a.earned_pct_fyp - e.earned_pct_fyp), 1)} điểm và thấp hơn Chubb ${fmt(c.earned_pct_fyp - e.earned_pct_fyp, 1)} điểm. Đây là chi phí mô phỏng; nhập biên lợi nhuận thật để biết cần bán thêm bao nhiêu.`;
   if (id === "p-rubric") { const sc = scoreAll(k2), r = sc.totals.slice().sort((x, y) => y.total - x.total), me = r.findIndex(t => t.e.key === key);
-    return `Góc nhìn “${PRESETS[state.weightsPreset].name}”: dẫn đầu là ${r[0].e.name} (${fmt(r[0].total, 2)}/5); ${nm} xếp ${me + 1} (${fmt(r[me].total, 2)}). Hai phương án Song Hành chênh nhau chủ yếu ở sàn K2 — đổi trọng số để thấy kết quả thay đổi.`; }
+    return `Góc nhìn “${PRESETS[state.weightsPreset].name}”: ${nm} ${fmt(r[me].total, 2)}/5. Bảng điểm chỉ dùng nghiên cứu, không phải xếp hạng (phạm vi chưa tương đương) — đổi trọng số để thấy điểm thay đổi.`; }
   if (id === "p-tune") return "Kéo một thanh trượt để thấy đánh đổi: thu nhập từng cấp và chi phí đổi ngay; huy hiệu đỏ nghĩa là phương án vi phạm một điều kiện tự đặt.";
   if (id === "p-evidence") { const R = DATA.knowledge.rules, cv = evidenceCoverage(); return `${cv.docs.length} tài liệu, ${fmt(cv.pages)} trang; ${R.length} quy tắc trích có số trang (từ ${cv.ruled.length} tài liệu); ${R.filter(r => r.impl === "IMPLEMENTED").length} đã đưa vào mô hình, ${R.filter(r => r.calc === "TESTED_PASS").length} đã kiểm thử đạt; kiểm mẫu độc lập 14/14 khớp nội dung và trang.`; }
   if (id === "p-method") return "Mọi con số trên trang đều tính từ các công thức dưới đây; đổi phương án hoặc K2 thì các bảng tính lại.";
@@ -1540,7 +1809,7 @@ function postRender(id) {
   if (t && !el.querySelector(":scope > .takeaway")) { const p = document.createElement("p"); p.className = "takeaway"; p.textContent = t; const h = el.querySelector(":scope > h2"); h ? h.after(p) : el.prepend(p); }
   glossify(el);
 }
-["Overview", "Package", "Tiers", "Cost", "Rubric", "Tune", "Compare", "Evidence", "Method", "Assume", "T1", "T2", "T3"].forEach(n => {
+["Overview", "Package", "Tiers", "Cost", "Rubric", "Tune", "Compare", "Evidence", "Method", "Assume", "T1", "T2", "T3", "Exec", "Answer", "Lens"].forEach(n => {
   const id = "p-" + n.toLowerCase(), orig = window["render" + n];
   window["render" + n] = function () { const r = orig.apply(this, arguments); postRender(id); return r; };
 });
@@ -1577,15 +1846,15 @@ function guideHtml() {
   <p>Bài so sánh chính sách thu nhập đại lý 2026 của <b>AIA (kênh Alpha), Chubb Life và Manulife</b> trên ${nPdf} văn bản gốc, rồi đề xuất <b>Chính sách Đề xuất 2026</b> cho thị trường Việt Nam: tăng doanh số, giữ chất lượng hợp đồng, kiểm soát chi phí.</p>
   <h3>2 · Kết luận chốt (3 dòng)</h3>
   <div class="tldr"><ol>
-    <li><b>Các hãng:</b> Chubb Life trả cao và trả ngay nhất (tổng chi ${pct(c("Chubb"))} FYP); AIA Alpha cân bằng (${pct(c("AIA"))}) nhưng lên quản lý nhóm thu ít hơn tự bán${hasM ? `; Manulife rẻ nhất (${pct(c("Manulife"))}) nhưng quản lý cấp đầu thu rất thấp` : ""}.</li>
-    <li><b>Nút thắt chung:</b> chi trả của các hãng chưa gắn đủ chặt với chất lượng hợp đồng — khi K2 từ 85% xuống 65%, hãng co mạnh nhất (${esc(SNAME[maxDropComp])}) chỉ giảm ${pct(d(maxDropComp))} chi trả; phần lớn tiền vẫn được trả ngay, không giữ lại.</li>
-    <li><b>Đề xuất:</b> trả ngang thị trường (${pct(c("Hybrid"))} FYP) nhưng chi trả giảm ${pct(d("Hybrid"))} khi K2 xấu, giữ lại phần trả chậm, và tổng chi không vượt trần 75% FYP kể cả kịch bản xấu nhất.</li>
+    <li><b>Các hãng (mô phỏng, không xếp hạng — phạm vi khoản chi giữa các hãng chưa tương đương):</b> tổng chi / FYP Chubb Life ${pct(c("Chubb"))}, phần lớn trả ngay; AIA Alpha ${pct(c("AIA"))}, lên quản lý nhóm thu ít hơn tự bán${hasM ? `; Manulife ${pct(c("Manulife"))} (cận dưới, chưa gồm các khoản chưa mô hình hóa), quản lý cấp đầu thu thấp` : ""}.</li>
+    <li><b>Độ nhạy chi trả theo K2 (mô phỏng):</b> khi K2 giả định giảm từ 85% xuống 65%, chi trả của các hãng giảm tối đa ${pct(d(maxDropComp))}; phần lớn tiền được trả ngay, không giữ lại. Đây là <b>độ nhạy chi phí</b>, không phải bằng chứng về chất lượng hợp đồng — chất lượng thật chưa đo được.</li>
+    <li><b>Đề xuất:</b> tổng chi ${pct(c("Hybrid"))} FYP (mô phỏng), chi trả giảm ${pct(d("Hybrid"))} khi K2 xấu, giữ lại phần trả chậm; tổng chi trong trần 75% FYP ở lưới kịch bản đã chạy (ràng buộc thiết kế, chưa bảo đảm mọi cấu hình).</li>
   </ol></div>
   <h3>3 · Phương pháp & giả định cốt lõi</h3>
   <ul>
     <li><b>4 mốc chuẩn (L1–L4):</b> so mọi hãng ở cùng quy mô — L1 đại lý cá nhân 30tr FYP/tháng · L2 nhóm 6 người 150tr · L3 ban 15 người 450tr · L4 khu vực 45 người 1,2 tỷ. Mỗi hãng được đặt vào chức danh tương ứng theo điều kiện thăng cấp trong văn bản của họ.</li>
     <li><b>Chất lượng:</b> K2 (tỷ lệ duy trì hợp đồng năm 2) là <b>giả định</b> 85% (chuẩn) và 65% (xấu), không phải số đo thật; chính sách dùng K2 làm điều kiện chi thưởng.</li>
-    <li><b>ROI tạm tính (proxy):</b> tổng chi trả / FYP và chi phí / phí còn duy trì. Đây chưa phải ROI thật — cần ghép <b>cơ cấu sản phẩm (product mix) và chi phí vượt định mức từ bộ phận Định phí (Actuarial)</b> để tính giá trị hợp đồng mới (VNB).</li>
+    <li><b>Chỉ số chi phí (không phải ROI):</b> tổng chi thu nhập kênh / FYP và chi phí / phí còn duy trì — chỉ gồm hoa hồng, thưởng, phí quản lý; chưa gồm chi phí phân phối khác. Muốn biết ROI thật cần ghép <b>cơ cấu sản phẩm (product mix) và chi phí vượt định mức từ bộ phận Định phí (Actuarial)</b> để tính giá trị hợp đồng mới (VNB).</li>
     <li><b>${nReg} vùng:</b> chỉ tiêu và trợ cấp nhân hệ số 100% · 89% · 78% · 70% theo lương tối thiểu vùng I–IV (Nghị định 293/2025).</li>
     <li><b>Hai quy mô mô hình:</b> trang ★ và 1–3 dùng khu vực 45 đại lý; nhóm “Phân tích sâu” dùng 1 vùng 12 tỷ FYP/năm để so các phương án tiền thân — đừng so số % giữa hai nhóm.</li>
   </ul>
@@ -1593,7 +1862,7 @@ function guideHtml() {
   <ul>
     <li>Mã dạng <b>[Mã văn bản : trang]</b> (ví dụ [AIAVAD 2604-069 : 3]) và các nút 📄 mở <b>đúng trang PDF gốc</b> ở khung bên phải.</li>
     <li>Chữ có gạch chân chấm (K2, FYC, FYP…) — rê chuột hoặc chạm để xem giải nghĩa. Nút <b>📖 Từ điển</b> mở bảng tra đầy đủ và mục lục từng PDF.</li>
-    <li>Nhãn: <span class="tag ADAPT">PROPOSAL</span> = đề xuất, chưa ban hành · <span class="badge warn">CONDITIONAL</span> = chờ đối chiếu văn bản pháp lý · <span class="badge">MODEL_OUTPUT</span> = kết quả mô phỏng.${DATA.public_build ? " Bản công khai đã lược 2 văn bản Manulife ghi “thông tin mật”." : ""}</li>
+    <li>Nhãn: <span class="tag ADAPT">PROPOSAL</span> = đề xuất, chưa ban hành · <span class="badge warn">CONDITIONAL</span> = chờ đối chiếu văn bản pháp lý · <span class="badge">MODEL_OUTPUT</span> = kết quả mô phỏng.${DATA.public_build ? "" : ""}</li>
   </ul>
   <h3>5 · Lộ trình đọc nhanh 3 phút</h3>
   <ol>
@@ -1623,28 +1892,31 @@ document.addEventListener("click", ev => { if (ev.target.closest && ev.target.cl
   $("mGuide").onclick = () => { set(false); openGuide(); };
   $("mGl").onclick = () => { set(false); $("glOpen").click(); };
 })();
-$("glOpen").onclick = () => {
-  state.tab = "glossary"; showTab();
-  if (window.matchMedia("(max-width:980px)").matches) {   // agy UX #3: cuộn tới từ điển, trừ chiều cao thanh dính
-    const side = document.querySelector(".side");
-    window.scrollTo(0, $("p-glossary").getBoundingClientRect().top + window.scrollY - (side ? side.offsetHeight : 0) - 8);
-  }
-  else window.scrollTo(0, 0);
-};
+$("glOpen").onclick = () => navGo("glossary");   // agy UX #3: trên điện thoại cuộn tới từ điển (NAV.arrive)
+function syncPresentBtn() {   // nút ở khu mô phỏng phản ánh đúng trạng thái (kể cả khi thoát bằng Esc)
+  const b = $("dPresent"), on = document.body.classList.contains("present"); if (!b) return;
+  b.textContent = on ? "Thoát trình bày" : "Chế độ trình bày"; b.setAttribute("aria-pressed", on);
+}
 $("presentBtn").onclick = () => {
   const on = document.body.classList.toggle("present");
   $("presentBtn").setAttribute("aria-pressed", on); $("presentBtn").textContent = on ? "Thoát chế độ trình bày" : "Chế độ trình bày";
   if (on && (state.tab === "tune" || state.tab === "rubric")) { state.tab = "t2"; showTab(); }
+  syncPresentBtn();
 };
+/* AGY UX LC1 DESIGN-OPP-01: Esc thoát chế độ trình bày (khi không có khung PDF / tooltip đang mở) */
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.body.classList.contains("present") && $("pdfpane").hidden) $("presentBtn").click(); });
 $("resetAll").onclick = () => {
   Object.assign(state, {plan: "song_hanh", k2: 82, tier: "agent", weightsPreset: "ttbv", weights: Object.assign({}, PRESETS.ttbv.w),
-    custom: JSON.parse(JSON.stringify(DATA.plans.song_hanh)), margin: 85, opex: 20});
+    custom: JSON.parse(JSON.stringify(DATA.plans.song_hanh)), margin: 85, opex: 20,
+    ctx: CTX_DEFAULT, scen: null, mixRate: "30", exPeriod: "month", execMoreOpen: false});
   renderAll();
 };
 $("foot").innerHTML = `<p title="Tự kiểm khi mở trang: ${st.ok}/${st.n} ca mẫu khớp · dữ liệu dựng ngày ${esc(DATA.generated)}"><b>W24 Strategy Lab</b> · Dữ liệu chuẩn hóa 2026 · ${DATA.knowledge.rules.length} quy tắc · ${(DATA.pdfs || []).length} tài liệu nguồn</p><p>Tài liệu gốc thuộc quyền của các công ty phát hành; trang này dùng cho mục đích phân tích, không phải tài liệu chính thức của AIA, Chubb Life hay Manulife.</p>`;
 if (/^#(glossary|tu-dien)$/.test(location.hash)) state.tab = "glossary";   // link thẳng tới Phụ lục tra cứu
 else if (TABS.some(t => "#" + t[0] === location.hash)) state.tab = location.hash.slice(1);   // #t1 / #t2 / #t3 …
 renderAll();
+navSnap();
+window.addEventListener("hashchange", () => { const h = location.hash; const k = (h === "" || h === "#") ? "exec" : /^#(glossary|tu-dien)$/.test(h) ? "glossary" : TABS.some(t => "#" + t[0] === h) ? h.slice(1) : null; if (k && k !== state.tab) { state.tab = k; showTab(); } });
 /* Lớp dữ liệu tách rời: thử Supabase; không có cấu hình / offline thì giữ dữ liệu nhúng (web/data-loader.js). */
 function showDataSource(res) {
   const el = $("dataSrc"); if (!el) return;   // footer không còn huy hiệu nguồn dữ liệu (chữ nội bộ)

@@ -398,6 +398,8 @@ def calc_aia_cvtv_12m(
             q_5s_count += 1
         q_prem_total += q_fyc * p_rate * fy_fac
         q_syc_total += q_syc * syc_rate
+        if q == 3:
+            q4_bonuses = q_fyc * q_rate * fy_fac + q_fyc * p_rate * fy_fac + q_syc * syc_rate
 
     fyc_total = sum(monthly_fyc)
     syc_total = sum(monthly_syc)
@@ -409,7 +411,10 @@ def calc_aia_cvtv_12m(
     clawback_amount = (fyc_total + gross_bonuses) * clawback_ratio
 
     earned_total = fyc_total + syc_total + gross_bonuses
-    cash_paid_y1 = earned_total - clawback_amount
+    # [AIAVAD 2604-069 : 12] Thưởng/hỗ trợ/phí dịch vụ "được chi trả vào Kỳ 1 hàng tháng/quý/năm tiếp theo"
+    # -> thưởng quý 4 (doanh số, ngoại hạng, SYC) và thưởng năm trả trong năm sau (W24-05). Không áp cho hoa hồng.
+    paid_next_year = (q4_bonuses + ann_bonus) * disc_mult
+    cash_paid_y1 = earned_total - clawback_amount - paid_next_year
     implied_fyp = fyc_total / assumed_fyc_to_fyp_rate if assumed_fyc_to_fyp_rate > 0 else 0.0
 
     # Unpriced non-cash flags (NEVER guess cost!)
@@ -431,6 +436,7 @@ def calc_aia_cvtv_12m(
         "total_earned": round(earned_total, 4),
         "cash_paid_y1": round(cash_paid_y1, 4),
         "deferred_post_y1": 0.0,
+        "paid_next_year": round(paid_next_year, 4),
         "clawback_recovery": round(clawback_amount, 4),
         "pct_of_fyc": round((earned_total / fyc_total) * 100.0, 2) if fyc_total > 0 else 0.0,
         "bonus_pct_of_fyp": round((gross_bonuses / implied_fyp) * 100.0, 2) if implied_fyp > 0 else 0.0,
@@ -756,25 +762,51 @@ def calc_chubb_ar_12m(
     remain_in_ch_at_m12: bool = True,
     conflict_mode: str = "Table_80",
     assumed_fyc_to_fyp_rate: float = 0.30,
+    months_worked_first_quarter: int = 3,
 ) -> Dict[str, float]:
-    """Full 12-month Chubb Life Individual Agent (AR or AL personal sales) calculation."""
+    """Full 12-month Chubb Life Individual Agent (AR or AL personal sales) calculation.
+
+    months_worked_first_quarter (1..3, mặc định 3 = vào đầu quý): đại lý mới (tenure_months_start = 1) gia nhập giữa quý.
+    Cửa sổ 12 tháng bắt đầu ở đầu quý dương lịch; (3 − N) tháng đầu là tháng CHƯA làm việc (FYC = 0, EHC = False).
+    Quý "không tròn" [CHH0DCEB260007V : 5]: làm 1 tháng và đạt EHC → 30%; làm 2 tháng: 2 lượt EHC → 30%, 1 lượt → 15%.
+    Thưởng đại lý mới M3/M6/M12 cho ca gia nhập giữa quý KHÔNG mô hình (ValueError nếu truyền CC khác 0).
+    """
     monthly_fyc = _require_vector(monthly_fyc, 12, "monthly_fyc", allow_negative=True)
     monthly_ryc = _require_vector(monthly_ryc, 12, "monthly_ryc", allow_negative=True)
     if not isinstance(monthly_ehc, (list, tuple)) or len(monthly_ehc) != 12 or not all(isinstance(x, bool) for x in monthly_ehc):
         raise ValueError("monthly_ehc must be a 12-element sequence of booleans")
     tenure_months_start = _require_int(tenure_months_start, "tenure_months_start", 1)
     assumed_fyc_to_fyp_rate = _require_rate_0_to_1(assumed_fyc_to_fyp_rate, "assumed_fyc_to_fyp_rate", allow_zero=False)
+    months_worked_first_quarter = _require_int(months_worked_first_quarter, "months_worked_first_quarter", 1, 3)
+    offset = 3 - months_worked_first_quarter
+    if offset:
+        if tenure_months_start != 1:
+            raise ValueError("months_worked_first_quarter < 3 chỉ áp cho đại lý mới (tenure_months_start = 1)")
+        if any(monthly_fyc[i] != 0 or monthly_ryc[i] != 0 or monthly_ehc[i] for i in range(offset)):
+            raise ValueError("các tháng trước khi gia nhập phải có FYC = 0, RYC = 0 và EHC = False")
+        if tuple(new_agent_cc_m3_6_12) != (0, 0, 0) or join_ch:
+            raise ValueError("thưởng đại lý mới / Champion Hubb cho ca gia nhập giữa quý chưa được mô hình")
     k2_fac = chubb_k2_factor(k2_pct, allow_new_no_k2=(tenure_months_start < 13))
     hold_t_plus_1 = (k2_pct is None) or (k2_pct < 60.0)
 
     monthly_hqkd: List[float] = []
-    # For seasoned agents (tenure>=13), prior 2 months assumed at steady-state M1 rate unless new agent
-    pre_m = [monthly_fyc[0], monthly_fyc[0]] if tenure_months_start >= 13 else [0.0, 0.0]
+    # Tháng làm việc trước kỳ mô phỏng (tối đa 2 tháng cần cho cửa sổ 3 tháng) giả định bằng FYC tháng đầu kỳ
+    # (ASSUMPTION steady-state, như trước đây cho tenure >= 13; nay áp cho mọi tenure có tháng trước kỳ).
+    prior_worked = min(2, tenure_months_start - 1)
+    pre_m = [monthly_fyc[0]] * prior_worked
 
     for m in range(12):
-        tenure_m = tenure_months_start + m
-        hist = pre_m + monthly_fyc[: m + 1]
-        rolling_3m = sum(hist[-3:])
+        if m < offset:                      # tháng chưa gia nhập
+            monthly_hqkd.append(0.0)
+            continue
+        tenure_m = tenure_months_start + m - offset
+        hist = pre_m + monthly_fyc[offset: m + 1]
+        if tenure_m < 3:
+            # [CHH0DCEB260007V : 4] Đại lý làm việc dưới 03 tháng: "FYC trong 03 tháng quy đổi
+            # = FYC thực đạt trong kỳ * 3 / số Tháng làm việc" (CHB-05, Codex W24-06).
+            rolling_3m = sum(hist[-tenure_m:]) * 3.0 / tenure_m
+        else:
+            rolling_3m = sum(hist[-3:])
         capped = (tenure_m < 13) or (k2_pct is None)
         if not is_al_role:
             if rolling_3m >= 60.0:
@@ -809,10 +841,15 @@ def calc_chubb_ar_12m(
     for q in range(4):
         ehc_q = sum(1 for x in monthly_ehc[q * 3 : (q + 1) * 3] if x)
         q_m_sum = sum(monthly_hqkd[q * 3 : (q + 1) * 3])
-        q_mult = 0.30 if ehc_q >= 3 else (0.15 if ehc_q == 2 else 0.0)
+        if q == 0 and offset == 2:          # làm 1 tháng trong quý [CHH0DCEB260007V : 5]
+            q_mult = 0.30 if ehc_q >= 1 else 0.0
+        elif q == 0 and offset == 1:        # làm 2 tháng trong quý [CHH0DCEB260007V : 5]
+            q_mult = 0.30 if ehc_q >= 2 else (0.15 if ehc_q == 1 else 0.0)
+        else:
+            q_mult = 0.30 if ehc_q >= 3 else (0.15 if ehc_q == 2 else 0.0)
         q_mult_total += q_m_sum * q_mult
 
-        if (tenure_months_start + q * 3 + 2) >= 13 and (k2_pct is not None and k2_pct >= 65.0):
+        if (tenure_months_start + q * 3 + 2 - offset) >= 13 and (k2_pct is not None and k2_pct >= 65.0):
             ryc_rate = 0.15 if ehc_q >= 3 else (0.10 if ehc_q == 2 else 0.0)
             q_ryc_bonus += sum(monthly_ryc[q * 3 : (q + 1) * 3]) * ryc_rate
 
@@ -968,6 +1005,7 @@ def calc_chubb_al_12m(
     new_unit_fee_260009v_12m = _require_non_negative_float(new_unit_fee_260009v_12m, "new_unit_fee_260009v_12m")
     ht_m = [calc_chubb_al_htktn_month(monthly_fyc_ntt[m], monthly_ehc_ntt[m], k2_ntt, al_tenure_start + m) for m in range(12)]
     ht_q_total = 0.0
+    ht_q4 = 0.0
     for q in range(4):
         qf = sum(monthly_fyc_ntt[q * 3 : (q + 1) * 3])
         qm_fee = sum(ht_m[q * 3 : (q + 1) * 3])
@@ -984,6 +1022,8 @@ def calc_chubb_al_12m(
         else:
             qr = 0.0
         ht_q_total += qm_fee * qr
+        if q == 3:
+            ht_q4 = qm_fee * qr   # [CHH0DCEB260008V : 7] phí quý trả trong Kỳ chi trả Tháng 1/4/7/10 -> Q4 trả Tháng 1 năm sau
 
     l1_arr = _require_vector(
         sub_l1_htktn_monthly if sub_l1_htktn_monthly is not None else [0.0] * 12,
@@ -1051,7 +1091,9 @@ def calc_chubb_al_12m(
         "ch_mgt_addon": round(ch_mgt_addon, 4),
         "persistency_ryc_quarterly": round(persistency_total, 4),
         "total_earned": round(total_all, 4),
-        "cash_paid_y1": round(total_all, 4),
+        # Tiền của kỳ 12 tháng này trả trong chính kỳ (không gồm khoản Q4 năm trước mang sang) — W24-05
+        "cash_paid_y1": round(total_all - ht_q4, 4),
+        "paid_next_year": round(ht_q4, 4),
         "direct_override_pct_fyc": round((total_direct / ntt_sum) * 100.0, 2) if ntt_sum > 0 else 0.0,
     }
 
@@ -1289,8 +1331,14 @@ def calc_manulife_agent_12m(
     clkd_factor: float = 1.0,
     monthly_ryc: Optional[List[float]] = None,
     monthly_new_recruit_productive: Optional[List[bool]] = None,
+    platinum_mdrt_eligible: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """Manulife agent 12 thang theo 0046M01/2026/ASBD (trieu VND).
+
+    platinum_mdrt_eligible: muc 20tr khi FYP thang >= 120tr chi ap dung cho Pro Bach Kim dat DONG THOI
+    (i) MDRT nam hien tai/nam ke tiep VA (ii) MDRT tron doi hoac 5 lan MDRT trong 10 nam [0046M01_2026 : 4-5].
+    None = UNKNOWN -> KHONG ap muc 20tr (giu muc 16tr) va bao co 'platinum_120_tier_status' = 'UNKNOWN';
+    True = ap dung; False = khong du dieu kien.
 
     Hoa hong co ban KHONG co trong 0046M01 (muc C.1 p.9 dan chieu thong bao theo san pham): FYC/RYC la dau vao.
     B.III thuong nang suat thang [p.4]; B.IV xuat sac thang (chi Manulife Pro) [p.4-5]; B.V nang suat quy [p.5-6];
@@ -1305,6 +1353,8 @@ def calc_manulife_agent_12m(
     clkd_factor = _require_rate_0_to_1(clkd_factor, "clkd_factor", allow_zero=True)
     if pro_title not in MANULIFE_PRO_TITLES:
         raise ValueError(f"pro_title must be one of {MANULIFE_PRO_TITLES}")
+    if platinum_mdrt_eligible is not None and not isinstance(platinum_mdrt_eligible, bool):
+        raise ValueError("platinum_mdrt_eligible must be True, False or None (UNKNOWN)")
     ryc = _require_vector(monthly_ryc if monthly_ryc is not None else [0.0] * 12, 12, "monthly_ryc", allow_negative=True)
     recruit = monthly_new_recruit_productive if monthly_new_recruit_productive is not None else [False] * 12
     if len(recruit) != 12 or not all(isinstance(x, bool) for x in recruit):
@@ -1331,8 +1381,11 @@ def calc_manulife_agent_12m(
             monthly_bonus[m] = rate * fyc[m] * k2f * clkd_factor
         if pro_title is not None:
             col = {"Bac": 0, "Vang": 1, "BachKim": 2}[pro_title]
+            # [0046M01_2026 : 4] bảng B.IV; mức ≥120tr (20tr) chỉ cho Bạch Kim đủ 2 điều kiện MDRT [0046M01_2026 : 5]
             table = [(100.0, (None, None, 16.0)), (80.0, (None, None, 12.0)), (60.0, (None, 7.0, 10.0)), (45.0, (None, 5.0, 8.0)),
                      (30.0, (3.0, 3.0, 4.0)), (15.0, (1.5, 1.5, 2.0))]
+            if platinum_mdrt_eligible is True:
+                table = [(120.0, (None, None, 20.0))] + table
             amt = 0.0
             for thr, amts in table:
                 if fyp[m] >= thr and amts[col] is not None:
@@ -1388,8 +1441,14 @@ def calc_manulife_agent_12m(
     total = fyc_y + sum(ryc) + earned_bonus + kdxs
     # Tiền thực trả năm hiện tại: KHÔNG gồm M-Star năm (trả kỳ thu nhập tháng 2 năm sau [0046M01_2026 : 8])
     # và KDXS năm (trả 50/30/20% trong 3 năm sau [0046M01_2026 : 7]).
-    deferred_next_years = mstar_y + kdxs
+    # Thưởng xuất sắc tháng 11 trả trong kỳ thanh toán thu nhập tháng 01 năm sau (nhận đầu tháng 02) [0046M01_2026 : 5]
+    # -> trễ 2 tháng: khoản của tháng 11 và 12 rơi sang năm sau.
+    excellence_next_year = excellence[10] + excellence[11]
+    deferred_next_years = mstar_y + kdxs + excellence_next_year
     cash_bonus = earned_bonus
+    platinum_status = ("NOT_APPLICABLE" if pro_title != "BachKim" or max(fyp) < 120.0
+                       else ("APPLIED" if platinum_mdrt_eligible is True
+                             else ("NOT_ELIGIBLE" if platinum_mdrt_eligible is False else "UNKNOWN")))
     return {
         "fyc_total": round(fyc_y, 4),
         "ryc_total": round(sum(ryc), 4),
@@ -1404,6 +1463,8 @@ def calc_manulife_agent_12m(
         "total_earned": round(total, 4),
         "cash_paid_y1": round(total - deferred_next_years, 4),
         "paid_next_years": round(deferred_next_years, 4),
+        "excellence_paid_next_year": round(excellence_next_year, 4),
+        "platinum_120_tier_status": platinum_status,
         "monthly_bonus_by_month": [round(x, 6) for x in monthly_bonus],
         "quarterly_bonus_by_quarter": [round(x, 6) for x in quarterly],
     }

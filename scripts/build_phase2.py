@@ -103,7 +103,9 @@ def manager(scheme, fpa_fyp, k2, base, n_sub=0, n_grand=0, region="V1", direct=5
     return {"total": r["total_earned"], "cash": r["cash_paid_y1"], "fixed": 0.0}
 
 
-def leader(scheme, org_fyp_m, org_agents, k2, base, region="V1", psm_ach=1.0, fyc_rate=FYC_RATE):
+def leader(scheme, org_fyp_m, org_agents, k2, base, region="V1", psm_ach=1.0, fyc_rate=FYC_RATE, psm_aa_ach=None):
+    if scheme == "Manulife" and psm_aa_ach is None:
+        raise ValueError("LC1-02/LC3: % hoàn thành chỉ tiêu quý 1mAA_4mFYC chưa biết (UNKNOWN) — không suy từ % FYP tháng [0048M01_2026 : 1-3]")
     fyc = org_fyp_m * (H.NORMALIZED_FYC_RATE if scheme == "Hybrid" else fyc_rate)
     team5 = fyc / org_agents * 5
     if scheme == "AIA":
@@ -115,7 +117,8 @@ def leader(scheme, org_fyp_m, org_agents, k2, base, region="V1", psm_ach=1.0, fy
                                weighted_reported_fyp_monthly=org_fyp_m, training_classes_monthly=4, prior_year_q_fyp=[org_fyp_m * 3] * 4)
         return {"total": rd["total_earned"], "cash": rd["cash_paid_y1"], "fixed": rd["training_12m"] + rd["activity_12m"] + rd["business_12m"]}
     if scheme == "Manulife":
-        r = calc_manulife_psm_12m(35.0, [psm_ach] * 12, [fyc] * 12, [psm_ach] * 4, k2)
+        # [0048M01_2026 : 1-3] phí hoạt động quý theo % hoàn thành chỉ tiêu 1mAA_4mFYC — tách khỏi % đạt FYP (Codex LC1-02)
+        r = calc_manulife_psm_12m(35.0, [psm_ach] * 12, [fyc] * 12, [psm_aa_ach] * 4, k2)
         return {"total": r["total_earned"], "cash": r["cash_paid_y1"], "fixed": r["base_fee_12m"]}
     r = H.hybrid_leader_12m(org_fyp_m, fyc, k2, region, base)
     return {"total": r["total_earned"], "cash": r["cash_paid_y1"], "fixed": r["fixed"]}
@@ -126,6 +129,9 @@ def org_cost(scheme, k2, base, prod=1.0, region="V1", fyc_rate=FYC_RATE, mix=Non
     Chi phí NĂM ĐẦU: hoa hồng FYC + thưởng + phí quản lý; KHÔNG gồm hoa hồng/thưởng tái tục (cùng quy ước enterprise model).
     mix: [(số ĐL, FYP/tháng)] — phân bổ năng suất không đều (tổng 45 ĐL); None = mọi ĐL bán đều FYP Mốc 4. prod nhân mọi nhóm.
     Quản lý & lãnh đạo tính trên FYP nhóm/khu vực (mỗi nhóm trộn đủ các mức năng suất), nên chỉ phần đại lý thay đổi theo mix."""
+    if not (isinstance(k2, (int, float)) and math.isfinite(k2) and 0 < k2 <= 100):
+        # Codex LC1-06: chi phí / phí còn duy trì = chi phí ÷ (FYP × K2) không xác định khi K2 = 0 → hợp đồng đầu vào K2 ∈ (0, 100]
+        raise ValueError("k2 phải nằm trong (0, 100]; K2 = 0 làm chỉ số chi phí/phí còn duy trì không xác định")
     m4 = load_milestones()[3]
     groups = [(m4.agents, m4.fyp_per_agent)] if mix is None else [(int(n), float(f)) for n, f in mix]
     if sum(n for n, _ in groups) != m4.agents or any(n < 0 or f < 0 for n, f in groups):
@@ -134,26 +140,49 @@ def org_cost(scheme, k2, base, prod=1.0, region="V1", fyc_rate=FYC_RATE, mix=Non
     org_fyp = sum(n * f for n, f in groups)
     fpa = org_fyp / m4.agents
     ag = [(("45 đại lý" if mix is None else f"{n} đại lý × {vn(f)}tr"), agent(scheme, f, k2, base, region, fyc_rate=fyc_rate), n) for n, f in groups if n]
+    # % hoàn thành chỉ tiêu 1mAA_4mFYC (Manulife PSM): mix=None giữ hành vi đã công bố (= % đạt FYP).
+    # Có mix: ASSUMPTION — chỉ tiêu = số ĐL đạt FYC ≥ 4tr/tháng của phân bổ 4 nhóm chuẩn (kịch bản High) cùng tỷ lệ hoa hồng;
+    # thực đạt = số ĐL đạt FYC ≥ 4tr trong mix. Chỉ tiêu thật của DN = UNKNOWN.
+    # Codex LC2: áp CẢ nhánh bán đều (mix=None): tham chiếu = 45 ĐL bán đều mức chuẩn Mốc 4; có mix: tham chiếu = 4 nhóm chuẩn.
+    aa = lambda gs: sum(n for n, f in gs if f * fyc_rate >= 4.0)
+    ref = aa([(m4.agents, m4.fyp_per_agent)] if mix is None else [(n, f) for n, f in MIX])
+    if ref == 0 and scheme == "Manulife":
+        raise ValueError("chỉ tiêu 1mAA_4mFYC tham chiếu = 0 → % hoàn thành UNKNOWN (không coi là 0%)")
+    aa_ach = aa(groups) / ref if ref else None
     parts = ag + [("6 trưởng nhóm", manager(scheme, fpa, k2, base, region=region, rank="UM", fyc_rate=fyc_rate), 6),
                   ("2 trưởng ban", manager(scheme, fpa, k2, base, n_sub=2, region=region, rank="DM", fyc_rate=fyc_rate), 2),
-                  ("lãnh đạo khu vực", leader(scheme, org_fyp, m4.agents, k2, base, region, psm_ach=prod, fyc_rate=fyc_rate), 1)]
+                  # % đạt chỉ tiêu PSM = FYP khu vực / FYP chuẩn Mốc 4 (bằng `prod` khi không có mix; khi có mix, trước đây
+                  # PSM luôn được tính 100% dù FYP khu vực thấp — lệch so với AIA PAF và Đề xuất vốn tính từ FYP thật)
+                  ("lãnh đạo khu vực", leader(scheme, org_fyp, m4.agents, k2, base, region,
+                                              psm_ach=org_fyp / (m4.agents * m4.fyp_per_agent), fyc_rate=fyc_rate,
+                                              psm_aa_ach=aa_ach), 1)]
     tot = sum(r["total"] * n for _, r, n in parts)
     cash = sum(r["cash"] * n for _, r, n in parts)
     fixed = sum(r["fixed"] * n for _, r, n in parts)
     fyp_y = org_fyp * 12
     scale = 1.0
+    cap_feasible = True
     if scheme == "Hybrid":   # trần quỹ thu nhập cây đại lý: co thưởng + phí quản lý biến đổi theo cùng tỷ lệ (AUD-03)
         comm = sum(r["commission"] * n for _, r, n in ag)
+        cap_feasible = comm + fixed <= H.COST_CAP_PCT_FYP / 100.0 * fyp_y
         scale = H.pool_cap_scale(tot, comm, fixed, fyp_y)
         if scale < 1.0:
-            var_tot, var_cash = tot - comm - fixed, cash - comm - fixed
-            parts = [(nm, {**r, "total": r["total"] * (comm + fixed + var_tot * scale) / tot}, n) for nm, r, n in parts]
-            tot, cash = comm + fixed + var_tot * scale, comm + fixed + var_cash * scale
+            # W24-04: co THEO TỪNG VAI TRÒ — hoa hồng và phần cố định của chính vai trò đó giữ nguyên, chỉ phần biến đổi
+            # (thưởng, phí quản lý biến đổi, phần trả chậm) co theo `scale`. Trước đây mọi vai trò co theo tỷ lệ của tổng,
+            # làm lệch thu nhập từng vai trò và rổ Điều 52 (lấy phần đã co trừ hoa hồng đầy đủ).
+            scaled = []
+            for nm, r, n in parts:
+                keep = r.get("commission", 0.0) + r["fixed"]
+                scaled.append((nm, {**r, "total": keep + (r["total"] - keep) * scale,
+                                    "cash": keep + (r["cash"] - keep) * scale}, n))
+            parts = scaled
+            tot = sum(r["total"] * n for _, r, n in parts)
+            cash = sum(r["cash"] * n for _, r, n in parts)
     agent_tot = sum(r["total"] * n for _, r, n in parts[:len(ag)])
     return {"total": tot, "cash": cash, "fixed": fixed, "fyp_y": fyp_y, "cost_pct": tot / fyp_y * 100, "cash_share": cash / tot * 100,
             "deferred_share": (tot - cash) / tot * 100, "fixed_share": fixed / tot * 100,
             "cost_per_persisted_pct": tot / (fyp_y * k2 / 100) * 100,
-            "parts": {name: r["total"] * n for name, r, n in parts}, "pool_scale": scale,
+            "parts": {name: r["total"] * n for name, r, n in parts}, "pool_scale": scale, "cap_feasible": cap_feasible,
             # Rổ Điều 52 TT 67/2023 (cùng định nghĩa engine enterprise): thưởng + hỗ trợ của ĐẠI LÝ, không gồm hoa hồng; phí quản lý là phí dịch vụ (NĐ 97/2026)
             "art52_pct": (agent_tot - org_fyp * fyc_rate * 12) / fyp_y * 100,
             "agent_income_m": {f: r["total"] / 12 for (_, r, _n), (_n2, f) in zip(parts[:len(ag)], [g for g in groups if g[0]])}}
@@ -252,20 +281,20 @@ def compute() -> dict:
             for metric, unit, v in (("cost_pct_fyp", "% FYP", o["cost_pct"]), ("cost_per_persisted_pct", "% phí còn duy trì", o["cost_per_persisted_pct"]),
                                     ("cash_y1_share", "% chi trả", o["cash_share"]), ("deferred_share", "% chi trả", o["deferred_share"]),
                                     ("fixed_share", "% chi trả", o["fixed_share"])):
-                out["roi"].append({"id": f"{s}|{metric}|{k2}", "scheme": s, "metric": metric, "k2": k2, "value": round(fin(v), 2), "unit": unit,
+                out["roi"].append({"id": f"{s}|{metric}|{k2}", "scheme": s, "metric": metric, "k2": k2, "value": round(fin(v), 4), "unit": unit,
                                    "label": lab, "note": "", "confidentiality": conf})
         for metric, v, note in (("cost_pct_fyp_quota_productivity", quota["cost_pct"], "Mọi đại lý đạt quota 30tr FYP/tháng"),
                                 ("cost_pct_fyp_worst_case", scen[wname]["cost_pct"], f"Kịch bản chi phí cao nhất: {wname}")):
-            out["roi"].append({"id": f"{s}|{metric}|85", "scheme": s, "metric": metric, "k2": 85, "value": round(fin(v), 2), "unit": "% FYP",
+            out["roi"].append({"id": f"{s}|{metric}|85", "scheme": s, "metric": metric, "k2": 85, "value": round(fin(v), 4), "unit": "% FYP",
                                "label": lab, "note": note, "confidentiality": conf})
         for metric, v, note in (("art52_agent_bonus_pct_fyp", o85["art52_pct"], "Rổ Điều 52: thưởng + hỗ trợ đại lý (không gồm hoa hồng) / FYP — trần 30% FYP phí định kỳ (CONDITIONAL)"),
                                 ("art52_agent_bonus_pct_fyp_worst", scen[wname]["art52_pct"], f"Rổ Điều 52 ở kịch bản chi phí cao nhất: {wname}")):
-            out["roi"].append({"id": f"{s}|{metric}|85", "scheme": s, "metric": metric, "k2": 85, "value": round(fin(v), 2), "unit": "% FYP",
+            out["roi"].append({"id": f"{s}|{metric}|85", "scheme": s, "metric": metric, "k2": 85, "value": round(fin(v), 4), "unit": "% FYP",
                                "label": lab, "note": note, "confidentiality": conf})
         out["roi"].append({"id": f"{s}|cost_pct_fyp_half_production|85", "scheme": s, "metric": "cost_pct_fyp_half_production", "k2": 85,
-                           "value": round(half["cost_pct"], 2), "unit": "% FYP", "label": lab, "note": "Năng suất giảm 50% (kiểm rủi ro định phí)", "confidentiality": conf})
+                           "value": round(half["cost_pct"], 4), "unit": "% FYP", "label": lab, "note": "Năng suất giảm 50% (kiểm rủi ro định phí)", "confidentiality": conf})
         elastic = (o85["total"] - o65["total"]) / o85["total"] * 100
-        out["roi"].append({"id": f"{s}|payout_drop_k2_85_to_65|0", "scheme": s, "metric": "payout_drop_k2_85_to_65", "k2": 0, "value": round(elastic, 2),
+        out["roi"].append({"id": f"{s}|payout_drop_k2_85_to_65|0", "scheme": s, "metric": "payout_drop_k2_85_to_65", "k2": 0, "value": round(elastic, 4),
                            "unit": "% giảm chi trả", "label": lab, "note": "Chi trả giảm bao nhiêu khi K2 sập 85%→65% (cao = gắn chất lượng)", "confidentiality": conf})
 
     # ---------- Độ nhạy cơ cấu sản phẩm: tỷ lệ hoa hồng năm đầu 25% / 30% / 40% (AUD-03) ----------
@@ -279,7 +308,9 @@ def compute() -> dict:
             cands = [std, org_cost(s, 85.0, base, prod=H.FT_QUOTA_FYP_MONTH / fpa0, fyc_rate=rate)]
             if s == "Hybrid":
                 cands += [x["org"] for x in sweep_hybrid(base, fyc_rate=rate)]
-            worst = max(cands, key=lambda o: o["cost_pct"])
+            # Khi trần kích hoạt, nhiều kịch bản cùng ra đúng 75% -> chọn kịch bản bị co phần biến đổi NHIỀU NHẤT (tie-break
+            # tất định; trước đây max() chọn theo sai số dấu phẩy động nên "quỹ thưởng còn trả" đổi theo thứ tự lưới quét).
+            worst = max(cands, key=lambda o: (round(o["cost_pct"], 6), -o["pool_scale"]))
             tag = f"fyc{int(round(rate * 100))}"
             row = {"scheme": s, "rate": rate, "std": std["cost_pct"], "worst": worst["cost_pct"],
                    "pool_scale_std": std["pool_scale"], "pool_scale_worst": worst["pool_scale"]}
@@ -288,11 +319,11 @@ def compute() -> dict:
             lab = "PROPOSAL" if s == "Hybrid" else "MODEL_OUTPUT"
             for metric, v, note in ((f"cost_pct_fyp_{tag}", std["cost_pct"], f"Hoa hồng năm đầu {int(rate * 100)}% FYP, K2 85%, năng suất Mốc 4"),
                                     (f"cost_pct_fyp_worst_{tag}", worst["cost_pct"], f"Hoa hồng {int(rate * 100)}% FYP — kịch bản chi phí cao nhất")):
-                out["roi"].append({"id": f"{s}|{metric}|85", "scheme": s, "metric": metric, "k2": 85, "value": round(fin(v), 2), "unit": "% FYP",
+                out["roi"].append({"id": f"{s}|{metric}|85", "scheme": s, "metric": metric, "k2": 85, "value": round(fin(v), 4), "unit": "% FYP",
                                    "label": lab, "note": note, "confidentiality": conf})
             if s == "Hybrid":
                 for metric, v in ((f"pool_paid_share_{tag}", std["pool_scale"]), (f"pool_paid_share_worst_{tag}", worst["pool_scale"])):
-                    out["roi"].append({"id": f"{s}|{metric}|85", "scheme": s, "metric": metric, "k2": 85, "value": round(fin(v) * 100, 2),
+                    out["roi"].append({"id": f"{s}|{metric}|85", "scheme": s, "metric": metric, "k2": 85, "value": round(fin(v) * 100, 4),
                                        "unit": "% thưởng & phí quản lý được trả", "label": lab,
                                        "note": "100% = trần 75% không phải cắt; <100% = quỹ thưởng tự co để giữ trần", "confidentiality": conf})
 
@@ -303,7 +334,7 @@ def compute() -> dict:
         lab = "PROPOSAL" if s == "Hybrid" else "MODEL_OUTPUT"
         for metric, v, note in (("cost_pct_fyp_mix4", out["mix"][s]["cost_pct"], "Phân bổ năng suất 4 nhóm (7 không hoạt động / 13 × 10tr / 15 × 20tr / 10 × 77tr), cùng tổng 1,2 tỷ FYP"),
                                 ("art52_agent_bonus_pct_fyp_mix4", out["mix"][s]["art52_pct"], "Rổ Điều 52 ở phân bổ năng suất 4 nhóm")):
-            out["roi"].append({"id": f"{s}|{metric}|85", "scheme": s, "metric": metric, "k2": 85, "value": round(fin(v), 2), "unit": "% FYP",
+            out["roi"].append({"id": f"{s}|{metric}|85", "scheme": s, "metric": metric, "k2": 85, "value": round(fin(v), 4), "unit": "% FYP",
                                "label": lab, "note": note, "confidentiality": conf})
     out["breakeven"] = []
     grid = [1 + 0.005 * i for i in range(201)]                  # tăng năng suất 0 → +100%
@@ -330,7 +361,7 @@ def compute() -> dict:
                                     ("breakeven_extra_cost_bn_year", row["extra_cost_bn_year"], "tỷ/năm")):
                 if v is None:
                     continue   # không hòa vốn trong lưới +100% → không ghi số (không biến UNKNOWN thành 0)
-                out["roi"].append({"id": f"Hybrid|{metric}|{comp}|{basis}", "scheme": "Hybrid", "metric": metric, "k2": 85, "value": round(fin(v), 2),
+                out["roi"].append({"id": f"Hybrid|{metric}|{comp}|{basis}", "scheme": "Hybrid", "metric": metric, "k2": 85, "value": round(fin(v), 4),
                                    "unit": unit, "label": "PROPOSAL", "confidentiality": conf,
                                    "note": f"So với {comp} — {'mọi ĐL bán đều 26,7tr' if basis == 'uniform' else 'phân bổ năng suất 4 nhóm'}; "
                                            "hòa vốn = phần FYP còn lại sau chi trả kênh đại lý bằng phương án so sánh (không phải lợi nhuận)"})
@@ -396,7 +427,8 @@ def compute() -> dict:
     for s in SCHEMES:
         inc[s] = [agent(s, m1.fyp_month, 85.0, base, with_renewal=True)["total"], manager(s, m2.fyp_per_agent, 85.0, base)["total"],
                   manager(s, m3.fyp_per_agent, 85.0, base, n_sub=2, rank="DM")["total"],
-                  leader(s, ms["M4"].fyp_month, ms["M4"].agents, 85.0, base)["total"]]
+                  leader(s, ms["M4"].fyp_month, ms["M4"].agents, 85.0, base,
+                         psm_aa_ach=1.0 if s == "Manulife" else None)["total"]]   # ASSUMPTION: 45 ĐL bán đều chuẩn = 100% chỉ tiêu quý (như nhánh bán đều)
     # DEC-19: mốc so sánh = mức cao nhất của 3 HÃNG (không gồm Đề xuất) → điểm của hãng không phụ thuộc vào đề xuất
     mx = [max(inc[s][i] for s in SCHEMES if s != "Hybrid") for i in range(4)]
     # DEC-19: động lực bán thêm = thu nhập tăng bao nhiêu lần khi đại lý bán gấp 1,5; trung bình ở 0,5× / 1× / 2× Mốc 1
@@ -430,7 +462,7 @@ def compute() -> dict:
         p5 = ops[s][0]
         rows = [("Thúc đẩy doanh số", 0.30, p3, "computed",
                  f"Động lực bán thêm: bán gấp 1,5 → thu nhập ×{vn(1 + 0.5 * elast[s], 2)} (hệ số {vn(elast[s], 2)}; 1,0 = tăng đúng tỷ lệ = 1 điểm, ≥1,5 = 5 điểm) · "
-                 "Sức hút thu nhập so với hãng trả cao nhất trong 3 hãng: " + " · ".join(f"M{i + 1} {vn(inc[s][i] / mx[i] * 100, 0)}%" for i in range(4))),
+                 "Sức hút thu nhập so với mức cao nhất đã mô hình hóa (phạm vi khoản chi chưa tương đương, không xếp hạng) trong mẫu 3 hãng: " + " · ".join(f"M{i + 1} {vn(inc[s][i] / mx[i] * 100, 0)}%" for i in range(4))),
                 ("Chất lượng kinh doanh (hành vi)", 0.30, p1, "computed",
                  f"Chi trả giảm {vn(drop)}% khi K2 85%→65% (≥30% = 5 điểm); tỷ lệ đội phẳng/có cấu trúc {vn(flat[s], 2)}× (≤1 = 5, ≥3 = 1); vách đá K2 80→79% {vn(cliff[s])}% (≤5% = 5, ≥30% = 1)"),
                 ("Hiệu quả chi phí / ROI", 0.30, p2, "computed",
@@ -579,6 +611,8 @@ def write_reports(d: dict) -> None:
     w("")
     w("## 3. Rubric 5 trụ cột (Compensation Designer) — bản DEC-19")
     w("")
+    w("> **DRAFT — RESEARCH USE ONLY — NOT APPROVED FOR AUTOMATED PILOT OR DEPLOYMENT DECISIONS.** Điểm dưới đây là điểm thiết kế/mô phỏng, bên đề xuất tự chấm; chênh lệch giữa các phương án nhỏ hơn biên độ nhạy (Independent Audit W24-03) và phạm vi khoản được tính chưa tương đương (W24-12), nên **không dùng để xếp hạng** hay kết luận phương án nào tốt hơn.")
+    w("")
     w("**Cổng đạt/trượt (xét trước điểm, không bù trừ):**")
     w("")
     w("| Phương án | Cổng | Giá trị | Giới hạn | Kết quả |")
@@ -648,7 +682,7 @@ def write_reports(d: dict) -> None:
     w("# 03 — Chính sách Đề xuất 2026 & Phân vùng")
     w("")
     w("> `PROPOSAL` — không phải chính sách đã ban hành. Sinh bởi `scripts/build_phase2.py`; tham số ở `model/compensation/hybrid_scheme.py`. "
-      "Kế thừa bộ tham số **Song Hành** đã hiệu chỉnh (hiệu chỉnh để không tầng nào thấp nhất thị trường ở K2 82%; trong K2 75–90% có điểm thấp hơn tối đa ~2%).")
+      "Kế thừa bộ tham số **Song Hành** đã hiệu chỉnh (hiệu chỉnh để không tầng nào thấp hơn mức thấp nhất đã mô hình hóa trong mẫu 3 hãng ở K2 82%; trong K2 75–90% có điểm thấp hơn tối đa ~2%).")
     w("")
     w("## 1. Khung chính sách")
     w("")
@@ -692,7 +726,7 @@ def write_reports(d: dict) -> None:
                 cells.append(vn(x["income_vnd_m_month"]))
         w(f"| {mid} · {role} | " + " | ".join(cells) + " | PROPOSAL (hybrid_scheme.py) `PROPOSAL` |")
     w("")
-    w("## 4. Đáp ứng khác biệt vùng miền (`HYPOTHESIS` — repo không có dữ liệu hành vi theo vùng)")
+    w("## 4. Đáp ứng khác biệt vùng miền (`HYPOTHESIS` — chưa có dữ liệu hành vi theo vùng)")
     w("")
     w("| Miền | Giả thuyết hành vi | Cơ chế trong Chính sách Đề xuất 2026 |")
     w("|---|---|---|")
@@ -701,6 +735,8 @@ def write_reports(d: dict) -> None:
     w("| Nam | Ưu tiên dòng tiền, tự chủ; quen mô hình HKD | Part-time thuần biến phí trả hàng tháng; lãnh đạo có thể chọn hình thức hợp đồng hộ kinh doanh như Manulife (cùng biểu phí — lợi ích thuế cần Pháp chế xác nhận) |")
     w("")
     w("## 5. Chấm điểm so với 3 hãng (cùng Rubric 5 trụ cột, bản DEC-19)")
+    w("")
+    w("> **DRAFT — RESEARCH USE ONLY — NOT APPROVED FOR AUTOMATED PILOT OR DEPLOYMENT DECISIONS.** Điểm dưới đây là điểm thiết kế/mô phỏng, bên đề xuất tự chấm; chênh lệch giữa các phương án nhỏ hơn biên độ nhạy (Independent Audit W24-03) và phạm vi khoản được tính chưa tương đương (W24-12), nên **không dùng để xếp hạng** hay kết luận phương án nào tốt hơn.")
     w("")
     w("| Phương án | Điểm có trọng số (1–5) |")
     w("|---|---:|")

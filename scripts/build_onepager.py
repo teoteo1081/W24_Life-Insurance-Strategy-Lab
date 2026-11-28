@@ -128,10 +128,10 @@ a{color:#0f5e9c}
 </div>
 <h2>Trả lời đề bài</h2>
 <table class=ans>
-<tr><th>Các công ty trả thế nào</th><td>Ở đại lý cá nhân các hãng trả gần ngang nhau; khác biệt nằm ở tầng quản lý và ở việc chi trả có co lại khi chất lượng xấu đi hay không. Tổng chi / FYP: {' · '.join(NAME[s] + ' ' + pct(v(s, 'cost_pct_fyp')) for s in comps)}. Chubb trả quản lý rất cao, gần như không trả chậm; Manulife rẻ nhất; AIA trả gần hết bằng tiền mặt năm đầu.</td></tr>
+<tr><th>Các công ty trả thế nào</th><td>Ở đại lý cá nhân các hãng trả gần ngang nhau; khác biệt nằm ở tầng quản lý và ở việc chi trả có co lại khi K2 giả định giảm hay không (độ nhạy chi phí, chất lượng thật chưa đo). Tổng chi / FYP: {' · '.join(NAME[s] + ' ' + pct(v(s, 'cost_pct_fyp')) for s in comps)}. Chubb trả quản lý rất cao, gần như không trả chậm; Manulife rẻ nhất; AIA trả gần hết bằng tiền mặt năm đầu.</td></tr>
 <tr><th>Doanh số</th><td>Đề xuất trả cao hơn {', '.join(NAME[s] for s in need) or '—'}{', rẻ hơn ' + ', '.join(NAME[s] for s in ahead) if ahead else ''}. Muốn hòa vốn phần phí còn lại sau chi trả kênh đại lý, khu vực phải bán thêm: {'; '.join(f"so với {NAME[s]} <b>+{vn(be('breakeven_fyp_productivity_pct', s))}%</b> nếu tăng năng suất hoặc <b>+{vn(be('breakeven_fyp_more_agents_pct', s))}%</b> nếu tuyển thêm" for s in need if be('breakeven_fyp_productivity_pct', s) is not None)}. Đây là mức tối thiểu thí điểm phải vượt; mức tăng thật chỉ đo được bằng thí điểm.</td></tr>
 <tr><th>Chất lượng</th><td>Trợ cấp Full-time chỉ trả khi K2 ≥ 80%; phí quản lý nhân hệ số K2; phần trả chậm nhận đủ khi K2 ≥ 80%, một nửa khi 75–80%, mất khi dưới 75%. Kết quả: khi K2 sụt từ 85% xuống 65%, chi trả của đề xuất giảm {pct(drop('Hybrid'))}, nhiều hơn mọi hãng.</td></tr>
-<tr><th>Chi phí / ROI</th><td>Không rẻ nhất khi chất lượng tốt nhưng an toàn nhất khi xấu: mọi kịch bản căng (năng suất −50%, bán nghiêng bảo vệ thuần, đạt quota hàng loạt) đều không vượt trần 75% FYP. “ROI” ở đây là chi phí / FYP mô phỏng, chưa phải lợi nhuận — cần biên VNB thật của công ty.</td></tr>
+<tr><th>Chỉ số chi phí (không phải ROI)</th><td>Ở K2 85% giả định, tổng chi thu nhập kênh / FYP của Đề xuất nằm trong khoảng của 3 hãng đã mô hình hóa (không xếp hạng); mọi kịch bản căng (năng suất −50%, bán nghiêng bảo vệ thuần, đạt quota hàng loạt) đều không vượt trần 75% FYP. Đây là chỉ số chi phí mô phỏng, không phải ROI — ROI thật cần biên VNB của công ty.</td></tr>
 </table>
 <h2>Thu nhập mỗi tháng theo 4 mốc quy mô (triệu đồng, gồm thưởng, chia đều 12 tháng)</h2>
 <table class=num><thead><tr><th>Mốc</th>{''.join(f'<th>{NAME[s]}</th>' for s in (*comps, 'Hybrid'))}</tr></thead><tbody>{inc_rows}</tbody></table>
@@ -163,7 +163,7 @@ a{color:#0f5e9c}
 </table>
 <h2>Chi phí và độ an toàn (% FYP năm đầu)</h2>
 <table class=num><thead><tr><th>Phương án</th><th>Bán đều</th><th>Bán lệch 4 nhóm</th><th>Xấu nhất</th><th>Hoa hồng 40%, xấu nhất</th><th>Khi K2 85→65%</th><th>Trả chậm</th></tr></thead><tbody>{cost_rows}</tbody></table>
-<div class=note>Bán lệch 4 nhóm (giả định): 7 đại lý không hoạt động, 13 × 10 tr, 15 × 20 tr, 10 × 77 tr FYP/tháng — cùng tổng 1,2 tỷ. “Khi K2 85→65%”: chi trả giảm bao nhiêu — càng lớn càng tự bảo vệ công ty khi chất lượng xấu.</div>
+<div class=note>Bán lệch 4 nhóm (giả định): 7 đại lý không hoạt động, 13 × 10 tr, 15 × 20 tr, 10 × 77 tr FYP/tháng — cùng tổng 1,2 tỷ. “Khi K2 85→65%”: chi trả giảm bao nhiêu — càng lớn thì chi trả càng co lại khi K2 giả định giảm (độ nhạy chi phí, chất lượng thật chưa đo).</div>
 <div class=cols>
 <div><h2>Doanh số phải đạt để hòa vốn</h2>
 <table class=num><thead><tr><th>So với</th><th>Chênh chi / năm</th><th>Tuyển thêm</th><th>Tăng năng suất</th></tr></thead><tbody>{be_rows}</tbody></table>
