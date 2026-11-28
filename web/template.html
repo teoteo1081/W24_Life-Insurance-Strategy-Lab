@@ -1280,12 +1280,12 @@ function renderLens() {
   $("p-lens").innerHTML = `
   <h2>Hai góc nhìn: Người bán nhận gì · Doanh nghiệp được gì</h2>
   <p class="small">Mọi phương án trả lời <b>cùng một bộ câu hỏi</b> — thêm phương án thì thêm cột, không thêm dòng. Kịch bản chuẩn: K2 ${fmt(L.k2, 0)}%, năm đầu (chưa gồm tái tục), hoa hồng 30% FYP (giả định), đại lý theo 4 nhóm năng suất (giả định): ${L.groups.map(g => `${g.agents} đại lý «${esc(g.name)}» ${fmt(g.fyp_month, 0)} tr FYP/tháng`).join(" · ")}.</p>
-  <h3>Phần 1 · Chính sách nói gì — 6 câu hỏi (tầng đại lý)</h3>
+  <h3>A · Chính sách nói gì — 6 câu hỏi (tầng đại lý)</h3>
   <div class="tbl-wrap"><table><thead><tr><th>Câu hỏi</th>${S.map(s => `<th>${esc(X(s).name)}</th>`).join("")}</tr></thead><tbody>
   ${L.six_questions.map((q, i) => `<tr><th scope="row">${esc(q)}</th>${S.map(s => `<td class="small">${cell(X(s).six[i])}</td>`).join("")}</tr>`).join("")}
   </tbody></table></div>
   <p class="note">Nguồn: bộ quy tắc đọc 2 lượt độc lập và đối chiếu ảnh trang (qa/source-reading). Bấm mã [văn bản : trang] để mở trang gốc.</p>
-  <h3>Phần 2 · Người bán nhận gì</h3>
+  <h3>B · Người bán nhận gì</h3>
   <p class="small"><b>Một năm nhận những khoản gì</b> (đại lý «Nòng cốt», 20 tr FYP/tháng):</p>
   <ul class="small">${S.map(s => `<li><b>${esc(X(s).name)}</b> — ${fmt(X(s).items_total, 1)} tr/năm: ${X(s).items.map(it => `${esc(it.name)} ${fmt(it.year, 1)} tr`).join("; ")}</li>`).join("")}</ul>
   <div class="tbl-wrap"><table class="num"><thead><tr><th>Phương án</th><th>Nhóm</th><th>FYP/tháng</th><th>Năm</th><th>Quý</th><th>Tháng</th><th>Sau thuế/tháng</th><th>So lương tối thiểu Vùng I</th><th>So bình quân lao động</th><th>Kết luận</th></tr></thead><tbody>
@@ -1297,7 +1297,7 @@ function renderLens() {
   <b>Chưa biết</b> (không tự điền): chi phí tự chi của đại lý (đi lại, điện thoại, chăm khách); bảo hiểm xã hội; tháng thấp nhất trong năm.</p>
   <p class="small"><b>Rủi ro mất tiền:</b></p>
   <ul class="small">${S.map(s => X(s).risks.length ? `<li><b>${esc(X(s).name)}:</b> ${X(s).risks.map(r => `${esc(r.trap)} — ${esc(r.text)}`).join("; ")}</li>` : "").join("")}</ul>
-  <h3>Phần 3 · Doanh nghiệp được gì</h3>
+  <h3>C · Doanh nghiệp được gì</h3>
   <div class="tbl-wrap"><table><thead><tr><th>Câu hỏi</th>${S.map(s => `<th>${esc(X(s).name)}</th>`).join("")}</tr></thead><tbody>
   <tr><th scope="row">Điểm thiết kế (1–5) — nghiên cứu, không xếp hạng</th>${S.map(s => `<td>${fmt(C(s).score, 2)}</td>`).join("")}</tr>
   <tr><th scope="row">Doanh số</th>${S.map(s => `<td class="small"><b>${fmt(C(s).sales_score, 2)}</b> — ${esc(C(s).sales)}</td>`).join("")}</tr>
@@ -1440,7 +1440,7 @@ function flashChanged(key) {
   });
 }
 /* ---------- Lịch sử điều hướng (C14, DEC-30) ----------
-   Mỗi mục lịch sử lưu {tab, y}; y được cập nhật liên tục khi người đọc cuộn. Mọi thao tác điều hướng đi qua navGo()
+   Mỗi mục lịch sử lưu {tab, y}; y được lưu lúc rời mục (bấm chuyển mục). Mọi thao tác điều hướng đi qua navGo()
    (luôn thêm mục lịch sử, kể cả bấm lại mục đang mở). Back/Forward đọc {tab, y} của mục đích: mở đúng tab rồi về đúng vị trí.
    Bản Báo cáo (web/report/report.js) chỉ thay NAV.arrive / NAV.afterRestore, dùng chung cơ chế này. */
 const NAV = {restoring: false,
@@ -1457,8 +1457,7 @@ function navGo(tab, hash) {
   history.pushState({w24: 1, tab, y: null}, "", hash || "#" + tab);
   state.tab = tab; showTab(); NAV.arrive(tab);
 }
-let navTimer = null;
-window.addEventListener("scroll", () => { if (NAV.restoring) return; clearTimeout(navTimer); navTimer = setTimeout(() => { if (!NAV.restoring) navSnap(); }, 150); }, {passive: true});
+/* C15: không ghi lịch sử trong lúc cuộn (Safari iPhone có thể giật trang) — vị trí được lưu ngay lúc người xem bấm chuyển mục. */
 window.addEventListener("popstate", ev => {
   const s = ev.state; if (!s || !s.w24) return;
   NAV.restoring = true;

@@ -25,7 +25,7 @@
   LAYOUT.forEach(s => {
     const blk = document.createElement("div"); blk.className = "rblock"; blk.id = "sec-" + s.id; blk.dataset.sec = s.id;
     const has = k => ((C.text || {})[k] != null);
-    if (s.id !== "exec") blk.innerHTML = `<div class="rhead"><span class="reye">${esc(T("sec_" + s.id + "_eye"))}</span>${has("sec_" + s.id + "_read") ? `<p class="rread">${esc(T("sec_" + s.id + "_read"))}</p>` : ""}</div>`;
+    if (s.id !== "exec") blk.innerHTML = `<div class="rhead"><span class="reye">${esc(T("sec_" + s.id + "_eye"))}</span>${has("sec_" + s.id + "_q") ? `<p class="rq">${esc(T("sec_" + s.id + "_q"))}</p>` : ""}${has("sec_" + s.id + "_read") ? `<p class="rread">${esc(T("sec_" + s.id + "_read"))}</p>` : ""}</div>`;
     blk.append($(s.panel)); mark.before(blk);
   });
   mark.before(sub);
@@ -198,7 +198,15 @@
   function post(pid) {
     const h = document.querySelector("#" + pid + " > h2");
     if (h && /^\d+\s·\s/.test(h.textContent)) h.textContent = h.textContent.replace(/^\d+\s·\s/, "");
-    if (pid !== "p-t1") fold(pid);
+    openMain($(pid));
+  }
+  /* C15: Báo cáo là trang đọc liền — nội dung chính mở sẵn; chỉ phần tra cứu sâu (điều kiện từng khoản, trích dẫn PDF, danh sách PDF) còn gập */
+  function openMain(P) {
+    if (!P) return;
+    P.querySelectorAll("details:not(.cond):not(.rules):not(.more):not(.pdfdoc)").forEach(d => {
+      if (!d.open) d.open = true;
+      const s = d.querySelector("summary .muted"); if (s) s.textContent = s.textContent.replace(/\s*—\s*bấm để mở\s*$/, "");
+    });
   }
   const FOLD_PANELS = {renderT1: "p-t1", renderT2: "p-t2", renderLens: "p-lens", renderT3: "p-t3"};
   Object.entries(FOLD_PANELS).forEach(([fn, pid]) => {
@@ -207,7 +215,22 @@
   });
 
   /* ---------- Trang Tổng quan: badge + nhấn gradient cho câu hỏi (chữ từ vi.json / renderer bản B) ---------- */
+  function chapters() {
+    const st = document.querySelector("#p-exec .dstory"); if (!st || st.querySelector(".rchaps")) return;
+    const lb = st.querySelector(".lb"); if (lb) lb.textContent = T("story_title");
+    const box = document.createElement("div"); box.className = "rchaps";
+    box.innerHTML = LAYOUT.filter(s => s.id !== "exec").map(s => `<button type="button" class="rchap" data-sec-go="${s.id}"><small>${esc(T("sec_" + s.id + "_eye"))}</small><b>${esc(T("sec_" + s.id + "_q"))}</b><i>${esc(T("story_open"))}</i></button>`).join("");
+    st.querySelector("ol").after(box);
+    const docs = [...st.querySelectorAll("ol [data-doc]")];   // tài liệu Package A: giữ nút, đưa ra ngoài danh sách cũ
+    if (docs.length) { const p = document.createElement("p"); p.className = "rdocs"; p.innerHTML = `<span class="lb">${esc(T("story_docs"))}</span> `;
+      docs.forEach(d => { const c = d.cloneNode(true); c.textContent = c.textContent.replace(/\s*→\s*$/, ""); p.append(c, " "); }); box.after(p); }
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest && ev.target.closest("[data-sec-go]"); if (!b) return;
+    ev.preventDefault(); go(b.dataset.secGo);
+  });
   function decorateExec() {
+    chapters(); openMain($("p-exec"));
     const eye = document.querySelector("#p-exec .xeye"); if (eye) eye.textContent = T("hero_badge");
     const h = document.querySelector("#p-exec h2.xh"), key = "tăng doanh số, giữ chất lượng";
     if (h && !h.querySelector("em") && h.textContent.includes(key)) h.innerHTML = esc(h.textContent).replace(key, "<em>" + key + "</em>");
@@ -216,8 +239,7 @@
   renderExec = function () { origExec(); decorateExec(); };
 
   /* ---------- khởi động ---------- */
-  if (state.t1Open === "M2") { state.t1Open = ""; renderT1(); }
-  renderPilot(); renderAppx(); decorateExec();
+  renderPilot(); renderAppx(); decorateExec(); Object.values(FOLD_PANELS).forEach(pid => openMain($(pid)));
   document.querySelectorAll(".rhead, #p-pilot").forEach(el => glossify(el));
   const h0 = location.hash.slice(1);
   if (HASH_ALIAS[h0]) state.tab = HASH_ALIAS[h0];

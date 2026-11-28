@@ -4,6 +4,8 @@
 
 ## Trạng thái hiện hành
 
+**2026-11-29 — C15 (DEC-32): MỘT bản chính thức = Báo cáo.** Link: `https://teoteo1081.github.io/W24_Life-Insurance-Strategy-Lab/` (chuyển vào `outputs/public/W24_Bao_Cao.html`). C14 đã push ở `67a871d` (DEC-31); C15 mở sẵn nội dung chính, 5 thẻ chương, bỏ ghi lịch sử khi cuộn. Codex C14 bị dừng do máy thiếu RAM — chưa có kết luận kiểm toán độc lập cho C14/C15. Chưa bàn giao khách.
+
 **2026-11-29 — Candidate C14 (DEC-30) — CHƯA commit/push/deploy/gửi khách; bàn giao tính sau.** Bộ tiêu chí nghiệm thu cuối DEC-30 (P1 chỉ khi vi phạm đề bài nguyên văn, toàn vẹn số liệu, guardrail, lộ dữ liệu hoặc tác vụ cốt lõi; kết luận PASS / PASS WITH DISCLOSED LIMITATIONS / FAIL); bộ giao khách = Package A + bản Báo cáo + bản Strategy Lab. Cơ chế lịch sử mới dùng chung 2 bản (`NAV`, `navGo`, `navSnap` trong template): mỗi mục lịch sử lưu {tab, y}; Back/Forward/bấm lại mục đang mở/ngăn kéo đều khôi phục đúng tab + vị trí. Số liệu, Package A, Public Demo không đổi.
 
 **2026-11-29 — Candidate C13 (DEC-29, chỉ điều hướng bản final) — CHƯA commit/push/deploy/gửi khách.** Nút điều hướng luôn tạo mục lịch sử (kể cả khi URL đã là mục đó) nên Back luôn về đúng chỗ đọc; mục lục đánh dấu lại đúng mục sau Back; bản B không để thanh dính che tiêu đề sau “Đóng tài liệu”. One-pager nội bộ (`outputs/interview/`) KHÔNG thuộc bộ giao khách — câu chữ còn lại chuyển Product Backlog. Public Demo, Package A, số liệu không đổi so với C12.

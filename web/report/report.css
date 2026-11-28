@@ -8,8 +8,16 @@
   --accent-soft:light-dark(#e6f6f4,#0e2a2c);--comp:light-dark(#64748b,#5b6b82);--navy:light-dark(#0f172a,#e6edf6);
   --glow:light-dark(rgba(13,148,136,.10),rgba(45,212,191,.14));--hdr:light-dark(rgba(248,250,252,.88),rgba(5,10,20,.85));
   --rtop-h:64px}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* C15: không đặt scroll-behavior:smooth toàn trang (Safari iPhone giật khi cuộn); chỉ nút điều hướng cuộn mượt */
+.rq{margin:6px 0 0;font:600 21px/1.35 "Newsreader",Georgia,serif;color:var(--ink)}
+body.report .dstory ol{display:none}
+body.report .rchaps{display:grid;gap:10px;margin-top:10px}
+body.report .rchap{display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--tint);color:var(--ink);font:inherit;cursor:pointer}
+body.report .rchap:hover,body.report .rchap:focus-visible{border-color:var(--accent)}
+body.report .rchap small{display:block;color:var(--accent);font-weight:700;letter-spacing:.04em;font-size:12.5px;text-transform:uppercase}
+body.report .rchap b{display:block;margin-top:4px;font-size:17px;line-height:1.4}
+body.report .rdocs{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}body.report .rdocs .lb{width:100%}
+body.report .rchap i{display:block;margin-top:6px;font-style:normal;color:var(--accent);font-size:14.5px}
 body.report{background:var(--bg)}
 /* bỏ thanh bên nhiều tab của bản B — điều hướng nằm ở header */
 body.report .side,body.report #sideResize{display:none!important}
