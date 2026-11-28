@@ -1452,9 +1452,9 @@ try { history.scrollRestoration = "manual"; } catch (e) {}
 function navSnap(extra) {
   try { history.replaceState(Object.assign({}, history.state || {}, {w24: 1, tab: state.tab, y: Math.round(window.scrollY)}, extra || {}), ""); } catch (e) {}
 }
-function navGo(tab, hash) {
+function navGo(tab, hash, extra) {
   navSnap();
-  history.pushState({w24: 1, tab, y: null}, "", hash || "#" + tab);
+  history.pushState(Object.assign({w24: 1, tab, y: null}, extra || {}), "", hash || "#" + tab);
   state.tab = tab; showTab(); NAV.arrive(tab);
 }
 /* C15: không ghi lịch sử trong lúc cuộn (Safari iPhone có thể giật trang) — vị trí được lưu ngay lúc người xem bấm chuyển mục. */

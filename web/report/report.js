@@ -10,7 +10,8 @@
   const T = k => ctext(k);
   const LAYOUT = ((C.layout || {}).sections || []).filter(s => s.required || s.visible !== false);
   const MAIN = LAYOUT.map(s => s.id), MAINP = LAYOUT.map(s => s.panel);
-  const APPX = TABS.filter(t => !MAIN.includes(t[0]));   // trang Phụ lục = mọi trang bản B không nằm trong Báo cáo
+  const APPX = TABS.filter(t => !MAIN.includes(t[0]));
+  const CARDS = MAIN.filter(id => id !== "exec").concat("appx");   // C16: 6 thẻ = 5 mục + Tra cứu (trang Phụ lục cũ)   // trang Phụ lục = mọi trang bản B không nằm trong Báo cáo
   document.body.classList.add("report");
 
   /* ---------- chữ có khóa data-i18n (Editable Content) ---------- */
@@ -29,9 +30,34 @@
     blk.append($(s.panel)); mark.before(blk);
   });
   mark.before(sub);
+  /* C16: mỗi thẻ mở thành màn hình đầy đủ trong trang; thanh trên cùng có tên phần + nút ✕ (về đúng chỗ lưới thẻ) */
+  const bar = document.createElement("div"); bar.className = "rvbar"; bar.id = "rvbar";
+  bar.innerHTML = `<span class="rcn" id="rvN"></span><div class="rvt"><small id="rvTag"></small><b id="rvQ"></b></div><button type="button" class="rvx" id="rvX" aria-label="${esc(T("view_close"))}" title="${esc(T("view_close"))}">✕</button>`;
+  $("sec-exec").before(bar);
+  function setBar(id) {
+    const k = CARDS.includes(id) ? id : "appx";
+    $("rvN").textContent = CARDS.indexOf(k) + 1; $("rvTag").textContent = T("sec_" + k + "_tag"); $("rvQ").textContent = T("sec_" + k + "_q");
+  }
+  function scrollToCards() {
+    const g = document.querySelector("#p-exec .dstory"); if (!g) return;
+    window.scrollTo({top: Math.max(0, g.getBoundingClientRect().top + window.scrollY - hdrH() - 8), behavior: "instant"});
+  }
+  function closeView() {
+    setMenu(false);
+    if ((history.state || {}).from === "exec") { history.back(); return; }   // vào từ trang đầu → Back trả đúng vị trí cũ
+    go("exec"); setTimeout(scrollToCards, 60);
+  }
+  $("rvX").onclick = closeView;
+  document.addEventListener("keydown", ev => {
+    if (ev.key !== "Escape" || ev.defaultPrevented) return;
+    if (!$("rdrawer").hidden || rtop.classList.contains("open") || document.body.classList.contains("present")) return;
+    const pp = document.querySelector(".pdfpane"); if (pp && !pp.hidden) return;
+    if (document.body.classList.contains("rview") || document.body.classList.contains("appx")) closeView();
+  });
 
   /* ---------- header: mục lục, menu điện thoại ---------- */
-  const navHtml = LAYOUT.map(s => `<a href="#${s.id}" data-sec="${s.id}">${esc(s.nav)}</a>`).join("");
+  const navHtml = LAYOUT.map(s => `<a href="#${s.id}" data-sec="${s.id}">${esc(s.nav)}</a>`).join("") + `<a href="#phu-luc" data-sec="appx">${esc(T("sec_appx_tag"))}</a>`;
+  $("rAppx").hidden = true;   // C16: Tra cứu là thẻ thứ 6, không còn nút Phụ lục riêng
   $("rnav").innerHTML = navHtml; $("rmenu").innerHTML = navHtml;
   const rtop = $("rtop");
   const setMenu = open => { rtop.classList.toggle("open", open); $("rMenuBtn").setAttribute("aria-expanded", open); };
@@ -101,7 +127,8 @@
     const a = ev.target.closest && ev.target.closest("[data-appx],[data-back],[data-guide]");
     if (!a || !a.closest("#p-appx,#rsub")) return;
     if (a.dataset.guide) { openGuide(); return; }
-    go(a.dataset.back ? (shownMain || "exec") : a.dataset.appx);
+    if (a.dataset.back) { closeView(); return; }
+    go(a.dataset.appx);
   });
   $("rAppx").onclick = () => go(document.body.classList.contains("appx") ? (shownMain || "exec") : "appx");
 
@@ -123,12 +150,17 @@
     if (!appx) {
       document.querySelectorAll("section.panel").forEach(sec => sec.classList.toggle("on", MAINP.includes(sec.id)));
       $("hero").hidden = true; $("planCtl").hidden = true;
+      const view = id !== "exec";
+      document.body.classList.toggle("rview", view);
+      document.querySelectorAll(".rblock").forEach(b => { b.hidden = view ? b.dataset.sec !== id : b.dataset.sec !== "exec"; });
+      if (view) setBar(id);
       markNav(id);
-      if (shown !== id) { const want = id, smooth = navSmooth && !appxWas; navSmooth = false; shown = shownMain = id; appxWas = false;
-        setTimeout(() => { Object.values(FOLD_PANELS).forEach(post); if (!NAV.restoring) scrollToSec(want, smooth); }, 0); }
+      if (shown !== id) { shown = shownMain = id; appxWas = false; navSmooth = false;
+        setTimeout(() => { Object.values(FOLD_PANELS).forEach(post); if (!NAV.restoring) window.scrollTo({top: 0, behavior: "instant"}); }, 0); }
       return;
     }
-    appxWas = true; markNav(null);
+    appxWas = true; markNav(null); document.body.classList.remove("rview"); setBar("appx");
+    document.querySelectorAll("#rnav a,#rmenu a").forEach(a => a.dataset.sec === "appx" ? a.setAttribute("aria-current", "true") : null);
     if (id === "appx") {
       document.querySelectorAll("section.panel").forEach(sec => sec.classList.toggle("on", sec.id === "p-appx"));
       $("hero").hidden = true; $("planCtl").hidden = true;
@@ -148,9 +180,9 @@
   function go(id) {
     setMenu(false);
     shown = null; navSmooth = true;
-    navGo(id, "#" + (id === "appx" ? "phu-luc" : id));
+    navGo(id, "#" + (id === "appx" ? "phu-luc" : id), {from: state.tab});
   }
-  NAV.arrive = id => { if (!NAV.restoring) return; if (MAIN.includes(id)) scrollToSec(id, false); else window.scrollTo(0, 0); };   // điều hướng thường: showTab đã cuộn
+  NAV.arrive = id => { if (NAV.restoring) window.scrollTo({top: 0, behavior: "instant"}); };   // điều hướng thường: showTab đã cuộn
   NAV.afterRestore = () => syncSpy();
   window.addEventListener("popstate", ev => {
     const s = ev.state || {};
@@ -217,9 +249,9 @@
   /* ---------- Trang Tổng quan: badge + nhấn gradient cho câu hỏi (chữ từ vi.json / renderer bản B) ---------- */
   function chapters() {
     const st = document.querySelector("#p-exec .dstory"); if (!st || st.querySelector(".rchaps")) return;
-    const lb = st.querySelector(".lb"); if (lb) lb.textContent = T("story_title");
+    const lb = st.querySelector(".lb"); if (lb) { lb.textContent = T("story_title"); lb.insertAdjacentHTML("afterend", `<p class="rcsub">${esc(T("story_sub"))}</p>`); }
     const box = document.createElement("div"); box.className = "rchaps";
-    box.innerHTML = LAYOUT.filter(s => s.id !== "exec").map(s => `<button type="button" class="rchap" data-sec-go="${s.id}"><small>${esc(T("sec_" + s.id + "_eye"))}</small><b>${esc(T("sec_" + s.id + "_q"))}</b><i>${esc(T("story_open"))}</i></button>`).join("");
+    box.innerHTML = CARDS.map((id, i) => `<button type="button" class="rchap" data-sec-go="${id}"><span class="rctop"><span class="rcn">${i + 1}</span><span class="rctag">${esc(T("sec_" + id + "_tag"))}</span></span><b>${esc(T("sec_" + id + "_q"))}</b><span class="rcd">${esc(T("sec_" + id + "_desc"))}</span><i>${esc(T("story_open"))}</i></button>`).join("");
     st.querySelector("ol").after(box);
     const docs = [...st.querySelectorAll("ol [data-doc]")];   // tài liệu Package A: giữ nút, đưa ra ngoài danh sách cũ
     if (docs.length) { const p = document.createElement("p"); p.className = "rdocs"; p.innerHTML = `<span class="lb">${esc(T("story_docs"))}</span> `;
