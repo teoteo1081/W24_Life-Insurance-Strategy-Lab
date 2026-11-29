@@ -1182,6 +1182,19 @@ def calc_chubb_rd_12m(
 
     legacy_release = legacy_holdback_2025 * (1.0 if k2_pct >= 60 else (0.60 if k2_pct >= 50 else 0.0))
     total = train_total + act_total + biz_total + qual_m_total + growth_q_total + ryc_q_total
+    # Codex C18 F02 — 0003V tr.14: chuyển khoản trong 7 ngày làm việc đầu của THÁNG KẾ TIẾP → khoản tháng 12 và khoản quý 4
+    # được hưởng trong năm 1 nhưng trả trong năm 2. Giả định không có số dư năm trước mang sang (trừ legacy holdback).
+    m = 11
+    e, f, a3 = monthly_direct_ehc[m], monthly_direct_fyp[m], monthly_3maa[m]
+    dec_monthly = ((25.0 if weighted_reported_fyp_monthly >= 400.0 else 12.5) *
+                   (1.0 if training_classes_monthly >= 4 else (0.75 if training_classes_monthly == 3 else (0.50 if training_classes_monthly == 2 else 0.0)))
+                   + (8.0 if e >= 20 else 6.5 if e >= 16 else 5.0 if e >= 12 else 3.5 if e >= 9 else 2.5 if e >= 6 else 1.5 if e >= 4 else 0.0)
+                   + (12.0 if f >= 600 else 9.5 if f >= 480 else 7.0 if f >= 360 else 5.0 if f >= 270 else 3.5 if f >= 180 else 2.5 if f >= 120 else 0.0)
+                   + monthly_direct_fyc[m] * (0.12 if a3 >= 12 else (0.10 if a3 >= 10 else (0.08 if a3 >= 8 else (0.06 if a3 >= 6 else (0.04 if a3 >= 4 else (0.02 if a3 >= 2 else 0.0)))))) * (1.0 if k2_pct >= 60.0 else 0.0))
+    q4_gate = 1.0 if k2_pct >= 60.0 else 0.0
+    q4_growth = sum(monthly_direct_fyc[9:12]) * rd_growth_rate(sum(monthly_direct_fyp[9:12]), base_q_fyp[3]) * q4_gate
+    q4_ryc = sum(monthly_ryc[9:12]) * (0.30 if k2_pct >= 70 else (0.25 if k2_pct >= 60 else (0.20 if k2_pct >= 55 else (0.15 if k2_pct >= 50 else 0.10))))
+    paid_next_year = dec_monthly + q4_growth + q4_ryc
     return {
         "training_12m": round(train_total, 4),
         "activity_12m": round(act_total, 4),
@@ -1191,7 +1204,8 @@ def calc_chubb_rd_12m(
         "ryc_quarterly_12m": round(ryc_q_total, 4),
         "legacy_holdback_release": round(legacy_release, 4),
         "total_earned": round(total, 4),
-        "cash_paid_y1": round(total + legacy_release, 4),
+        "paid_next_year": round(paid_next_year, 4),
+        "cash_paid_y1": round(total - paid_next_year + legacy_release, 4),
     }
 
 

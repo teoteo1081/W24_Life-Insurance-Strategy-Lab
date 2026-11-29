@@ -9,7 +9,7 @@
 | Phương án | High | Base | Conservative | Joint adverse (Conservative + K2 70% + hoa hồng 40%) |
 |---|---:|---:|---:|---:|
 | AIA Alpha | 61,6% | 56,8% | 56,1% | 73,0% |
-| Chubb Life | 91,5% | 70,1% | 65,5% | 82,0% |
+| Chubb Life | 91,5% | 70,1% | 64,7% | 81,2% |
 | Manulife | 57,2% | 45,0% | 39,3% | 54,0% |
 | Chính sách Đề xuất 2026 | 68,5% | 62,1% | 55,0% | 50,0% |
 
@@ -22,8 +22,8 @@
 |---|---|---:|---:|---:|---:|
 | AIA Alpha | HIGH | 739,6 | 24,0 | 683,1 | 3,2% |
 | AIA Alpha | CONS | 107,7 | 22,7 | 106,8 | 21,0% |
-| Chubb Life | HIGH | 1.098,3 | 45,0 | 1.069,5 | 4,1% |
-| Chubb Life | CONS | 125,8 | 24,0 | 124,9 | 19,1% |
+| Chubb Life | HIGH | 1.098,3 | 45,0 | 1.059,9 | 4,1% |
+| Chubb Life | CONS | 124,3 | 22,5 | 120,6 | 18,1% |
 | Manulife | HIGH | 686,7 | 45,5 | 661,1 | 6,6% |
 | Manulife | CONS | 75,5 | 0,0 | 75,5 | 0,0% |
 | Chính sách Đề xuất 2026 | HIGH | 822,0 | 86,4 | 727,2 | 10,5% |

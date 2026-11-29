@@ -103,17 +103,20 @@ def manager(scheme, fpa_fyp, k2, base, n_sub=0, n_grand=0, region="V1", direct=5
     return {"total": r["total_earned"], "cash": r["cash_paid_y1"], "fixed": 0.0}
 
 
-def leader(scheme, org_fyp_m, org_agents, k2, base, region="V1", psm_ach=1.0, fyc_rate=FYC_RATE, psm_aa_ach=None):
+def leader(scheme, org_fyp_m, org_agents, k2, base, region="V1", psm_ach=1.0, fyc_rate=FYC_RATE, psm_aa_ach=None, active_agents=None):
     if scheme == "Manulife" and psm_aa_ach is None:
         raise ValueError("LC1-02/LC3: % hoàn thành chỉ tiêu quý 1mAA_4mFYC chưa biết (UNKNOWN) — không suy từ % FYP tháng [0048M01_2026 : 1-3]")
     fyc = org_fyp_m * (H.NORMALIZED_FYC_RATE if scheme == "Hybrid" else fyc_rate)
     team5 = fyc / org_agents * 5
+    # Codex C18 F01: chỉ tiêu đếm người (AIA 1mAA, Chubb EHC/3MAA) dùng số ĐL có FYP > 0 — cận trên của số đạt điều kiện
+    # (điều kiện EHC/1mAA đầy đủ = UNKNOWN); trước đây dùng cả số ĐL không phát sinh doanh số.
+    act = org_agents if active_agents is None else active_agents
     if scheme == "AIA":
-        paf = calc_aia_paf_12m("PAF", 1, [org_fyp_m] * 12, [fyc] * 12, [float(org_agents)] * 12, fy_pct=k2, attendance_pct=80.0)
+        paf = calc_aia_paf_12m("PAF", 1, [org_fyp_m] * 12, [fyc] * 12, [float(act)] * 12, fy_pct=k2, attendance_pct=80.0)
         cql = calc_aia_cql_12m([team5] * 12, [5] * 12, fy_pct=k2, tot_pct=k2, quarterly_new_recruits=RECRUITS)
         return {"total": paf["total_earned"] + cql["total_earned"], "cash": paf["cash_paid_y1"] + cql["cash_paid_y1"], "fixed": paf["base_fee_12m"]}
     if scheme == "Chubb":
-        rd = calc_chubb_rd_12m([org_fyp_m] * 12, [fyc] * 12, [org_agents] * 12, [org_agents] * 12, [0.0] * 12, k2_pct=k2,
+        rd = calc_chubb_rd_12m([org_fyp_m] * 12, [fyc] * 12, [act] * 12, [act] * 12, [0.0] * 12, k2_pct=k2,
                                weighted_reported_fyp_monthly=org_fyp_m, training_classes_monthly=4, prior_year_q_fyp=[org_fyp_m * 3] * 4)
         return {"total": rd["total_earned"], "cash": rd["cash_paid_y1"], "fixed": rd["training_12m"] + rd["activity_12m"] + rd["business_12m"]}
     if scheme == "Manulife":
@@ -155,7 +158,7 @@ def org_cost(scheme, k2, base, prod=1.0, region="V1", fyc_rate=FYC_RATE, mix=Non
                   # PSM luôn được tính 100% dù FYP khu vực thấp — lệch so với AIA PAF và Đề xuất vốn tính từ FYP thật)
                   ("lãnh đạo khu vực", leader(scheme, org_fyp, m4.agents, k2, base, region,
                                               psm_ach=org_fyp / (m4.agents * m4.fyp_per_agent), fyc_rate=fyc_rate,
-                                              psm_aa_ach=aa_ach), 1)]
+                                              psm_aa_ach=aa_ach, active_agents=sum(n for n, f in groups if n and f > 0)), 1)]
     tot = sum(r["total"] * n for _, r, n in parts)
     cash = sum(r["cash"] * n for _, r, n in parts)
     fixed = sum(r["fixed"] * n for _, r, n in parts)

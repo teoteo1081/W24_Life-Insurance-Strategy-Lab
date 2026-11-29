@@ -4,9 +4,10 @@
 
 ## Giới hạn đã công khai
 
+0. **Phạm vi hưởng của Giám đốc vùng (RD) Chubb chưa xác lập:** văn bản xét EHC/3MAA và FYP theo «nhánh trực tiếp» của RD, phân biệt với toàn nhánh [CHH0DCEB260003V : 4, 6-9, 13-14]. Mô hình coi cả 45 đại lý của khu vực thuộc nhánh trực tiếp và đếm EHC/3MAA bằng số đại lý có doanh số (cận trên). Nếu chỉ tính nhánh 5 đại lý trực tiếp, phí RD kịch bản High là 61,9 thay vì 97,2 triệu/tháng — các số Chubb tầng lãnh đạo và tổng chi phụ thuộc giả định này. Cần sơ đồ báo cáo thật của doanh nghiệp để chốt.
 1. **Không xếp hạng** các phương án: phạm vi khoản giữa các hãng chưa tương đương; điểm theo thang chấm thiết kế là `DRAFT — RESEARCH USE ONLY`, tự chấm, chênh lệch nhỏ hơn biên độ nhạy.
 2. **Khoản bị loại khỏi so sánh (EXCLUDED):** Chubb phí phát triển SM (CHB-46) và phí RD II.7/II.8 (CHB-61/62); Manulife phí phát triển nhóm mới UM+ (A.IV), thưởng đại lý mới B.I/B.II; AIA gói Exchange/Pro (không có văn bản). Thu nhập quản lý/lãnh đạo các hãng này là cận dưới khi có thăng cấp.
-3. **Thời điểm trả:** đã tách cho AIA đại lý [AIAVAD 2604-069 : 12], Chubb quản lý [CHH0DCEB260008V : 7], Manulife thưởng xuất sắc [0046M01_2026 : 5]; các vai trò khác văn bản không nêu lịch → tính theo tiền được hưởng. Dòng tiền 3 và 6 tháng đầu = `UNKNOWN`.
+3. **Thời điểm trả:** đã tách cho AIA đại lý [AIAVAD 2604-069 : 12], Chubb quản lý [CHH0DCEB260008V : 7], Manulife thưởng xuất sắc [0046M01_2026 : 5]; Chubb RD chuyển khoản tháng kế tiếp [CHH0DCEB260003V : 14] → khoản tháng 12 và quý 4 trả năm sau; các vai trò khác văn bản không nêu lịch (gồm AIA PAF, Manulife PSM/UM) → tính theo tiền được hưởng. Dòng tiền 3 và 6 tháng đầu = `UNKNOWN`.
 4. **Hoa hồng 30% FYP** là giả định chuẩn hóa: trong 9 văn bản chỉ Chubb có biểu hoa hồng theo sản phẩm [CHH0DCEB260007V : 13-19]; AIA/Manulife dẫn sang văn bản khác. Mức 40% (bảo vệ thuần) là kịch bản stress, không đại diện danh mục Chubb.
 4b. **Excel và mô hình 1 vùng 12 tỷ** (trang «Phân tích sâu» của HTML) **chưa tách** tiền được hưởng với tiền trả trong năm: vẫn tính thưởng quý 4/thưởng năm AIA và phí quý 4 Chubb AL vào tiền mặt năm 1. Số tổng chi không đổi.
 5. **Kịch bản Base/Conservative** là giả định tổng hợp; mốc ~15tr FYP/đại lý hoạt động là phép chia thô, không phải benchmark; tỷ lệ hoạt động thị trường `UNKNOWN`.

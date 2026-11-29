@@ -13,7 +13,7 @@ Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng nă
 | L3 · Trưởng ban (15 ĐL, phí quản lý thuần) | 25,6 | ≥ 86,6 | ≥ 18,2 | 40,8 *(PROPOSAL)* |
 | L4 · Lãnh đạo khu vực (45 ĐL, phí quản lý thuần) | 136,3 | ≥ 186,6 | 105,1 | 106,0 *(PROPOSAL)* |
 
-*«≥» = cận dưới (khoản thăng cấp/phát triển quản lý chưa mô hình). Không xếp hạng.*
+*«≥» = phần đã mô phỏng khi giả định đủ điều kiện hưởng (chưa gồm khoản thăng cấp/phát triển quản lý); L4 Chubb gồm phí trên phí tái tục (RYC) theo giả định và phụ thuộc phạm vi nhánh của RD chưa xác lập (tài liệu 07, mục 0). Không phải mức bảo đảm. Không xếp hạng.*
 
 ## 2. Góc nhìn người bán
 
@@ -48,7 +48,7 @@ Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng nă
 | Phí cơ bản lãnh đạo × % đạt chỉ tiêu, có sàn/trần | [0048M01_2026 : 1] | ADOPT | Phần cố định co theo kết quả | — |
 | Phí cố định lãnh đạo cao theo cấp | [AIAVAD 2601-035 : 3-4] | AVOID cho công ty mới / NEED VALIDATION | Định phí lớn khi năng suất thấp | Ngân sách và runway của DN đích |
 | Cổng gián tiếp: nhóm trực tiếp phải đạt FYC tối thiểu | [CHH0DCEB260008V : 7-8] | ADOPT | Quản lý phải dẫn dắt đội trực tiếp | — |
-| Thưởng tăng trưởng quý so với quý trước | [CHH0DCEB260003V : 5-10] | AVOID | Dễ dồn/nén số giữa các quý | — |
+| Thưởng tăng trưởng quý của RD: so với quý liền trước khi thâm niên ≤ 12 tháng, so với cùng quý năm trước khi > 12 tháng | [CHH0DCEB260003V : 8-9, 13] | ADAPT | Kỳ so ngắn dễ dồn/nén số giữa các quý (`HYPOTHESIS`); kỳ so cùng quý năm trước giảm mùa vụ | Kiểm theo mùa vụ trong thí điểm |
 | Thưởng tháng tỷ lệ cao trả ngay | [CHH0DCEB260007V : 4-6] | NEED VALIDATION | Động lực mạnh nhưng trả trước khi biết hợp đồng có duy trì; tổng chi phụ thuộc K2 giả định (chất lượng thật chưa đo) | Uplift doanh số thật so với chi phí |
 | Hỗ trợ khởi nghiệp đại lý mới có điều kiện | [AIAVAD 2604-069 : 4-5], [CHH0DCEB260007V : 6-7] | NEED VALIDATION | Cần cho công ty mới; rủi ro hợp đồng «người thân» | Tỷ lệ kích hoạt, hủy sau freelook |
 | Top-up tính vào FYP chỉ tiêu (6% phí đóng thêm) | [0048M01_2026 : 6] | AVOID | Đẩy chỉ tiêu bằng phí đóng thêm | Đối chiếu TT 96/2026 (`CONDITIONAL`) |

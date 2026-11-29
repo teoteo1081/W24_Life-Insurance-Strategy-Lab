@@ -278,7 +278,7 @@ def doc_competitor(d):
          "khu vực 45 đại lý. Thu nhập tính trên **tiền được hưởng (earned)**; tiền thực trả trong năm thấp hơn ở các khoản trả năm sau.", "",
          "## 1. Thu nhập 4 tầng (triệu đồng/tháng, bình quân)", ""]
     L += tier_table(d)
-    L += ["", "*«≥» = cận dưới (khoản thăng cấp/phát triển quản lý chưa mô hình). Không xếp hạng.*", "",
+    L += ["", "*«≥» = phần đã mô phỏng khi giả định đủ điều kiện hưởng (chưa gồm khoản thăng cấp/phát triển quản lý); L4 Chubb gồm phí trên phí tái tục (RYC) theo giả định và phụ thuộc phạm vi nhánh của RD chưa xác lập (tài liệu 07, mục 0). Không phải mức bảo đảm. Không xếp hạng.*", "",
           "## 2. Góc nhìn người bán", "",
           "| Câu hỏi | AIA Alpha | Chubb Life | Manulife |", "|---|---|---|---|",
           "| Điều kiện đạt thưởng | FYC quý ≥16tr mới có thưởng quý; hệ số FY [AIAVAD 2604-069 : 3-6] | FYC 3 tháng ≥5tr; mỗi tháng tính lại [CHH0DCEB260007V : 4] | FYC 3 tháng ≥5tr (≤6 tháng đầu) / ≥10tr; mỗi tháng ≥1 HĐ thực cấp [0046M01_2026 : 4] |",
@@ -304,7 +304,7 @@ def doc_competitor(d):
           "| Phí cơ bản lãnh đạo × % đạt chỉ tiêu, có sàn/trần | [0048M01_2026 : 1] | ADOPT | Phần cố định co theo kết quả | — |",
           "| Phí cố định lãnh đạo cao theo cấp | [AIAVAD 2601-035 : 3-4] | AVOID cho công ty mới / NEED VALIDATION | Định phí lớn khi năng suất thấp | Ngân sách và runway của DN đích |",
           "| Cổng gián tiếp: nhóm trực tiếp phải đạt FYC tối thiểu | [CHH0DCEB260008V : 7-8] | ADOPT | Quản lý phải dẫn dắt đội trực tiếp | — |",
-          "| Thưởng tăng trưởng quý so với quý trước | [CHH0DCEB260003V : 5-10] | AVOID | Dễ dồn/nén số giữa các quý | — |",
+          "| Thưởng tăng trưởng quý của RD: so với quý liền trước khi thâm niên ≤ 12 tháng, so với cùng quý năm trước khi > 12 tháng | [CHH0DCEB260003V : 8-9, 13] | ADAPT | Kỳ so ngắn dễ dồn/nén số giữa các quý (`HYPOTHESIS`); kỳ so cùng quý năm trước giảm mùa vụ | Kiểm theo mùa vụ trong thí điểm |",
           "| Thưởng tháng tỷ lệ cao trả ngay | [CHH0DCEB260007V : 4-6] | NEED VALIDATION | Động lực mạnh nhưng trả trước khi biết hợp đồng có duy trì; tổng chi phụ thuộc K2 giả định (chất lượng thật chưa đo) | Uplift doanh số thật so với chi phí |",
           "| Hỗ trợ khởi nghiệp đại lý mới có điều kiện | [AIAVAD 2604-069 : 4-5], [CHH0DCEB260007V : 6-7] | NEED VALIDATION | Cần cho công ty mới; rủi ro hợp đồng «người thân» | Tỷ lệ kích hoạt, hủy sau freelook |",
           "| Top-up tính vào FYP chỉ tiêu (6% phí đóng thêm) | [0048M01_2026 : 6] | AVOID | Đẩy chỉ tiêu bằng phí đóng thêm | Đối chiếu TT 96/2026 (`CONDITIONAL`) |",
@@ -468,13 +468,21 @@ def doc_pilot(d):
 
 
 def doc_limits(d):
+    # Codex C18 F01: phạm vi "nhánh trực tiếp" của RD Chubb chưa xác lập — công bố khoảng chênh tính bằng engine (không gõ tay)
+    fyp_hi, base = d["scenarios"]["HIGH"]["stats"]["org_fyp_m"], H.song_hanh_params()
+    rd_all = P2.leader("Chubb", fyp_hi, 45, 85.0, base)["total"] / 12
+    rd_5 = P2.leader("Chubb", fyp_hi, 45, 85.0, base, active_agents=5)["total"] / 12
     return ["# 07 — Giới hạn và dữ liệu cần bổ sung", "", COVER, "",
             "## Giới hạn đã công khai", "",
+            f"0. **Phạm vi hưởng của Giám đốc vùng (RD) Chubb chưa xác lập:** văn bản xét EHC/3MAA và FYP theo «nhánh trực tiếp» của RD, phân biệt với toàn nhánh "
+            f"[CHH0DCEB260003V : 4, 6-9, 13-14]. Mô hình coi cả {45} đại lý của khu vực thuộc nhánh trực tiếp và đếm EHC/3MAA bằng số đại lý có doanh số (cận trên). "
+            f"Nếu chỉ tính nhánh {5} đại lý trực tiếp, phí RD kịch bản High là {vn(rd_5)} thay vì {vn(rd_all)} triệu/tháng — các số Chubb tầng lãnh đạo và tổng chi phụ thuộc giả định này. "
+            "Cần sơ đồ báo cáo thật của doanh nghiệp để chốt.",
             "1. **Không xếp hạng** các phương án: phạm vi khoản giữa các hãng chưa tương đương; điểm theo thang chấm thiết kế là `DRAFT — RESEARCH USE ONLY`, tự chấm, chênh lệch nhỏ hơn biên độ nhạy.",
             "2. **Khoản bị loại khỏi so sánh (EXCLUDED):** Chubb phí phát triển SM (CHB-46) và phí RD II.7/II.8 (CHB-61/62); Manulife phí phát triển nhóm mới UM+ (A.IV), thưởng đại lý mới B.I/B.II; "
             "AIA gói Exchange/Pro (không có văn bản). Thu nhập quản lý/lãnh đạo các hãng này là cận dưới khi có thăng cấp.",
             "3. **Thời điểm trả:** đã tách cho AIA đại lý [AIAVAD 2604-069 : 12], Chubb quản lý [CHH0DCEB260008V : 7], Manulife thưởng xuất sắc [0046M01_2026 : 5]; "
-            "các vai trò khác văn bản không nêu lịch → tính theo tiền được hưởng. Dòng tiền 3 và 6 tháng đầu = `UNKNOWN`.",
+            "Chubb RD chuyển khoản tháng kế tiếp [CHH0DCEB260003V : 14] → khoản tháng 12 và quý 4 trả năm sau; các vai trò khác văn bản không nêu lịch (gồm AIA PAF, Manulife PSM/UM) → tính theo tiền được hưởng. Dòng tiền 3 và 6 tháng đầu = `UNKNOWN`.",
             "4. **Hoa hồng 30% FYP** là giả định chuẩn hóa: trong 9 văn bản chỉ Chubb có biểu hoa hồng theo sản phẩm [CHH0DCEB260007V : 13-19]; AIA/Manulife dẫn sang văn bản khác. Mức 40% (bảo vệ thuần) là kịch bản stress, không đại diện danh mục Chubb.",
             "4b. **Excel và mô hình 1 vùng 12 tỷ** (trang «Phân tích sâu» của HTML) **chưa tách** tiền được hưởng với tiền trả trong năm: vẫn tính thưởng quý 4/thưởng năm AIA và phí quý 4 Chubb AL vào tiền mặt năm 1. Số tổng chi không đổi.",
             "5. **Kịch bản Base/Conservative** là giả định tổng hợp; mốc ~15tr FYP/đại lý hoạt động là phép chia thô, không phải benchmark; tỷ lệ hoạt động thị trường `UNKNOWN`.",

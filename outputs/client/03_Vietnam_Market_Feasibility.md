@@ -33,7 +33,7 @@ Quy tắc: thay bằng dữ liệu doanh nghiệp đích khi có; kết luận c
 | Phương án | High | Base | Conservative |
 |---|---:|---:|---:|
 | AIA Alpha | 136,3 | 64,2 | 35,8 |
-| Chubb Life | 97,2 | 57,5 | 32,4 |
+| Chubb Life | 97,2 | 57,5 | 30,9 |
 | Manulife | 105,1 | 23,4 | 3,8 |
 | Chính sách Đề xuất 2026 | 106,0 | 37,0 | 7,9 |
 

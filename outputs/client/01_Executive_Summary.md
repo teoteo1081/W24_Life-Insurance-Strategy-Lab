@@ -53,7 +53,7 @@ Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, tri
 ## 4. Chi phí và hiệu quả đầu tư được đánh giá thế nào?
 
 - **Tổng chi trả kênh đại lý / FYP** (hoa hồng + thưởng + phí quản lý, năm đầu, K2 85%), khu vực 45 đại lý × 1,2 tỷ FYP/tháng: mọi đại lý bán đều 26,7tr (số trên trang HTML) — AIA Alpha 58,4% · Chubb Life 88,1% · Manulife 50,8% · Chính sách Đề xuất 2026 61,1%; cùng tổng FYP nhưng chia 4 nhóm năng suất (kịch bản High trong gói này) — AIA Alpha 61,6% · Chubb Life 91,5% · Manulife 57,2% · Chính sách Đề xuất 2026 68,5%.
-- Ở kịch bản Base (403tr FYP/tháng, 60% đại lý hoạt động) và Conservative (192tr, 40%): AIA Alpha 56,8% / 56,1% · Chubb Life 70,1% / 65,5% · Manulife 45,0% / 39,3% · Chính sách Đề xuất 2026 62,1% / 55,0%. Hai kịch bản này là **giả định tổng hợp**, không phải số thị trường. Tỷ lệ chi phí thấp hơn ở kịch bản yếu **không phải hiệu quả** mà là thu nhập người bán và lãnh đạo sụt (thưởng bậc thấp, phí cơ bản chạm sàn).
+- Ở kịch bản Base (403tr FYP/tháng, 60% đại lý hoạt động) và Conservative (192tr, 40%): AIA Alpha 56,8% / 56,1% · Chubb Life 70,1% / 64,7% · Manulife 45,0% / 39,3% · Chính sách Đề xuất 2026 62,1% / 55,0%. Hai kịch bản này là **giả định tổng hợp**, không phải số thị trường. Tỷ lệ chi phí thấp hơn ở kịch bản yếu **không phải hiệu quả** mà là thu nhập người bán và lãnh đạo sụt (thưởng bậc thấp, phí cơ bản chạm sàn).
 - Đây là **chi phí mô phỏng, không phải ROI.** Chi phí phân phối đầy đủ (văn phòng, đào tạo, marketing, công nghệ) = `UNKNOWN`. ROI thật cần giá trị hợp đồng mới (VNB) theo sản phẩm và so với chính sách hiện hành của doanh nghiệp (BAU), cùng nhóm đại lý, cùng kỳ.
 
 ## 5. Chính sách nào có tiềm năng phù hợp Việt Nam, trong điều kiện nào?
