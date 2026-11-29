@@ -17,7 +17,7 @@
   /* ---------- chữ có khóa data-i18n (Editable Content) ---------- */
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", T(el.dataset.i18nAria)); });
-  document.title = T("brand_mark") + " · " + T("hero_badge");
+  document.title = T("page_title");   // tên trang (tab trình duyệt), TJ 2026-11-29
 
   /* ---------- dựng khối mục theo layout (eyebrow + cách đọc + panel sẵn có) ---------- */
   const wrap = $("p-exec").parentNode, mark = document.createElement("div");

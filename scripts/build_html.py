@@ -102,7 +102,7 @@ def apply_report_shell(html: str) -> str:
     js = (REPO / "web/report/report.js").read_text(encoding="utf-8")
     track = (REPO / "web/report/track.js").read_text(encoding="utf-8")   # GA4: mã đo để trống, chỉ điền lúc triển khai
     for old, new in [
-        ("<title>Chiến lược Thu nhập Đại lý 2026</title>", "<title>Phân tích &amp; Đề xuất — Chính sách thu nhập đại lý 2026</title>"),
+        ("<title>Chiến lược Thu nhập Đại lý 2026</title>", "<title>Phân tích và đề xuất Chính sách thu nhập đại lý</title>"),
         ("</head>", "<style>\n" + css + "</style>\n" + TRACK_META + "<script>\n" + track.replace("</", "<\\/") + "</script>\n</head>"),
         ("<body>\n", "<body>\n" + shell),
         ('<footer id="foot"></footer>', '<section class="panel" id="p-pilot"></section>\n<section class="panel" id="p-appx"></section>\n<footer id="foot"></footer>'),
