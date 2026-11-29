@@ -28,10 +28,21 @@ class TestCodexC18Fixes(unittest.TestCase):
         self.assertAlmostEqual(all45, 32.352, places=2)
         self.assertAlmostEqual(act18, 30.852, places=2)                       # Codex: 32,352 → 30,852 triệu/tháng
 
-    def test_direct_branch_bound_is_disclosed(self) -> None:
+    def test_aia_paf_cash_y1_follows_payment_schedule(self) -> None:
+        """Codex C18b N01 — [AIAVAD 2601-035 : 5, 14]: tháng 12 + quý 4 + phí thâm niên trả năm sau."""
+        from model.compensation.compensation_engine import calc_aia_paf_12m
+        r = calc_aia_paf_12m("PAF", 1, [1200.0] * 12, [360.0] * 12, [45.0] * 12, fy_pct=85, attendance_pct=80.0)
+        self.assertAlmostEqual(r["total_earned"], 1448.64, places=1)
+        self.assertAlmostEqual(r["paid_next_year"], 453.12, places=1)
+        self.assertAlmostEqual(r["cash_paid_y1"], 995.52, places=1)
+
+    def test_direct_branch_sensitivity_is_disclosed_with_correct_meaning(self) -> None:
         lim = (REPO / "outputs/client/07_Limitations_and_Required_Data.md").read_text(encoding="utf-8")
         self.assertIn("Phạm vi hưởng của Giám đốc vùng (RD) Chubb chưa xác lập", lim)
-        self.assertIn("61,9 thay vì 97,2", lim)
+        self.assertIn("chỉ đổi số người đạt EHC/3MAA xuống 5, giữ FYP/FYC toàn vùng → 61,9", lim)   # Codex N02: đúng định nghĩa phép thử
+        self.assertIn("→ 28,4 đến 41,0", lim)
+        for f in ("01_Executive_Summary.md", "05_Financial_Scenarios_Breakeven.md"):
+            self.assertIn("phạm vi này chưa xác lập", (REPO / "outputs/client" / f).read_text(encoding="utf-8"), f)
 
 
 if __name__ == "__main__":

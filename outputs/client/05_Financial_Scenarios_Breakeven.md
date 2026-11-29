@@ -2,7 +2,7 @@
 
 > **Package A — tài liệu trả bài.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng (`MODEL_OUTPUT`) hoặc đề xuất (`PROPOSAL`), **chưa được kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.
 
-**Định nghĩa:** *Chi phí thu nhập kênh đại lý / FYP* = hoa hồng + thưởng + phí quản lý năm đầu (tiền được hưởng). *Chi phí phân phối / FYP* = chỉ số trên + văn phòng, đào tạo, tuyển dụng, marketing, công nghệ — **phần thêm = `UNKNOWN`**. Báo cáo tài chính các hãng lớn cho (hoa hồng + chi phí bán hàng) ≈ 110–180% doanh thu khai thác mới 2024–2025 (`SOURCE CLAIM`, **phạm vi khác**: gồm tái tục, ngân hàng, marketing). **Chi phí/FYP không phải ROI.** ROI thật = `UNKNOWN`.
+**Định nghĩa:** *Chi phí thu nhập kênh đại lý / FYP* = hoa hồng + thưởng + phí quản lý năm đầu (tiền được hưởng). *Chi phí phân phối / FYP* = chỉ số trên + văn phòng, đào tạo, tuyển dụng, marketing, công nghệ — **phần thêm = `UNKNOWN`**. Báo cáo tài chính các hãng lớn cho (hoa hồng + chi phí bán hàng) ≈ 110–180% doanh thu khai thác mới 2024–2025 (`SOURCE CLAIM`, **phạm vi khác**: gồm tái tục, ngân hàng, marketing). **Chi phí/FYP không phải ROI.** ROI thật = `UNKNOWN`. Số Chubb tầng lãnh đạo và tổng chi giả định Giám đốc vùng (RD) đủ điều kiện hưởng và cả khu vực thuộc nhánh trực tiếp — phạm vi này chưa xác lập, xem `07` mục 0.
 
 ## 1. Chi phí thu nhập kênh đại lý / FYP theo kịch bản (K2 85%)
 
@@ -20,8 +20,8 @@
 
 | Phương án | Kịch bản | Tổng chi/tháng | Trong đó cố định | Trả trong năm đầu/tháng | Tỷ trọng cố định |
 |---|---|---:|---:|---:|---:|
-| AIA Alpha | HIGH | 739,6 | 24,0 | 683,1 | 3,2% |
-| AIA Alpha | CONS | 107,7 | 22,7 | 106,8 | 21,0% |
+| AIA Alpha | HIGH | 739,6 | 24,0 | 645,4 | 3,2% |
+| AIA Alpha | CONS | 107,7 | 22,7 | 102,1 | 21,0% |
 | Chubb Life | HIGH | 1.098,3 | 45,0 | 1.059,9 | 4,1% |
 | Chubb Life | CONS | 124,3 | 22,5 | 120,6 | 18,1% |
 | Manulife | HIGH | 686,7 | 45,5 | 661,1 | 6,6% |

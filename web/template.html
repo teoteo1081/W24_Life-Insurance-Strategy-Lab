@@ -1399,7 +1399,7 @@ function decisionHtml() {
   <div class="grid g2 xc">
     <div class="card"><div class="hd"><h3>Hình 1 · Tổng chi thu nhập kênh đại lý / FYP</h3>${dep("kịch bản · cơ cấu SP")}</div>
       ${decisionCostChart(row)}
-      <p class="small muted" style="margin:4px 0 0">${esc(SCEN_NAME[scen])}: ${fmt(st.org_fyp_m, 0)}tr FYP/tháng, ${st.active}/${st.agents} đại lý hoạt động, ${fmt(st.fyp_per_active, 1)}tr/đại lý hoạt động · ${esc(MIX_NAME[mixR])} · K2 85%. Tỷ lệ thấp hơn ở kịch bản yếu <b>không phải hiệu quả</b>: thưởng rơi bậc thấp, phí cơ bản lãnh đạo chạm sàn.${row.Hybrid.pool_scale < 1 ? ` Trần 75% của Đề xuất kích hoạt: quỹ thưởng + phí quản lý biến đổi còn ${fmt(row.Hybrid.pool_scale * 100, 0)}%.` : ""}</p></div>
+      <p class="small muted" style="margin:4px 0 0">${esc(SCEN_NAME[scen])}: ${fmt(st.org_fyp_m, 0)}tr FYP/tháng, ${st.active}/${st.agents} đại lý hoạt động, ${fmt(st.fyp_per_active, 1)}tr/đại lý hoạt động · ${esc(MIX_NAME[mixR])} · K2 85%. Chubb: giả định Giám đốc vùng đủ điều kiện hưởng trên cả khu vực — phạm vi nhánh chưa xác lập (Giới hạn, mục 0). Tỷ lệ thấp hơn ở kịch bản yếu <b>không phải hiệu quả</b>: thưởng rơi bậc thấp, phí cơ bản lãnh đạo chạm sàn.${row.Hybrid.pool_scale < 1 ? ` Trần 75% của Đề xuất kích hoạt: quỹ thưởng + phí quản lý biến đổi còn ${fmt(row.Hybrid.pool_scale * 100, 0)}%.` : ""}</p></div>
     <div class="card"><div class="hd"><h3>Hình 2 · Thu nhập tháng của đại lý theo nhóm năng suất</h3>${dep("kịch bản · cơ cấu SP")}</div>
       <div class="xleg">${SC_ALL.map(s => `<span><i style="background:${XCOL[s]}"></i>${esc(XNAME[s])}</span>`).join("")}</div>
       ${decisionSellerChart(row, sc.mix, B)}

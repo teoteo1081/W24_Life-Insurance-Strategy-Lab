@@ -20,9 +20,9 @@ Quy tắc: thay bằng dữ liệu doanh nghiệp đích khi có; kết luận c
 |---|---|---|
 | Thu hút đại lý | Đại lý «Thấp» (10tr FYP) nhận 3,0–3,4tr/tháng ở 4 phương án (earned/12, năm đầu) — dưới lương tối thiểu Vùng I 5,31tr (NĐ 293/2025, `SOURCE CLAIM`); «Nòng cốt» (20tr) 6,3–8,3tr, dưới thu nhập bình quân lao động làm công 10,1tr (Cục Thống kê 9T/2026, `VERIFIED FACT`). Thu nhập quan sát được = `UNKNOWN` | Mô hình so với số chính thức |
 | Thu nhập & dòng tiền đại lý mới | Xem bảng §3. 3 và 6 tháng đầu = `UNKNOWN` (cần lịch bảng lương thật) | Mô hình; thiếu khoản (Manulife B.I/B.II, Chubb thưởng ĐL mới cần số HĐ) |
-| Thu hút quản lý | Đề xuất không có gói chuyển đổi (mất phần trả chậm ở hãng cũ); thu nhập lãnh đạo đối thủ là cận dưới | `UNKNOWN` |
+| Thu hút quản lý | Đề xuất không có gói chuyển đổi (mất phần trả chậm ở hãng cũ); thu nhập lãnh đạo đối thủ chỉ gồm phần đã mô phỏng khi đủ điều kiện | `UNKNOWN` |
 | Tuyển dụng & kích hoạt | Thị trường tuyển mới giảm >20% (IAV 6T/2026); đỗ chứng chỉ ~58% (2024) — `SOURCE CLAIM` | Thứ cấp |
-| Năng suất | Mô hình hiện hành cao hơn phép chia thô toàn thị trường (mọi kênh, khác cohort và kỳ) khoảng 2 lần — đây không phải trần năng suất | Mâu thuẫn mẫu số |
+| Năng suất | Mô hình hiện hành cao hơn phép chia thô kênh đại lý toàn thị trường (phần phí khai thác mới qua đại lý ÷ số đại lý, khác cohort và kỳ, `SOURCE CLAIM` IAV) khoảng 2 lần — không phải trần năng suất | Mâu thuẫn mẫu số |
 | Khả năng chi trả của khách hàng | Phí bình quân HĐ mới ~13,9tr (mọi kênh, 9T/2026); tử kỳ chiếm 50% số HĐ mới — HĐ nhỏ làm khó đạt quota FYP; ≥2 HĐ/tháng không giãn theo vùng (hướng tác động `UNKNOWN`) | Thứ cấp, suy ra |
 | Vùng miền | Hệ số vùng neo lương tối thiểu (100/89/78/70%); 2027 tỷ lệ gần như giữ nguyên nhưng danh mục địa bàn đổi (NĐ 399/2026, `SOURCE CLAIM`); vùng miền núi có thể cần bậc thấp hơn | Thứ cấp |
 | Chất lượng | Persistency thị trường không có số công khai; ngưỡng K2 80% của Đề xuất cao hơn ngưỡng nhận đủ danh nghĩa của 3 hãng (khác định nghĩa) | `UNKNOWN` |
@@ -37,7 +37,7 @@ Quy tắc: thay bằng dữ liệu doanh nghiệp đích khi có; kết luận c
 | Manulife | 105,1 | 23,4 | 3,8 |
 | Chính sách Đề xuất 2026 | 106,0 | 37,0 | 7,9 |
 
-Khi năng suất thấp, thu nhập lãnh đạo giảm mạnh ở mọi phương án — khó thu hút quản lý cho công ty mới hoặc vùng mới nếu không có gói chuyển đổi. Chubb RD và Manulife là cận dưới (khoản thăng cấp/phát triển chưa mô hình). Bảng này là chi phí **năm đầu, không gồm phí tính trên phí tái tục**, nên thấp hơn cột L4 của bảng 4 tầng ở `02` (bảng đó gồm tái tục ổn định, ví dụ Chubb RD 30% RYC).
+Khi năng suất thấp, thu nhập lãnh đạo giảm mạnh ở mọi phương án — khó thu hút quản lý cho công ty mới hoặc vùng mới nếu không có gói chuyển đổi. Chubb RD và Manulife: phần đã mô phỏng khi giả định đủ điều kiện hưởng (khoản thăng cấp/phát triển chưa mô hình; phạm vi nhánh RD xem `07` mục 0). Bảng này là chi phí **năm đầu, không gồm phí tính trên phí tái tục**, nên thấp hơn cột L4 của bảng 4 tầng ở `02` (bảng đó gồm tái tục ổn định, ví dụ Chubb RD 30% RYC).
 
 ## 3. Đại lý mới — 12 tháng đầu (tháng làm việc đầu tiên = tháng 1, triệu đồng/năm)
 

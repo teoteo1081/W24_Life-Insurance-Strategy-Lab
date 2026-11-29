@@ -22,7 +22,7 @@
 
 | | AIA Alpha | Chubb Life | Manulife |
 |---|---|---|---|
-| Cách trả chính | Thưởng quý/năm theo FYC, nhân hệ số FY; lãnh đạo PAF+ có phí cố định theo cấp [AIAVAD 2604-069 : 3-7], [AIAVAD 2601-035 : 2-5] | Thưởng tháng theo FYC 3 tháng, trả sớm, tỷ lệ cao; RD có phí tăng trưởng quý [CHH0DCEB260007V : 4-6], [CHH0DCEB260003V : 5-10] | Thưởng tháng/quý vừa phải; lãnh đạo phí cơ bản × % đạt chỉ tiêu (sàn 30%, trần 150%), phần dài hạn trả chậm 3 năm [0046M01_2026 : 4-7], [0048M01_2026 : 1-5] |
+| Cách trả chính | Thưởng quý/năm theo FYC, nhân hệ số FY; lãnh đạo PAF+ có phí cơ bản theo cấp, % đạt, chuyên cần [AIAVAD 2604-069 : 3-7], [AIAVAD 2601-035 : 2-5] | Thưởng tháng theo FYC 3 tháng, trả sớm, tỷ lệ cao; RD có phí tăng trưởng quý [CHH0DCEB260007V : 4-6], [CHH0DCEB260003V : 5-10] | Thưởng tháng/quý vừa phải; lãnh đạo phí cơ bản × % đạt chỉ tiêu (sàn 30%, trần 150%), phần dài hạn trả chậm 3 năm [0046M01_2026 : 4-7], [0048M01_2026 : 1-5] |
 | Chất lượng | Hệ số FY: 2026 dưới 65% giảm dần; 2027 dưới 70% về 0 [AIAVAD 2604-069 : 3] | Tỷ lệ điều chỉnh theo K2: dưới 50% vẫn nhận 25% [CHH0DCEB260007V : 4] | TLDTHD năm 2 từ 04/2026: dưới 50% hệ số = TLDTHD ÷ 2 [0046M01_2026 : 1] |
 | Thời điểm trả | Thưởng quý/năm trả kỳ 1 của quý/năm sau [AIAVAD 2604-069 : 12] | Thưởng tháng/quý tạm ứng trong kỳ; phí quý quản lý trả tháng 1/4/7/10 [CHH0DCEB260008V : 7] | M-Star năm và phần dài hạn trả năm sau [0046M01_2026 : 7-8] |
 
@@ -31,11 +31,11 @@ Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, tri
 | Tầng | AIA Alpha | Chubb Life | Manulife | Chính sách Đề xuất 2026 |
 |---|---:|---:|---:|---:|
 | L1 · Đại lý (cá nhân, 30tr FYP/tháng) | 18,1 | 22,5 | 17,8 | 23,2 *(PROPOSAL)* |
-| L2 · Trưởng nhóm (5 ĐL, phí quản lý thuần) | 17,6 | ≥ 54,2 | ≥ 11,0 | 27,3 *(PROPOSAL)* |
-| L3 · Trưởng ban (15 ĐL, phí quản lý thuần) | 25,6 | ≥ 86,6 | ≥ 18,2 | 40,8 *(PROPOSAL)* |
-| L4 · Lãnh đạo khu vực (45 ĐL, phí quản lý thuần) | 136,3 | ≥ 186,6 | 105,1 | 106,0 *(PROPOSAL)* |
+| L2 · Trưởng nhóm (5 ĐL, phí quản lý thuần) | 17,6 | ~ 54,2 | ~ 11,0 | 27,3 *(PROPOSAL)* |
+| L3 · Trưởng ban (15 ĐL, phí quản lý thuần) | 25,6 | ~ 86,6 | ~ 18,2 | 40,8 *(PROPOSAL)* |
+| L4 · Lãnh đạo khu vực (45 ĐL, phí quản lý thuần) | 136,3 | ~ 186,6 | 105,1 | 106,0 *(PROPOSAL)* |
 
-*«≥» = cận dưới: chưa gồm các khoản chỉ phát sinh khi có thăng cấp/phát triển quản lý mới (Chubb CHB-46, CHB-61/62; Manulife A.IV). Bảng này **không xếp hạng**.*
+*«~» = mô phỏng khi đủ điều kiện, không bảo đảm; chưa gồm khoản chỉ phát sinh khi thăng cấp/phát triển quản lý mới (Chubb CHB-46, CHB-61/62; Manulife A.IV). Bảng này **không xếp hạng**.*
 
 ## 2. Cơ chế nào thúc đẩy doanh số?
 
@@ -52,8 +52,9 @@ Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, tri
 
 ## 4. Chi phí và hiệu quả đầu tư được đánh giá thế nào?
 
-- **Tổng chi trả kênh đại lý / FYP** (hoa hồng + thưởng + phí quản lý, năm đầu, K2 85%), khu vực 45 đại lý × 1,2 tỷ FYP/tháng: mọi đại lý bán đều 26,7tr (số trên trang HTML) — AIA Alpha 58,4% · Chubb Life 88,1% · Manulife 50,8% · Chính sách Đề xuất 2026 61,1%; cùng tổng FYP nhưng chia 4 nhóm năng suất (kịch bản High trong gói này) — AIA Alpha 61,6% · Chubb Life 91,5% · Manulife 57,2% · Chính sách Đề xuất 2026 68,5%.
+- **Tổng chi trả kênh đại lý / FYP** (hoa hồng + thưởng + phí quản lý, năm đầu, K2 85%), khu vực 45 đại lý × 1,2 tỷ FYP/tháng: mọi đại lý bán đều 26,7tr — AIA Alpha 58,4% · Chubb Life 88,1% · Manulife 50,8% · Chính sách Đề xuất 2026 61,1%; cùng tổng FYP nhưng chia 4 nhóm năng suất (High) — AIA Alpha 61,6% · Chubb Life 91,5% · Manulife 57,2% · Chính sách Đề xuất 2026 68,5%.
 - Ở kịch bản Base (403tr FYP/tháng, 60% đại lý hoạt động) và Conservative (192tr, 40%): AIA Alpha 56,8% / 56,1% · Chubb Life 70,1% / 64,7% · Manulife 45,0% / 39,3% · Chính sách Đề xuất 2026 62,1% / 55,0%. Hai kịch bản này là **giả định tổng hợp**, không phải số thị trường. Tỷ lệ chi phí thấp hơn ở kịch bản yếu **không phải hiệu quả** mà là thu nhập người bán và lãnh đạo sụt (thưởng bậc thấp, phí cơ bản chạm sàn).
+- Chubb lãnh đạo, tổng chi: phạm vi này chưa xác lập (`07` mục 0).
 - Đây là **chi phí mô phỏng, không phải ROI.** Chi phí phân phối đầy đủ (văn phòng, đào tạo, marketing, công nghệ) = `UNKNOWN`. ROI thật cần giá trị hợp đồng mới (VNB) theo sản phẩm và so với chính sách hiện hành của doanh nghiệp (BAU), cùng nhóm đại lý, cùng kỳ.
 
 ## 5. Chính sách nào có tiềm năng phù hợp Việt Nam, trong điều kiện nào?
@@ -62,8 +63,8 @@ Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, tri
 |---|---|
 | Kênh đại lý mới trong công ty hiện hữu *(giả thuyết làm việc)* | **Chưa đủ bằng chứng.** Chưa chọn một chính sách cụ thể. Khởi đầu theo hướng Growth First có kiểm soát (thiết kế, chưa có số) và thu dữ liệu nền 6 tháng; đo FYP tăng thêm so với kênh ngân hàng (rủi ro ăn lẫn kênh). |
 | Công ty bảo hiểm mới gia nhập | **Chưa đủ bằng chứng.** Như kênh mới, thêm rủi ro chưa có thương hiệu, hệ thống và lãnh đạo; cần gói chuyển đổi cho quản lý tuyển từ hãng khác trước khi tuyển. |
-| Đang mở rộng kênh đại lý | **Ứng viên thí điểm.** Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Chưa đủ điều kiện vào thí điểm cho tới khi có các điều kiện bên dưới. |
-| Kênh đại lý trưởng thành | **Ứng viên thí điểm.** Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Chưa đủ điều kiện vào thí điểm cho tới khi có các điều kiện bên dưới. |
+| Đang mở rộng kênh đại lý | **Ứng viên thí điểm.** Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Chỉ vào thí điểm khi đủ các điều kiện bên dưới. |
+| Kênh đại lý trưởng thành | **Ứng viên thí điểm.** Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Chỉ vào thí điểm khi đủ các điều kiện bên dưới. |
 
 Không chính sách nào **đã được chứng minh** phù hợp thị trường Việt Nam.
 

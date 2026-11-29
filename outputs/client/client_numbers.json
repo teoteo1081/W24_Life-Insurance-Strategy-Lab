@@ -48,11 +48,11 @@
      "AIA": {
       "cost_pct": 61.636,
       "fixed_share": 3.2448569018106297,
-      "cash_share": 92.36079563891231,
+      "cash_share": 87.25555411339691,
       "art52_pct": 8.676,
       "cost_per_persisted_pct": 72.51294117647059,
       "total_y": 8875.584,
-      "cash_y": 8197.56,
+      "cash_y": 7744.44,
       "fixed_y": 288.0,
       "fyp_y": 14400.0,
       "pool_scale": 1.0,
@@ -158,11 +158,11 @@
      "AIA": {
       "cost_pct": 56.79275434243176,
       "fixed_share": 10.486082347204672,
-      "cash_share": 97.39879619774653,
+      "cash_share": 89.2723445307216,
       "art52_pct": 3.738461538461541,
       "cost_per_persisted_pct": 66.81500510874324,
       "total_y": 2746.4976,
-      "cash_y": 2675.0555999999997,
+      "cash_y": 2451.8628,
       "fixed_y": 288.0,
       "fyp_y": 4836.0,
       "pool_scale": 1.0,
@@ -268,11 +268,11 @@
      "AIA": {
       "cost_pct": 56.094722222222224,
       "fixed_share": 21.04575098667432,
-      "cash_share": 99.12257788165849,
+      "cash_share": 94.76066029186742,
       "art52_pct": 1.9687500000000056,
       "cost_per_persisted_pct": 65.9937908496732,
       "total_y": 1292.4224000000002,
-      "cash_y": 1281.0824,
+      "cash_y": 1224.708,
       "fixed_y": 272.0,
       "fyp_y": 2304.0,
       "pool_scale": 1.0,
@@ -972,7 +972,7 @@
     "verdict": "Ứng viên thí điểm",
     "default_scenario": "BASE",
     "concept": "Balanced Hybrid (Chính sách Đề xuất 2026, điều chỉnh)",
-    "recommendation": "Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Chưa đủ điều kiện vào thí điểm cho tới khi có các điều kiện bên dưới.",
+    "recommendation": "Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Chỉ vào thí điểm khi đủ các điều kiện bên dưới.",
     "why": "Có lực lượng nền để ghép văn phòng đối chứng; Đề xuất co chi trả mạnh khi K2 xấu nhưng yếu ở động lực bán thêm."
    },
    {
@@ -982,7 +982,7 @@
     "verdict": "Ứng viên thí điểm",
     "default_scenario": "HIGH",
     "concept": "Balanced Hybrid hoặc Quality First",
-    "recommendation": "Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Chưa đủ điều kiện vào thí điểm cho tới khi có các điều kiện bên dưới.",
+    "recommendation": "Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Chỉ vào thí điểm khi đủ các điều kiện bên dưới.",
     "why": "Gần giả định mô hình nhất; rủi ro chính là sốc thu nhập khi chuyển đổi và vách đá K2 80%."
    }
   ],

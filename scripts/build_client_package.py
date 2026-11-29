@@ -49,7 +49,7 @@ def bind(text: str) -> str:
 
 from model.compensation import hybrid_scheme as H  # noqa: E402
 from model.compensation.compensation_engine import (  # noqa: E402
-    K2_NO_K2_YET, calc_aia_cvtv_12m, calc_chubb_ar_12m, calc_manulife_agent_12m,
+    K2_NO_K2_YET, calc_aia_cvtv_12m, calc_chubb_ar_12m, calc_chubb_rd_12m, calc_manulife_agent_12m,
 )
 
 OUT = REPO / "outputs" / "client"
@@ -82,11 +82,11 @@ CONTEXTS = [
      "why": "Không có dữ liệu nền; thu hút lãnh đạo là UNKNOWN; tân binh trên thị trường chủ yếu có ngân hàng đứng sau (HYPOTHESIS về kênh)."},
     {"id": "EXPANSION", "name": "Đang mở rộng kênh đại lý", "short": "Mở rộng", "verdict": "Ứng viên thí điểm",
      "default_scenario": "BASE", "concept": "Balanced Hybrid (Chính sách Đề xuất 2026, điều chỉnh)",
-     "recommendation": "Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Chưa đủ điều kiện vào thí điểm cho tới khi có các điều kiện bên dưới.",
+     "recommendation": "Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Chỉ vào thí điểm khi đủ các điều kiện bên dưới.",
      "why": "Có lực lượng nền để ghép văn phòng đối chứng; Đề xuất co chi trả mạnh khi K2 xấu nhưng yếu ở động lực bán thêm."},
     {"id": "MATURE", "name": "Kênh đại lý trưởng thành", "short": "Trưởng thành", "verdict": "Ứng viên thí điểm",
      "default_scenario": "HIGH", "concept": "Balanced Hybrid hoặc Quality First",
-     "recommendation": "Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Chưa đủ điều kiện vào thí điểm cho tới khi có các điều kiện bên dưới.",
+     "recommendation": "Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Chỉ vào thí điểm khi đủ các điều kiện bên dưới.",
      "why": "Gần giả định mô hình nhất; rủi ro chính là sốc thu nhập khi chuyển đổi và vách đá K2 80%."},
 ]
 FYC_RATES = ("25", "30", "40")   # cơ cấu sản phẩm: hoa hồng năm đầu % FYP (40% ≈ nghiêng bảo vệ thuần)
@@ -204,7 +204,7 @@ def tier_table(d):
             if not r:
                 cells.append("—")
                 continue
-            cells.append(("≥ " if (mid, s) in lower else "") + vn(r["month"]) + (" *(PROPOSAL)*" if s == "Hybrid" else ""))
+            cells.append(("~ " if (mid, s) in lower else "") + vn(r["month"]) + (" *(PROPOSAL)*" if s == "Hybrid" else ""))
         L.append(f"| {names[mid]} | " + " | ".join(cells) + " |")
     return L
 
@@ -226,12 +226,12 @@ def doc_exec(d):
          "*Chính sách Đề xuất 2026* (Balanced Hybrid) là **ứng viên thí điểm có điều kiện** cho doanh nghiệp đang mở rộng hoặc đã có kênh đại lý.", "",
          "## 1. Chính sách thu nhập giữa các công ty khác nhau thế nào?", "",
          "| | AIA Alpha | Chubb Life | Manulife |", "|---|---|---|---|",
-         "| Cách trả chính | Thưởng quý/năm theo FYC, nhân hệ số FY; lãnh đạo PAF+ có phí cố định theo cấp [AIAVAD 2604-069 : 3-7], [AIAVAD 2601-035 : 2-5] | Thưởng tháng theo FYC 3 tháng, trả sớm, tỷ lệ cao; RD có phí tăng trưởng quý [CHH0DCEB260007V : 4-6], [CHH0DCEB260003V : 5-10] | Thưởng tháng/quý vừa phải; lãnh đạo phí cơ bản × % đạt chỉ tiêu (sàn 30%, trần 150%), phần dài hạn trả chậm 3 năm [0046M01_2026 : 4-7], [0048M01_2026 : 1-5] |",
+         "| Cách trả chính | Thưởng quý/năm theo FYC, nhân hệ số FY; lãnh đạo PAF+ có phí cơ bản theo cấp, % đạt, chuyên cần [AIAVAD 2604-069 : 3-7], [AIAVAD 2601-035 : 2-5] | Thưởng tháng theo FYC 3 tháng, trả sớm, tỷ lệ cao; RD có phí tăng trưởng quý [CHH0DCEB260007V : 4-6], [CHH0DCEB260003V : 5-10] | Thưởng tháng/quý vừa phải; lãnh đạo phí cơ bản × % đạt chỉ tiêu (sàn 30%, trần 150%), phần dài hạn trả chậm 3 năm [0046M01_2026 : 4-7], [0048M01_2026 : 1-5] |",
          "| Chất lượng | Hệ số FY: 2026 dưới 65% giảm dần; 2027 dưới 70% về 0 [AIAVAD 2604-069 : 3] | Tỷ lệ điều chỉnh theo K2: dưới 50% vẫn nhận 25% [CHH0DCEB260007V : 4] | TLDTHD năm 2 từ 04/2026: dưới 50% hệ số = TLDTHD ÷ 2 [0046M01_2026 : 1] |",
          "| Thời điểm trả | Thưởng quý/năm trả kỳ 1 của quý/năm sau [AIAVAD 2604-069 : 12] | Thưởng tháng/quý tạm ứng trong kỳ; phí quý quản lý trả tháng 1/4/7/10 [CHH0DCEB260008V : 7] | M-Star năm và phần dài hạn trả năm sau [0046M01_2026 : 7-8] |", "",
          "Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, triệu đồng; L2–L4 không gồm tự bán):", ""]
     L += tier_table(d)
-    L += ["", "*«≥» = cận dưới: chưa gồm các khoản chỉ phát sinh khi có thăng cấp/phát triển quản lý mới (Chubb CHB-46, CHB-61/62; Manulife A.IV). "
+    L += ["", "*«~» = mô phỏng khi đủ điều kiện, không bảo đảm; chưa gồm khoản chỉ phát sinh khi thăng cấp/phát triển quản lý mới (Chubb CHB-46, CHB-61/62; Manulife A.IV). "
           "Bảng này **không xếp hạng**.*", "",
           "## 2. Cơ chế nào thúc đẩy doanh số?", "",
           "- **Thưởng lũy tiến theo FYC 3 tháng trả hằng tháng** (Chubb) tạo động lực bán ngay, nhưng trả trước khi biết hợp đồng có duy trì hay không, nên tổng chi phụ thuộc K2 giả định (độ nhạy chi phí mô phỏng; chất lượng thật chưa đo).",
@@ -246,13 +246,14 @@ def doc_exec(d):
           "- Kiểm soát càng chặt **không mặc nhiên** tốt hơn: sàn cứng có thể làm đại lý né khách rủi ro hoặc bỏ nghề. Đây là câu hỏi thí điểm.", "",
           "## 4. Chi phí và hiệu quả đầu tư được đánh giá thế nào?", "",
           "- **Tổng chi trả kênh đại lý / FYP** (hoa hồng + thưởng + phí quản lý, năm đầu, K2 85%), khu vực 45 đại lý × 1,2 tỷ FYP/tháng: "
-          "mọi đại lý bán đều 26,7tr (số trên trang HTML) — " + " · ".join(f"{NAME[s]} {pct(d['sens'][s]['std'])}" for s in SCHEMES)
-          + "; cùng tổng FYP nhưng chia 4 nhóm năng suất (kịch bản High trong gói này) — " + " · ".join(f"{NAME[s]} {pct(H_[s]['cost_pct'])}" for s in SCHEMES) + ".",
+          "mọi đại lý bán đều 26,7tr — " + " · ".join(f"{NAME[s]} {pct(d['sens'][s]['std'])}" for s in SCHEMES)
+          + "; cùng tổng FYP nhưng chia 4 nhóm năng suất (High) — " + " · ".join(f"{NAME[s]} {pct(H_[s]['cost_pct'])}" for s in SCHEMES) + ".",
           f"- Ở kịch bản Base ({vn(bs['org_fyp_m'], 0)}tr FYP/tháng, {pct(bs['active_ratio'], 0)} đại lý hoạt động) và Conservative "
           f"({vn(cs['org_fyp_m'], 0)}tr, {pct(cs['active_ratio'], 0)}): " + " · ".join(
               f"{NAME[s]} {pct(B_[s]['cost_pct'])} / {pct(C_[s]['cost_pct'])}" for s in SCHEMES)
           + ". Hai kịch bản này là **giả định tổng hợp**, không phải số thị trường. Tỷ lệ chi phí thấp hơn ở kịch bản yếu "
           "**không phải hiệu quả** mà là thu nhập người bán và lãnh đạo sụt (thưởng bậc thấp, phí cơ bản chạm sàn).",
+          "- Chubb lãnh đạo, tổng chi: phạm vi này chưa xác lập (`07` mục 0).",
           "- Đây là **chi phí mô phỏng, không phải ROI.** Chi phí phân phối đầy đủ (văn phòng, đào tạo, marketing, công nghệ) = `UNKNOWN`. "
           "ROI thật cần giá trị hợp đồng mới (VNB) theo sản phẩm và so với chính sách hiện hành của doanh nghiệp (BAU), cùng nhóm đại lý, cùng kỳ.", "",
           "## 5. Chính sách nào có tiềm năng phù hợp Việt Nam, trong điều kiện nào?", "",
@@ -278,13 +279,13 @@ def doc_competitor(d):
          "khu vực 45 đại lý. Thu nhập tính trên **tiền được hưởng (earned)**; tiền thực trả trong năm thấp hơn ở các khoản trả năm sau.", "",
          "## 1. Thu nhập 4 tầng (triệu đồng/tháng, bình quân)", ""]
     L += tier_table(d)
-    L += ["", "*«≥» = phần đã mô phỏng khi giả định đủ điều kiện hưởng (chưa gồm khoản thăng cấp/phát triển quản lý); L4 Chubb gồm phí trên phí tái tục (RYC) theo giả định và phụ thuộc phạm vi nhánh của RD chưa xác lập (tài liệu 07, mục 0). Không phải mức bảo đảm. Không xếp hạng.*", "",
+    L += ["", "*«~» = phần đã mô phỏng khi giả định đủ điều kiện hưởng (chưa gồm khoản thăng cấp/phát triển quản lý); L4 Chubb gồm phí trên phí tái tục (RYC) theo giả định và phụ thuộc phạm vi nhánh của RD chưa xác lập (tài liệu 07, mục 0). Không phải mức bảo đảm. Không xếp hạng.*", "",
           "## 2. Góc nhìn người bán", "",
           "| Câu hỏi | AIA Alpha | Chubb Life | Manulife |", "|---|---|---|---|",
           "| Điều kiện đạt thưởng | FYC quý ≥16tr mới có thưởng quý; hệ số FY [AIAVAD 2604-069 : 3-6] | FYC 3 tháng ≥5tr; mỗi tháng tính lại [CHH0DCEB260007V : 4] | FYC 3 tháng ≥5tr (≤6 tháng đầu) / ≥10tr; mỗi tháng ≥1 HĐ thực cấp [0046M01_2026 : 4] |",
           "| Dòng tiền | Thưởng quý/năm trả sau kỳ → tiền đến chậm hơn thưởng tháng [AIAVAD 2604-069 : 12] | Trả sớm nhất (tháng) [CHH0DCEB260007V : 4-6] | Thưởng tháng; M-Star năm, thưởng dài hạn trả năm sau [0046M01_2026 : 7-8] |",
           "| Lộ trình | SA → UM/SUM/DM/SDM → PAF+ [AIAVAD 2604-069 : 2], [AIAVAD 2601-034 : 2, 8-11], [AIAVAD 2601-035 : 2-12] | AR → AL (UM/SM/DM) → RD [CHH0DCEB260007V : 7-8], [CHH0DCEB260008V : 4-10], [CHH0DCEB260003V : 1-15] | Đại Lý → UM+ → PSM+ / HKD [0046M01_2026 : 1-11], [0047M01_2026 : 1-8], [0048M01_2026 : 1, 5-6] |",
-          "| Rủi ro mất tiền | 2027: FY dưới 70% về 0 [AIAVAD 2604-069 : 3]; thu hồi khi HĐ hủy trong 6 tháng [AIAVAD 2604-069 : 13] | Thu hồi thưởng khi HĐ trong kỳ bị hủy [CHH0DCEB260007V : 5-6] | Thu hồi 100% hoa hồng khi HĐ mất hiệu lực/bị hủy mà chưa đóng phí kỳ tháng thứ 6 hoặc kỳ quý thứ 2 (theo kỳ đóng phí) [0046M01_2026 : 10] |", "",
+          "| Rủi ro mất tiền | 2027: FY dưới 70% về 0 [AIAVAD 2604-069 : 3]; thu hồi khi HĐ hủy trong 6 tháng [AIAVAD 2604-069 : 13] | Thu hồi thưởng khi HĐ trong kỳ bị hủy [CHH0DCEB260007V : 5-6] | Thu hồi 100% hoa hồng khi HĐ mất hiệu lực/bị hủy mà chưa đóng phí kỳ tháng thứ 6, kỳ quý thứ 2 hoặc kỳ nửa năm thứ 2 (theo kỳ đóng phí) [0046M01_2026 : 10] |", "",
           "## 3. Góc nhìn doanh nghiệp (khu vực 45 đại lý, 1,2 tỷ FYP/tháng, K2 85%)", "",
           "| Chỉ số | " + " | ".join(NAME[s] for s in SCHEMES) + " |", "|---|" + "---:|" * len(SCHEMES)]
     H_ = d["scenarios"]["HIGH"]["schemes"]; S_ = d["sens"]
@@ -331,9 +332,9 @@ def doc_feasibility(d):
     lo, co = d["group_month"]["Thấp"], d["group_month"]["Nòng cốt"]
     L += [f"| Thu hút đại lý | Đại lý «Thấp» (10tr FYP) nhận {vn(min(lo))}–{vn(max(lo))}tr/tháng ở 4 phương án (earned/12, năm đầu) — dưới lương tối thiểu Vùng I 5,31tr (NĐ 293/2025, `SOURCE CLAIM`); «Nòng cốt» (20tr) {vn(min(co))}–{vn(max(co))}tr, dưới thu nhập bình quân lao động làm công 10,1tr (Cục Thống kê 9T/2026, `VERIFIED FACT`). Thu nhập quan sát được = `UNKNOWN` | Mô hình so với số chính thức |",
           "| Thu nhập & dòng tiền đại lý mới | Xem bảng §3. 3 và 6 tháng đầu = `UNKNOWN` (cần lịch bảng lương thật) | Mô hình; thiếu khoản (Manulife B.I/B.II, Chubb thưởng ĐL mới cần số HĐ) |",
-          "| Thu hút quản lý | Đề xuất không có gói chuyển đổi (mất phần trả chậm ở hãng cũ); thu nhập lãnh đạo đối thủ là cận dưới | `UNKNOWN` |",
+          "| Thu hút quản lý | Đề xuất không có gói chuyển đổi (mất phần trả chậm ở hãng cũ); thu nhập lãnh đạo đối thủ chỉ gồm phần đã mô phỏng khi đủ điều kiện | `UNKNOWN` |",
           "| Tuyển dụng & kích hoạt | Thị trường tuyển mới giảm >20% (IAV 6T/2026); đỗ chứng chỉ ~58% (2024) — `SOURCE CLAIM` | Thứ cấp |",
-          "| Năng suất | Mô hình hiện hành cao hơn phép chia thô toàn thị trường (mọi kênh, khác cohort và kỳ) khoảng 2 lần — đây không phải trần năng suất | Mâu thuẫn mẫu số |",
+          "| Năng suất | Mô hình hiện hành cao hơn phép chia thô kênh đại lý toàn thị trường (phần phí khai thác mới qua đại lý ÷ số đại lý, khác cohort và kỳ, `SOURCE CLAIM` IAV) khoảng 2 lần — không phải trần năng suất | Mâu thuẫn mẫu số |",
           "| Khả năng chi trả của khách hàng | Phí bình quân HĐ mới ~13,9tr (mọi kênh, 9T/2026); tử kỳ chiếm 50% số HĐ mới — HĐ nhỏ làm khó đạt quota FYP; ≥2 HĐ/tháng không giãn theo vùng (hướng tác động `UNKNOWN`) | Thứ cấp, suy ra |",
           "| Vùng miền | Hệ số vùng neo lương tối thiểu (100/89/78/70%); 2027 tỷ lệ gần như giữ nguyên nhưng danh mục địa bàn đổi (NĐ 399/2026, `SOURCE CLAIM`); vùng miền núi có thể cần bậc thấp hơn | Thứ cấp |",
           "| Chất lượng | Persistency thị trường không có số công khai; ngưỡng K2 80% của Đề xuất cao hơn ngưỡng nhận đủ danh nghĩa của 3 hãng (khác định nghĩa) | `UNKNOWN` |",
@@ -344,7 +345,7 @@ def doc_feasibility(d):
     for s in SCHEMES:
         L.append(f"| {NAME[s]} | " + " | ".join(vn(sc[k]["schemes"][s]["leader_y"] / 12) for k in ("HIGH", "BASE", "CONS")) + " |")
     L += ["", "Khi năng suất thấp, thu nhập lãnh đạo giảm mạnh ở mọi phương án — khó thu hút quản lý cho công ty mới hoặc vùng mới nếu không có gói chuyển đổi. "
-          "Chubb RD và Manulife là cận dưới (khoản thăng cấp/phát triển chưa mô hình). Bảng này là chi phí **năm đầu, không gồm phí tính trên phí tái tục**, nên thấp hơn cột L4 của bảng 4 tầng ở `02` (bảng đó gồm tái tục ổn định, ví dụ Chubb RD 30% RYC).", "",
+          "Chubb RD và Manulife: phần đã mô phỏng khi giả định đủ điều kiện hưởng (khoản thăng cấp/phát triển chưa mô hình; phạm vi nhánh RD xem `07` mục 0). Bảng này là chi phí **năm đầu, không gồm phí tính trên phí tái tục**, nên thấp hơn cột L4 của bảng 4 tầng ở `02` (bảng đó gồm tái tục ổn định, ví dụ Chubb RD 30% RYC).", "",
           "## 3. Đại lý mới — 12 tháng đầu (tháng làm việc đầu tiên = tháng 1, triệu đồng/năm)", "",
           "Tiền được hưởng (earned) so với tiền trả trong năm (không gồm khoản trả sang năm sau). So với lương tối thiểu Vùng I cả năm 63,7tr và thu nhập làm công cả năm ~121tr.", "",
           "| FYP/tháng | AIA Alpha | Chubb Life | Manulife | Đề xuất Full-time | Đề xuất Part-time |", "|---:|---:|---:|---:|---:|---:|"]
@@ -398,7 +399,7 @@ def doc_financial(d):
          "**Định nghĩa:** *Chi phí thu nhập kênh đại lý / FYP* = hoa hồng + thưởng + phí quản lý năm đầu (tiền được hưởng). "
          "*Chi phí phân phối / FYP* = chỉ số trên + văn phòng, đào tạo, tuyển dụng, marketing, công nghệ — **phần thêm = `UNKNOWN`**. "
          "Báo cáo tài chính các hãng lớn cho (hoa hồng + chi phí bán hàng) ≈ 110–180% doanh thu khai thác mới 2024–2025 (`SOURCE CLAIM`, **phạm vi khác**: gồm tái tục, ngân hàng, marketing). "
-         "**Chi phí/FYP không phải ROI.** ROI thật = `UNKNOWN`.", "",
+         "**Chi phí/FYP không phải ROI.** ROI thật = `UNKNOWN`. Số Chubb tầng lãnh đạo và tổng chi giả định Giám đốc vùng (RD) đủ điều kiện hưởng và cả khu vực thuộc nhánh trực tiếp — phạm vi này chưa xác lập, xem `07` mục 0.", "",
          "## 1. Chi phí thu nhập kênh đại lý / FYP theo kịch bản (K2 85%)", "",
          "| Phương án | High | Base | Conservative | Joint adverse (Conservative + K2 70% + hoa hồng 40%) |", "|---|---:|---:|---:|---:|"]
     for s in SCHEMES:
@@ -472,19 +473,27 @@ def doc_limits(d):
     fyp_hi, base = d["scenarios"]["HIGH"]["stats"]["org_fyp_m"], H.song_hanh_params()
     rd_all = P2.leader("Chubb", fyp_hi, 45, 85.0, base)["total"] / 12
     rd_5 = P2.leader("Chubb", fyp_hi, 45, 85.0, base, active_agents=5)["total"] / 12
+    rdb = lambda f: calc_chubb_rd_12m([5 * f] * 12, [5 * f * 0.3] * 12, [5] * 12, [5] * 12, [0.0] * 12, k2_pct=85.0,
+                                      weighted_reported_fyp_monthly=fyp_hi, training_classes_monthly=4,
+                                      prior_year_q_fyp=[5 * f * 3] * 4)["total_earned"] / 12
+    rd_b20, rd_b77 = rdb(20.0), rdb(77.0)
     return ["# 07 — Giới hạn và dữ liệu cần bổ sung", "", COVER, "",
             "## Giới hạn đã công khai", "",
             f"0. **Phạm vi hưởng của Giám đốc vùng (RD) Chubb chưa xác lập:** văn bản xét EHC/3MAA và FYP theo «nhánh trực tiếp» của RD, phân biệt với toàn nhánh "
             f"[CHH0DCEB260003V : 4, 6-9, 13-14]. Mô hình coi cả {45} đại lý của khu vực thuộc nhánh trực tiếp và đếm EHC/3MAA bằng số đại lý có doanh số (cận trên). "
-            f"Nếu chỉ tính nhánh {5} đại lý trực tiếp, phí RD kịch bản High là {vn(rd_5)} thay vì {vn(rd_all)} triệu/tháng — các số Chubb tầng lãnh đạo và tổng chi phụ thuộc giả định này. "
+            f"Độ nhạy (kịch bản High, phí RD được hưởng): mô hình {vn(rd_all)} triệu/tháng; chỉ đổi số người đạt EHC/3MAA xuống {5}, giữ FYP/FYC toàn vùng → {vn(rd_5)}; "
+            f"nếu nhánh trực tiếp chỉ gồm {5} đại lý (FYP/FYC cũng chỉ của 5 người, bán {vn(20, 0)} hoặc {vn(77, 0)} triệu/tháng mỗi người) → {vn(rd_b20)} đến {vn(rd_b77)}, "
+            "và nhánh có thể không qua cổng duy trì. Đây là độ nhạy, không phải số đã xác lập; các số Chubb tầng lãnh đạo và tổng chi phụ thuộc giả định này. "
             "Cần sơ đồ báo cáo thật của doanh nghiệp để chốt.",
             "1. **Không xếp hạng** các phương án: phạm vi khoản giữa các hãng chưa tương đương; điểm theo thang chấm thiết kế là `DRAFT — RESEARCH USE ONLY`, tự chấm, chênh lệch nhỏ hơn biên độ nhạy.",
             "2. **Khoản bị loại khỏi so sánh (EXCLUDED):** Chubb phí phát triển SM (CHB-46) và phí RD II.7/II.8 (CHB-61/62); Manulife phí phát triển nhóm mới UM+ (A.IV), thưởng đại lý mới B.I/B.II; "
-            "AIA gói Exchange/Pro (không có văn bản). Thu nhập quản lý/lãnh đạo các hãng này là cận dưới khi có thăng cấp.",
+            "AIA gói Exchange/Pro (không có văn bản). Thu nhập quản lý/lãnh đạo các hãng này chỉ gồm phần đã mô phỏng khi đủ điều kiện.",
             "3. **Thời điểm trả:** đã tách cho AIA đại lý [AIAVAD 2604-069 : 12], Chubb quản lý [CHH0DCEB260008V : 7], Manulife thưởng xuất sắc [0046M01_2026 : 5]; "
-            "Chubb RD chuyển khoản tháng kế tiếp [CHH0DCEB260003V : 14] → khoản tháng 12 và quý 4 trả năm sau; các vai trò khác văn bản không nêu lịch (gồm AIA PAF, Manulife PSM/UM) → tính theo tiền được hưởng. Dòng tiền 3 và 6 tháng đầu = `UNKNOWN`.",
+            "Chubb RD chuyển khoản tháng kế tiếp [CHH0DCEB260003V : 14] và AIA PAF+ chốt sổ cuối tháng, chi ngày 08–10 tháng sau [AIAVAD 2601-035 : 5, 14] → với năm giả định tháng 1–12, "
+            "khoản tháng 12, quý 4 (và phí thâm niên PAF+) trả năm sau; Manulife PSM+/UM+ phí hợp tác dài hạn trả chậm 30/30/40% đã tách [0048M01_2026 : 4-5]. "
+            "Ngày chi các khoản tháng/quý còn lại của AIA CQL, Manulife PSM+/UM+ chưa đối soát lịch bảng lương → theo tiền được hưởng (`UNKNOWN` về thời điểm). Không có số dư năm trước mang sang. Dòng tiền 3 và 6 tháng đầu = `UNKNOWN`.",
             "4. **Hoa hồng 30% FYP** là giả định chuẩn hóa: trong 9 văn bản chỉ Chubb có biểu hoa hồng theo sản phẩm [CHH0DCEB260007V : 13-19]; AIA/Manulife dẫn sang văn bản khác. Mức 40% (bảo vệ thuần) là kịch bản stress, không đại diện danh mục Chubb.",
-            "4b. **Excel và mô hình 1 vùng 12 tỷ** (trang «Phân tích sâu» của HTML) **chưa tách** tiền được hưởng với tiền trả trong năm: vẫn tính thưởng quý 4/thưởng năm AIA và phí quý 4 Chubb AL vào tiền mặt năm 1. Số tổng chi không đổi.",
+            "4b. **Excel và mô hình 1 vùng 12 tỷ** (trang «Phân tích sâu» của HTML) **chưa tách** tiền được hưởng với tiền trả trong năm: vẫn tính thưởng quý 4/thưởng năm AIA, phí quý 4 Chubb AL và toàn bộ phí Chubb RD vào tiền mặt năm 1. Số tổng chi không đổi.",
             "5. **Kịch bản Base/Conservative** là giả định tổng hợp; mốc ~15tr FYP/đại lý hoạt động là phép chia thô, không phải benchmark; tỷ lệ hoạt động thị trường `UNKNOWN`.",
             "6. **Pháp lý** `CONDITIONAL`: toàn văn Điều 51–52 TT 67/2023 (hợp nhất 44/2026) chưa đối chiếu; kiểm Điều 52 trong mô phỏng không phải ý kiến pháp lý.",
             "7. **Mâu thuẫn văn bản chưa giải:** Chubb W1 80% hay 50%; cách làm tròn FY của AIA.",

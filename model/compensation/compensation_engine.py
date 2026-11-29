@@ -602,11 +602,14 @@ def calc_aia_paf_12m(
 
         b_pct = 1.20 if ach_fyp >= 1.15 else (1.00 if ach_fyp >= 0.55 else (0.50 if ach_fyp >= 0.35 else 0.0))
         base_total += base_m * b_pct * att_mult
+        dec_part = base_m * b_pct * att_mult if m == 11 else 0.0
 
         # Phí chuyên nghiệp tháng [AIAVAD 2601-035 : 4]: <50% · ≥50%–<100% · ≥100%–<115% · ≥115%
         r_fyp = 0.06 if ach_fyp >= 1.15 else (0.045 if ach_fyp >= 1.00 else (0.03 if ach_fyp >= 0.50 else 0.0))
         r_aa = 0.035 if ach_aa >= 1.15 else (0.025 if ach_aa >= 1.00 else (0.015 if ach_aa >= 0.50 else 0.0))
         prof_m_total += monthly_fyc[m] * (r_fyp * fy_fac + r_aa)
+        if m == 11:
+            dec_part += monthly_fyc[m] * (r_fyp * fy_fac + r_aa)
 
     prof_q_total = 0.0
     for q in range(4):
@@ -622,6 +625,7 @@ def calc_aia_paf_12m(
         rq_f = 0.05 if ach_qf >= 1.20 else (0.035 if ach_qf >= 1.10 else (0.02 if ach_qf >= 1.00 else (0.005 if ach_qf >= 0.90 else 0.0)))
         rq_a = 0.035 if ach_qa >= 1.20 else (0.025 if ach_qa >= 1.10 else (0.015 if ach_qa >= 1.00 else (0.005 if ach_qa >= 0.90 else 0.0)))
         prof_q_total += q_fyc * (rq_f * fy_fac + rq_a)
+        q4_part = q_fyc * (rq_f * fy_fac + rq_a) if q == 3 else 0.0
 
     ann_tgt_fyp = t_map[(rank, year_no, "Annual")][0]
     excess_fyp = max(0.0, sum(monthly_fyp) - ann_tgt_fyp)
@@ -633,6 +637,9 @@ def calc_aia_paf_12m(
     indirect_50 = sub_paf_prof_fees_12m * 0.50
 
     total = base_total + prof_m_total + prof_q_total + seniority_fee + indirect_50
+    # Codex C18b N01 — 2601-035 tr.5, 14: chốt sổ cuối tháng, chi trả ngày 08–10 tháng sau; phí thâm niên xét hết tháng chuẩn 12
+    # → với năm giả định tháng 1–12: phí tháng 12, phí quý 4 và phí thâm niên được hưởng năm 1 nhưng trả năm 2.
+    paid_next_year = dec_part + q4_part + seniority_fee
     return {
         "rank": rank,
         "annual_target_fyp": round(ann_tgt_fyp, 4),
@@ -643,7 +650,8 @@ def calc_aia_paf_12m(
         "seniority_fee_clawback12m": round(seniority_fee, 4),
         "indirect_50pct": round(indirect_50, 4),
         "total_earned": round(total, 4),
-        "cash_paid_y1": round(total, 4),
+        "paid_next_year": round(paid_next_year, 4),
+        "cash_paid_y1": round(total - paid_next_year, 4),
     }
 
 
@@ -1743,7 +1751,7 @@ def calc_enterprise_hierarchy_cost(
         mg_indirect_all = (mg["direct_monthly"] * 0.50) * 2.0
         # 1 PAF+ leader (SAF rank, Year 1 target = 5,000M -> 12,000M exceeds target)
         paf = calc_aia_paf_12m("SAF", 1, [1000.0] * 12, [300.0] * 12, [20.0] * 12, fy_pct=k2_pct)
-        rd_cash = paf["cash_paid_y1"]
+        rd_cash = paf["total_earned"]   # mô hình đời trước cộng phần ĐƯỢC HƯỞNG (không tách lịch trả — 07 mục 4b); C18b tách cash của PAF+
         rd_deferred = 0.0
         art52_newbiz_bonuses = ag_bonuses_all
 

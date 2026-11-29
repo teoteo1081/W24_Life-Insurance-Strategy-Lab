@@ -9,11 +9,11 @@ Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng nă
 | Tầng | AIA Alpha | Chubb Life | Manulife | Chính sách Đề xuất 2026 |
 |---|---:|---:|---:|---:|
 | L1 · Đại lý (cá nhân, 30tr FYP/tháng) | 18,1 | 22,5 | 17,8 | 23,2 *(PROPOSAL)* |
-| L2 · Trưởng nhóm (5 ĐL, phí quản lý thuần) | 17,6 | ≥ 54,2 | ≥ 11,0 | 27,3 *(PROPOSAL)* |
-| L3 · Trưởng ban (15 ĐL, phí quản lý thuần) | 25,6 | ≥ 86,6 | ≥ 18,2 | 40,8 *(PROPOSAL)* |
-| L4 · Lãnh đạo khu vực (45 ĐL, phí quản lý thuần) | 136,3 | ≥ 186,6 | 105,1 | 106,0 *(PROPOSAL)* |
+| L2 · Trưởng nhóm (5 ĐL, phí quản lý thuần) | 17,6 | ~ 54,2 | ~ 11,0 | 27,3 *(PROPOSAL)* |
+| L3 · Trưởng ban (15 ĐL, phí quản lý thuần) | 25,6 | ~ 86,6 | ~ 18,2 | 40,8 *(PROPOSAL)* |
+| L4 · Lãnh đạo khu vực (45 ĐL, phí quản lý thuần) | 136,3 | ~ 186,6 | 105,1 | 106,0 *(PROPOSAL)* |
 
-*«≥» = phần đã mô phỏng khi giả định đủ điều kiện hưởng (chưa gồm khoản thăng cấp/phát triển quản lý); L4 Chubb gồm phí trên phí tái tục (RYC) theo giả định và phụ thuộc phạm vi nhánh của RD chưa xác lập (tài liệu 07, mục 0). Không phải mức bảo đảm. Không xếp hạng.*
+*«~» = phần đã mô phỏng khi giả định đủ điều kiện hưởng (chưa gồm khoản thăng cấp/phát triển quản lý); L4 Chubb gồm phí trên phí tái tục (RYC) theo giả định và phụ thuộc phạm vi nhánh của RD chưa xác lập (tài liệu 07, mục 0). Không phải mức bảo đảm. Không xếp hạng.*
 
 ## 2. Góc nhìn người bán
 
@@ -22,7 +22,7 @@ Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng nă
 | Điều kiện đạt thưởng | FYC quý ≥16tr mới có thưởng quý; hệ số FY [AIAVAD 2604-069 : 3-6] | FYC 3 tháng ≥5tr; mỗi tháng tính lại [CHH0DCEB260007V : 4] | FYC 3 tháng ≥5tr (≤6 tháng đầu) / ≥10tr; mỗi tháng ≥1 HĐ thực cấp [0046M01_2026 : 4] |
 | Dòng tiền | Thưởng quý/năm trả sau kỳ → tiền đến chậm hơn thưởng tháng [AIAVAD 2604-069 : 12] | Trả sớm nhất (tháng) [CHH0DCEB260007V : 4-6] | Thưởng tháng; M-Star năm, thưởng dài hạn trả năm sau [0046M01_2026 : 7-8] |
 | Lộ trình | SA → UM/SUM/DM/SDM → PAF+ [AIAVAD 2604-069 : 2], [AIAVAD 2601-034 : 2, 8-11], [AIAVAD 2601-035 : 2-12] | AR → AL (UM/SM/DM) → RD [CHH0DCEB260007V : 7-8], [CHH0DCEB260008V : 4-10], [CHH0DCEB260003V : 1-15] | Đại Lý → UM+ → PSM+ / HKD [0046M01_2026 : 1-11], [0047M01_2026 : 1-8], [0048M01_2026 : 1, 5-6] |
-| Rủi ro mất tiền | 2027: FY dưới 70% về 0 [AIAVAD 2604-069 : 3]; thu hồi khi HĐ hủy trong 6 tháng [AIAVAD 2604-069 : 13] | Thu hồi thưởng khi HĐ trong kỳ bị hủy [CHH0DCEB260007V : 5-6] | Thu hồi 100% hoa hồng khi HĐ mất hiệu lực/bị hủy mà chưa đóng phí kỳ tháng thứ 6 hoặc kỳ quý thứ 2 (theo kỳ đóng phí) [0046M01_2026 : 10] |
+| Rủi ro mất tiền | 2027: FY dưới 70% về 0 [AIAVAD 2604-069 : 3]; thu hồi khi HĐ hủy trong 6 tháng [AIAVAD 2604-069 : 13] | Thu hồi thưởng khi HĐ trong kỳ bị hủy [CHH0DCEB260007V : 5-6] | Thu hồi 100% hoa hồng khi HĐ mất hiệu lực/bị hủy mà chưa đóng phí kỳ tháng thứ 6, kỳ quý thứ 2 hoặc kỳ nửa năm thứ 2 (theo kỳ đóng phí) [0046M01_2026 : 10] |
 
 ## 3. Góc nhìn doanh nghiệp (khu vực 45 đại lý, 1,2 tỷ FYP/tháng, K2 85%)
 
