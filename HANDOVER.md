@@ -4,6 +4,8 @@
 
 ## Trạng thái hiện hành
 
+**2026-11-29 — C18 (DEC-36, đã duyệt): bản nộp ứng viên.** Ba mục tiêu chuẩn hóa từ một nguồn (`vi.json` obj_sales / obj_quality / obj_roi): Tăng trưởng doanh số · Nâng cao chất lượng kinh doanh · Hiệu quả đầu tư (ROI); Hero mới; khung 3 mục tiêu (đòn bẩy → mô phỏng → đo thật → kết quả thật; ROI tách Cost/FYP · Actual ROI chưa xác định · kế hoạch đo). Trang cuộn liền 5 phần (Trả lời · Các hãng & bài học · Đề xuất · ROI hôm nay · Đo ROI thật) + Tra cứu (6 trang mô hình đời trước gắn nhãn Lưu trữ). Học từ đối thủ, góc nhìn người bán/doanh nghiệp, bẫy hành vi, khuyến nghị theo bối cảnh, 3 hướng chính sách dời về mạch chính (trích nguyên văn Package A). Chống lệch: `tests/test_objective_alignment.py`. Kiểm: 228 test, quét public PASS, probe C18 4/4 (ngoài repo). Chưa push/deploy; chờ kiểm toán độc lập Codex.
+
 **2026-11-29 — Sự cố chuyển nơi phục vụ (C18 RCA):** chép riêng file HTML sang nơi khác làm gãy 2 link PDF Manulife (link tương đối DEC-22). Từ nay chuyển/chép trang phải qua `scripts/deploy_static.py` (chép kèm tài sản, kiểm 0 link gãy, `--verify-base` gọi thật mọi link) — có test tái lập `tests/test_deploy_static.py`. Gốc rễ kiến trúc còn mở: 2 PDF chưa lên R2 (thiếu `CF_W24_TOKEN` trên máy này).
 
 **2026-11-29 — C17 (DEC-34): sửa 5 điểm sau review designer + UI/UX** — một tên cho mỗi phần; 6 thẻ ngay sau đề bài (điện thoại: thẻ đầu ở ~1.370px, trước ~4.500px); Thí điểm trích Package A 06; Cơ chế & chi phí theo nhân quả, bỏ bảng điểm trùng ở phần Đề xuất; vùng chạm ≥ 44px, thanh ✕ một dòng. “chị Nhi” → “khách hàng” trên sản phẩm giao. Bộ kiểm `qa-claude/c17/probe_c17.py` + hồi quy C16 đạt 4/4 tổ hợp; 60/60; 211 test. Public Demo vẫn còn tên khách (chưa dựng lại, chờ TJ). Chưa có kiểm toán độc lập; chưa bàn giao khách.

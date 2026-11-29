@@ -384,7 +384,7 @@ def doc_options(d):
          "3. **Trưởng thành:** nghiêng *Quality First* khi đã có dữ liệu persistency; kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi.", "",
          "Chính sách Đề xuất 2026 **không phải phương án thắng mặc định**: trong mô phỏng, động lực bán thêm thấp hơn 3 hãng đã mô hình hóa và tổng chi thu nhập kênh/FYP cao hơn AIA và Manulife ở kịch bản High, "
          "đổi lại chi trả co mạnh khi K2 xấu (−" + vn(d["payout_drop"]["Hybrid"]) + "% khi K2 85%→65%, độ nhạy chi phí mô phỏng — chưa phải bằng chứng chất lượng kinh doanh).", "",
-         "## Đánh đổi Doanh số · Chất lượng · Chi phí (Đề xuất 2026, K2 85%)", "",
+         "## Đánh đổi giữa Tăng trưởng doanh số · Chất lượng kinh doanh · Hiệu quả đầu tư (ROI) — phần chi phí mô phỏng (Đề xuất 2026, K2 85%)", "",
          "| Kịch bản | Tổng chi / FYP | Tỷ trọng cố định | Trả trong năm đầu | Rổ Điều 52 |", "|---|---:|---:|---:|---:|"]
     for k in ("HIGH", "BASE", "CONS"):
         h = sc[k]["schemes"]["Hybrid"]

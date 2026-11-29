@@ -45,7 +45,7 @@
   function closeView() {
     setMenu(false);
     const hs = history.state || {};
-    if (hs.from === "exec" || hs.ret) { history.back(); return; }   // vào từ trang đầu / từ liên kết chéo → Back trả đúng vị trí cũ
+    if (hs.from && MAIN.includes(hs.from)) { history.back(); return; }   // C18: vào Tra cứu từ trang chính → Back trả đúng vị trí cũ
     go("exec"); setTimeout(scrollToCards, 60);
   }
   $("rvX").onclick = closeView;
@@ -127,9 +127,10 @@
 
   /* ---------- Phụ lục: mục lục thẻ + thanh chọn phụ ---------- */
   const appxName = n => n.replace(/^Phụ lục:\s*/, "");
+  const LEGACY = new Set(["overview", "package", "money", "rubric", "method", "tune"]);   // C18: mô hình đời trước — lưu trữ, không phải khuyến nghị hiện hành
   function renderAppx() {
     $("p-appx").innerHTML = `<span class="reye">${esc(T("appx_eye"))}</span><h2>${esc(T("appx_title"))}</h2><p class="lede">${esc(T("appx_lede"))}</p>
-      <div class="rgrid">${APPX.map(t => `<button type="button" data-appx="${t[0]}"><b>${esc(appxName(t[1]))}</b>${(C.text || {})["appx_d_" + t[0]] != null ? `<span>${esc(T("appx_d_" + t[0]))}</span>` : ""}<i>Mở →</i></button>`).join("")}
+      <div class="rgrid">${APPX.slice().sort((a, b) => LEGACY.has(a[0]) - LEGACY.has(b[0])).map(t => `<button type="button" data-appx="${t[0]}"${LEGACY.has(t[0]) ? ' class="legacy"' : ""}><b>${esc(appxName(t[1]))}</b>${(C.text || {})["appx_d_" + t[0]] != null ? `<span>${esc(T("appx_d_" + t[0]))}</span>` : ""}${LEGACY.has(t[0]) ? `<span class="rlegacy">${esc(T("legacy_badge"))}</span>` : ""}<i>Mở →</i></button>`).join("")}
       <button type="button" data-guide="1"><b>${esc(T("appx_guide"))}</b><span>${esc(T("appx_d_guide"))}</span><i>Mở →</i></button></div>`;
     sub.innerHTML = `<button type="button" data-back="1">${esc(T("nav_report"))}</button><button type="button" data-appx="appx">${esc(T("appx_index"))}</button>` +
       APPX.map(t => `<button type="button" data-appx="${t[0]}">${esc(appxName(t[1]))}</button>`).join("");
@@ -161,13 +162,11 @@
     if (!appx) {
       document.querySelectorAll("section.panel").forEach(sec => sec.classList.toggle("on", MAINP.includes(sec.id)));
       $("hero").hidden = true; $("planCtl").hidden = true;
-      const view = id !== "exec";
-      document.body.classList.toggle("rview", view);
-      document.querySelectorAll(".rblock").forEach(b => { b.hidden = view ? b.dataset.sec !== id : b.dataset.sec !== "exec"; });
-      if (view) setBar(id);
+      document.body.classList.remove("rview");   // C18: trang cuộn liền — không còn màn hình riêng cho từng phần
+      document.querySelectorAll(".rblock").forEach(b => { b.hidden = false; });
       markNav(id);
-      if (shown !== id) { shown = shownMain = id; appxWas = false; navSmooth = false;
-        setTimeout(() => { Object.values(FOLD_PANELS).forEach(post); if (!NAV.restoring) window.scrollTo({top: 0, behavior: "instant"}); }, 0); }
+      if (shown !== id) { const wasAppx = appxWas; shown = shownMain = id; appxWas = false; navSmooth = false;
+        setTimeout(() => { Object.values(FOLD_PANELS).forEach(post); if (!NAV.restoring && !wasAppx) scrollToSec(id); }, 0); }
       return;
     }
     appxWas = true; markNav(null); document.body.classList.remove("rview"); setBar("appx");
@@ -190,6 +189,9 @@
   /* Điều hướng Báo cáo dùng chung cơ chế lịch sử của template (navGo / NAV) */
   function go(id, extra) {
     setMenu(false);
+    if (MAIN.includes(id) && !document.body.classList.contains("appx")) {   // C18: cuộn tới phần, không ghi lịch sử (Safari ổn định)
+      state.tab = id; shownMain = shown = id; markNav(id); scrollToSec(id); return;
+    }
     shown = null; navSmooth = true;
     navGo(id, "#" + (id === "appx" ? "phu-luc" : id), Object.assign({from: state.tab}, extra || {}));
   }
@@ -243,9 +245,46 @@
     if (h && /^\d+\s·\s/.test(h.textContent)) h.textContent = h.textContent.replace(/^\d+\s·\s/, "");
     reshape(pid); openMain($(pid));
   }
+  /* C18: dời khối có sẵn về đúng phần (renderer vẽ lại → làm rỗng chỗ chứa rồi dời lại, không nhân bản) */
+  const grabH3 = (P, re) => { const h = [...P.querySelectorAll(":scope > h3")].find(x => re.test(x.textContent.trim())); if (!h) return [];
+    const g = [h]; let n = h.nextElementSibling; while (n && !/^H[23]$/.test(n.tagName)) { g.push(n); n = n.nextElementSibling; } return g; };
+  function holder(id, sec, where) {
+    let b = $(id); if (b) return b;
+    const blk = $("sec-" + sec); if (!blk) return null;
+    b = document.createElement("div"); b.id = id; b.className = "rmove";
+    const panel = blk.querySelector("section.panel");
+    if (where === "before" && panel) panel.before(b); else blk.append(b);
+    return b;
+  }
+  function moveInto(id, sec, nodes, where) { const b = holder(id, sec, where); if (!b || !nodes.length) return; b.replaceChildren(...nodes); }
+  const pkg = f => ((DATA.client || {}).docs || {})[f] || "";
+  const mdPart = (md, re) => { const p = md.split(/\r?\n(?=## )/).find(x => re.test(x.split(/\r?\n/)[0])); return p ? p.replace(/^## .*\r?\n/, "") : ""; };
+  const srcBox = (title, src, html) => html ? `<h3>${esc(title)}</h3><p class="small muted rsrc">${esc(src)}</p>${html}` : "";
+  function staticMoves() {   // nội dung trích nguyên văn Package A — dựng 1 lần
+    if ($("mv-learn")) return;
+    const learn = holder("mv-learn", "t1");
+    if (learn) learn.innerHTML = srcBox(T("learn_title"), T("learn_src"), mdLite(mdPart(pkg("02_Competitor_Comparison.md"), /^## 4\./)));
+    const ctx = holder("mv-context", "t3", "before");
+    if (ctx) {
+      const a04 = pkg("04_Strategic_Options_and_Recommendation.md"), opts = a04.split(/\r?\n(?=## Đánh đổi)/)[0].split(/\r?\n/).slice(1).join("\n");
+      ctx.innerHTML = srcBox(T("context_title"), T("context_src"), mdLite(mdPart(pkg("01_Executive_Summary.md"), /^## 5\./))) +
+        srcBox(T("options_title"), T("options_src"), mdLite(opts.replace(/^>.*$/m, "")));
+    }
+    const roi = holder("mv-roi", "t2", "before");
+    if (roi) roi.innerHTML = `<div class="robj-roi">${["model", "status", "pilot"].map(c => `<div><b>${esc(T("obj_col_" + c))}</b><p>${esc(T("obj_roi_" + c))}</p></div>`).join("")}</div>`;
+  }
   /* C17: chỉ dời / thay khối hiển thị trong bản Báo cáo; renderer, dữ liệu và bản Strategy Lab giữ nguyên. Không tìm thấy khối → không làm gì. */
   function reshape(pid) {
     const P = $(pid); if (!P) return;
+    staticMoves();
+    if (pid === "p-lens") {   // C18: góc nhìn người bán → phần Các hãng; góc nhìn doanh nghiệp → phần ROI hôm nay
+      moveInto("mv-lens-seller", "t1", [...grabH3(P, /^A ·/), ...grabH3(P, /^B ·/)]);
+      moveInto("mv-lens-biz", "t2", grabH3(P, /^C ·/));
+    }
+    if (pid === "p-t2") {
+      const traps = grabH3(P, /^Bẫy hành vi/);
+      if (traps.length) moveInto("mv-traps", "t1", traps);   // bẫy hành vi = bài học từ cơ chế của các hãng
+    }
     if (pid === "p-t2") {
       const hs = [...P.querySelectorAll(":scope > h3")], note = P.querySelector(":scope > p.note");
       const trap = hs.find(x => /^Bẫy hành vi/.test(x.textContent.trim()));
@@ -280,6 +319,14 @@
   function chapters() {
     const st = document.querySelector("#p-exec .dstory"), xl = document.querySelector("#p-exec .xlay");
     if (st && xl && xl.nextElementSibling !== st) xl.after(st);   // C17: thẻ lên trước bộ chọn (renderExec vẽ lại mỗi lần đổi lựa chọn)
+    if (st && !document.querySelector("#p-exec .rshort")) {
+      const a01 = pkg("01_Executive_Summary.md"), m = a01.match(/\*\*Trả lời ngắn:\*\*\s*([^\n]*)/);
+      const txt = m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : "";
+      const objs = ["sales", "quality", "roi"], cols = ["lever", "model", "pilot", "status"];
+      st.insertAdjacentHTML("beforebegin", (txt ? `<div class="card rshort"><div class="rsh"><b>${esc(T("short_title"))}</b><span>${esc(T("short_src"))}</span></div>${mdLite(txt)}</div>` : "") +
+        `<div class="card robj"><h3>${esc(T("obj_title"))}</h3><div class="tbl-wrap"><table><thead><tr><th></th>${cols.map(c => `<th>${esc(T("obj_col_" + c))}</th>`).join("")}</tr></thead><tbody>` +
+        objs.map(o => `<tr><th scope="row">${esc(T("obj_" + o))}</th>${cols.map(c => `<td>${esc(T("obj_" + o + "_" + c))}</td>`).join("")}</tr>`).join("") + `</tbody></table></div></div>`);
+    }
     if (!st || st.querySelector(".rchaps")) return;
     const lb = st.querySelector(".lb"); if (lb) { lb.textContent = T("story_title"); lb.insertAdjacentHTML("afterend", `<p class="rcsub">${esc(T("story_sub"))}</p>`); }
     const box = document.createElement("div"); box.className = "rchaps";
@@ -300,7 +347,7 @@
   function decorateExec() {
     chapters(); openMain($("p-exec"));
     const eye = document.querySelector("#p-exec .xeye"); if (eye) eye.textContent = T("hero_badge");
-    const h = document.querySelector("#p-exec h2.xh"), key = "tăng doanh số, giữ chất lượng";
+    const h = document.querySelector("#p-exec h2.xh"), key = T("hero_em");
     if (h && !h.querySelector("em") && h.textContent.includes(key)) h.innerHTML = esc(h.textContent).replace(key, "<em>" + key + "</em>");
   }
   const origExec = renderExec;

@@ -6,9 +6,9 @@
 
 **② Mục tiêu kinh doanh** *(diễn giải của nhóm tư vấn)*:
 
-1. Tăng doanh số (FYP, số đại lý hoạt động)
-2. Nâng chất lượng kinh doanh (duy trì hợp đồng, hành vi bán)
-3. Hiệu quả chi phí — lợi nhuận tăng thêm so với chi phí thu nhập kênh (ROI thật, cần dữ liệu thí điểm)
+1. Tăng trưởng doanh số — FYP, số đại lý hoạt động
+2. Nâng cao chất lượng kinh doanh — duy trì hợp đồng, hành vi bán đúng nhu cầu
+3. Hiệu quả đầu tư (ROI) — lợi nhuận tăng thêm so với chi phí thu nhập kênh; Actual ROI chưa xác định, cần dữ liệu thí điểm
 
 **③ Cách chúng tôi làm** *(đề xuất của nhóm tư vấn)*:
 

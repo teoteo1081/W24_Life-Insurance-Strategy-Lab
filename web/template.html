@@ -1479,7 +1479,7 @@ function renderExec() {
   const keepScroll = (document.querySelector("#p-exec .dctl") || {}).scrollLeft || 0;   // C8-03
   $("p-exec").innerHTML = `
   <div class="xeye">BƯỚC 1 · BÁO CÁO CHIẾN LƯỢC THU NHẬP ĐẠI LÝ</div>
-  <h2 class="xh">Trả thu nhập đại lý thế nào để tăng doanh số, giữ chất lượng và kiểm soát chi phí?</h2>
+  <h2 class="xh">${esc(ctext("hero_q"))}</h2>
   <p class="lede">Chọn bối cảnh doanh nghiệp để xem khuyến nghị và điều kiện. So sánh 3 hãng (AIA Alpha, Chubb Life, Manulife) và Chính sách Đề xuất 2026 là <b>mô phỏng</b>, <b>không xếp hạng</b> vì phạm vi so sánh chưa tương đương; chưa được kiểm chứng trên thị trường.</p>
   <div class="xlay">
     <div class="orig"><div class="lt">${esc(ctext("layer1_title"))} <span>${esc(ctext("layer1_sub"))}</span></div><blockquote>“${esc(DE_BAI)}”</blockquote></div>
@@ -1842,7 +1842,7 @@ function guideHtml() {
   return `
   <h3>1 · Đề bài & mục tiêu</h3>
   <p>“${esc(DE_BAI)}”</p>
-  <p>Bài so sánh chính sách thu nhập đại lý 2026 của <b>AIA (kênh Alpha), Chubb Life và Manulife</b> trên ${nPdf} văn bản gốc, rồi đề xuất <b>Chính sách Đề xuất 2026</b> cho thị trường Việt Nam: tăng doanh số, giữ chất lượng hợp đồng, kiểm soát chi phí.</p>
+  <p>Bài so sánh chính sách thu nhập đại lý 2026 của <b>AIA (kênh Alpha), Chubb Life và Manulife</b> trên ${nPdf} văn bản gốc, rồi đề xuất <b>Chính sách Đề xuất 2026</b> cho thị trường Việt Nam: ${esc(ctext("obj_sales").toLowerCase())}, ${esc(ctext("obj_quality").toLowerCase())} và ${esc(ctext("obj_roi").replace(/^H/, "h"))}.</p>
   <h3>2 · Kết luận chốt (3 dòng)</h3>
   <div class="tldr"><ol>
     <li><b>Các hãng (mô phỏng, không xếp hạng — phạm vi khoản chi giữa các hãng chưa tương đương):</b> tổng chi / FYP Chubb Life ${pct(c("Chubb"))}, phần lớn trả ngay; AIA Alpha ${pct(c("AIA"))}, lên quản lý nhóm thu ít hơn tự bán${hasM ? `; Manulife ${pct(c("Manulife"))} (cận dưới, chưa gồm các khoản chưa mô hình hóa), quản lý cấp đầu thu thấp` : ""}.</li>

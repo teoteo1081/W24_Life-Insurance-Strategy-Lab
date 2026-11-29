@@ -23,7 +23,7 @@ Không xây 3 engine riêng. *Balanced Hybrid* = Chính sách Đề xuất 2026 
 
 Chính sách Đề xuất 2026 **không phải phương án thắng mặc định**: trong mô phỏng, động lực bán thêm thấp hơn 3 hãng đã mô hình hóa và tổng chi thu nhập kênh/FYP cao hơn AIA và Manulife ở kịch bản High, đổi lại chi trả co mạnh khi K2 xấu (−27,9% khi K2 85%→65%, độ nhạy chi phí mô phỏng — chưa phải bằng chứng chất lượng kinh doanh).
 
-## Đánh đổi Doanh số · Chất lượng · Chi phí (Đề xuất 2026, K2 85%)
+## Đánh đổi giữa Tăng trưởng doanh số · Chất lượng kinh doanh · Hiệu quả đầu tư (ROI) — phần chi phí mô phỏng (Đề xuất 2026, K2 85%)
 
 | Kịch bản | Tổng chi / FYP | Tỷ trọng cố định | Trả trong năm đầu | Rổ Điều 52 |
 |---|---:|---:|---:|---:|

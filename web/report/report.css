@@ -157,3 +157,26 @@ body.report .pdfpane{position:fixed!important;top:var(--rtop-h)!important;right:
 body.report .pdfpane[hidden]{display:none!important}
 body.report footer#foot{margin-top:56px;border-top:1px solid var(--line)}
 @media print{.rtop,.rdrawer,.rsub{display:none!important}}
+/* C18: trang cuộn liền — trả lời trước, khung 3 mục tiêu, khối dời về đúng phần */
+body.report .rblock .rhead .reye{display:inline-flex}
+body.report .rblock:not(#sec-exec){border-top:2px solid var(--line);margin-top:40px}
+body.report .rshort{margin:18px 0 0;border-left:4px solid var(--accent)}
+body.report .rshort .rsh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}
+body.report .rshort .rsh b{color:var(--accent);letter-spacing:.05em;text-transform:uppercase;font-size:13px}
+body.report .rshort .rsh span{color:var(--muted);font-size:12.5px}
+body.report .rshort p{font-size:15.5px!important;line-height:1.6}
+body.report .robj{margin-top:14px}
+body.report .robj h3{margin:0 0 8px;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+body.report .robj th[scope=row]{color:var(--accent);min-width:9em}
+body.report .robj td{font-size:14px;vertical-align:top;min-width:12em}
+body.report .robj-roi{display:grid;gap:10px;margin:14px 0}
+@media (min-width:900px){body.report .robj-roi{grid-template-columns:repeat(3,1fr)}}
+body.report .robj-roi>div{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:12px 14px}
+body.report .robj-roi b{color:var(--accent);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+body.report .robj-roi p{margin:6px 0 0;font-size:14.5px}
+body.report .rmove{margin-top:18px}
+body.report .rsrc{margin:-4px 0 8px}
+.rgrid .rlegacy{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--muted);border:1px dashed var(--line)}
+.rgrid button.legacy{border-style:dashed;opacity:.9}
+/* C18: mỗi phần đã có câu hỏi làm tiêu đề — ẩn tiêu đề cũ của renderer (tránh 2 tên cho 1 phần) */
+body.report .rblock:not(#sec-exec) section.panel>h2:first-child{display:none}
