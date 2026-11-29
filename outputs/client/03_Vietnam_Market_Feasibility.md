@@ -2,7 +2,7 @@
 
 > **Package A — tài liệu trả bài.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng (`MODEL_OUTPUT`) hoặc đề xuất (`PROPOSAL`), **chưa được kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.
 
-Nguồn thị trường: Market Discovery Report (2026-11-28) — số IAV/MOF/NSO đều gắn nhãn nguồn. Mốc tham khảo «≤ ~15tr FYP/đại lý hoạt động/tháng» là **phép chia thô** từ số IAV (doanh thu kênh đại lý ÷ «hơn 60.000 đại lý đang hoạt động», không định nghĩa), `SOURCE CLAIM` + `CONFLICTING EVIDENCE` — **không phải benchmark**. Tỷ lệ hoạt động thị trường = `UNKNOWN`.
+Nguồn thị trường: Market Discovery Report (2026-11-28) — số IAV/MOF/NSO đều gắn nhãn nguồn. Mốc tham khảo «~15tr FYP/đại lý hoạt động/tháng» (IAV 9T/2026) là **phép chia thô** từ số IAV (doanh thu kênh đại lý ÷ «hơn 60.000 đại lý đang hoạt động», không định nghĩa), `SOURCE CLAIM` + `CONFLICTING EVIDENCE` — **không phải benchmark**. Tỷ lệ hoạt động thị trường = `UNKNOWN`.
 
 ## 1. Ba kịch bản (`SYNTHETIC ASSUMPTION`, 45 đại lý)
 
@@ -26,7 +26,7 @@ Quy tắc: thay bằng dữ liệu doanh nghiệp đích khi có; kết luận c
 | Khả năng chi trả của khách hàng | Phí bình quân HĐ mới ~13,9tr (mọi kênh, 9T/2026); tử kỳ chiếm 50% số HĐ mới — HĐ nhỏ làm khó đạt quota FYP; ≥2 HĐ/tháng không giãn theo vùng (hướng tác động `UNKNOWN`) | Thứ cấp, suy ra |
 | Vùng miền | Hệ số vùng neo lương tối thiểu (100/89/78/70%); 2027 tỷ lệ gần như giữ nguyên nhưng danh mục địa bàn đổi (NĐ 399/2026, `SOURCE CLAIM`); vùng miền núi có thể cần bậc thấp hơn | Thứ cấp |
 | Chất lượng | Persistency thị trường không có số công khai; ngưỡng K2 80% của Đề xuất cao hơn ngưỡng nhận đủ danh nghĩa của 3 hãng (khác định nghĩa) | `UNKNOWN` |
-| Bền vững tài chính | Đề xuất: tổng chi 68,5% (High) / 62,1% (Base) / 55,0% (Conservative); tỷ trọng cố định 10,5% / 11,7% / 5,7%. VNB `UNKNOWN` | Mô phỏng |
+| Bền vững tài chính | Đề xuất: tổng chi 68,5% (High) / 62,1% (Base) / 55,0% (Conservative); tỷ trọng định mức có điều kiện 10,5% / 11,7% / 5,7%. VNB `UNKNOWN` | Mô phỏng |
 
 ## 2a. Thu nhập lãnh đạo khu vực theo kịch bản (triệu đồng/tháng, phí quản lý thuần, earned)
 

@@ -8,8 +8,8 @@
 
 | Phương án | (1) Tổng chi / FYP — K2 85% | (1b) Khi năng suất −50% | (2) Chi phí / phí còn duy trì — K2 85% | (2) K2 65% | Chi trả giảm khi K2 sập | (3) Tiền mặt năm 1 | (3) Trả các năm sau | Phần cố định | Biểu phí nguồn | Nhãn |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| AIA Alpha | 58,4% | 54,3% | 68,7% | 78,4% | 12,7% | 95,1% | 4,9% | 3,4% | [AIAVAD 2601-034 : 3-6], [AIAVAD 2601-035 : 2-5], [AIAVAD 2604-069 : 3-7] | `MODEL_OUTPUT` |
-| Chubb Life | 88,1% | 73,4% | 103,6% | 106,7% | 21,3% | 97,3% | 2,7% | 4,3% | [CHH0DCEB260007V : 4-7], [CHH0DCEB260008V : 5-10], [CHH0DCEB260003V : 5-10] | `MODEL_OUTPUT` |
+| AIA Alpha | 58,4% | 54,3% | 68,7% | 78,4% | 12,7% | 89,7% | 10,3% | 3,4% | [AIAVAD 2601-034 : 3-6], [AIAVAD 2601-035 : 2-5], [AIAVAD 2604-069 : 3-7] | `MODEL_OUTPUT` |
+| Chubb Life | 88,1% | 73,4% | 103,6% | 106,7% | 21,3% | 96,4% | 3,6% | 4,3% | [CHH0DCEB260007V : 4-7], [CHH0DCEB260008V : 5-10], [CHH0DCEB260003V : 5-10] | `MODEL_OUTPUT` |
 | Manulife | 50,8% | 45,8% | 59,8% | 73,0% | 6,7% | 95,8% | 4,2% | 7,5% | [0046M01_2026 : 1-8], [0047M01_2026 : 1-3], [0048M01_2026 : 1-5] | `MODEL_OUTPUT` |
 | **Chính sách Đề xuất 2026** | 61,1% | 57,4% | 71,9% | 67,8% | 27,9% | 87,3% | 12,7% | 7,7% | PROPOSAL (hybrid_scheme.py) | `PROPOSAL` |
 

@@ -294,7 +294,7 @@ def doc_competitor(d):
           "| Khi năng suất −50% (bán đều) | " + " | ".join(pct(S_[s]["prod_half"]) for s in SCHEMES) + " |",
           "| Chi phí / phí còn duy trì khi K2 65% | " + " | ".join(pct(S_[s]["k2_65_per_persisted"]) for s in SCHEMES) + " |",
           "| Hoa hồng 40% (nghiêng bảo vệ thuần) | " + " | ".join(pct(S_[s]["fyc40"]) for s in SCHEMES) + " |",
-          "| Tỷ trọng cố định | " + " | ".join(pct(H_[s]["fixed_share"]) for s in SCHEMES) + " |",
+          "| Tỷ trọng định mức có điều kiện | " + " | ".join(pct(H_[s]["fixed_share"]) for s in SCHEMES) + " |",
           "| Rổ Điều 52 (thưởng+hỗ trợ ĐL / FYP, mô phỏng, `CONDITIONAL`) | " + " | ".join(pct(H_[s]["art52_pct"]) for s in SCHEMES) + " |", "",
           "Đọc: chi phí thấp chưa chắc tốt (có thể đi kèm doanh số thấp hoặc đóng góp âm); chi phí cao chưa chắc xấu. Chỉ so được khi có VNB và BAU.", "",
           "## 4. ADOPT / ADAPT / AVOID / NEED VALIDATION (theo cơ chế, không theo hãng)", "",
@@ -303,7 +303,7 @@ def doc_competitor(d):
           "| Thu hồi thưởng/hoa hồng khi hợp đồng hủy | [AIAVAD 2604-069 : 13], [CHH0DCEB260007V : 5-6], [0046M01_2026 : 9-10] | ADOPT | Chặn trả tiền cho hợp đồng không đứng vững; cả 3 hãng đều có | Tỷ lệ thu hồi thực tế |",
           "| Trả chậm nhiều năm gắn K2 cho quản lý/lãnh đạo | [AIAVAD 2601-034 : 3-6], [0048M01_2026 : 4-5] | ADAPT | Giữ người và giảm áp lực tiền mặt; nhưng làm thiếu tiền mặt cho người nhận | Phản ứng của quản lý; giá trị hiện tại |",
           "| Phí cơ bản lãnh đạo × % đạt chỉ tiêu, có sàn/trần | [0048M01_2026 : 1] | ADOPT | Phần cố định co theo kết quả | — |",
-          "| Phí cố định lãnh đạo cao theo cấp | [AIAVAD 2601-035 : 3-4] | AVOID cho công ty mới / NEED VALIDATION | Định phí lớn khi năng suất thấp | Ngân sách và runway của DN đích |",
+          "| Phí cơ bản lãnh đạo cao theo cấp (có điều kiện % đạt và chuyên cần) | [AIAVAD 2601-035 : 3-4] | AVOID cho công ty mới / NEED VALIDATION | Định phí lớn khi năng suất thấp | Ngân sách và runway của DN đích |",
           "| Cổng gián tiếp: nhóm trực tiếp phải đạt FYC tối thiểu | [CHH0DCEB260008V : 7-8] | ADOPT | Quản lý phải dẫn dắt đội trực tiếp | — |",
           "| Thưởng tăng trưởng quý của RD: so với quý liền trước khi thâm niên ≤ 12 tháng, so với cùng quý năm trước khi > 12 tháng | [CHH0DCEB260003V : 8-9, 13] | ADAPT | Kỳ so ngắn dễ dồn/nén số giữa các quý (`HYPOTHESIS`); kỳ so cùng quý năm trước giảm mùa vụ | Kiểm theo mùa vụ trong thí điểm |",
           "| Thưởng tháng tỷ lệ cao trả ngay | [CHH0DCEB260007V : 4-6] | NEED VALIDATION | Động lực mạnh nhưng trả trước khi biết hợp đồng có duy trì; tổng chi phụ thuộc K2 giả định (chất lượng thật chưa đo) | Uplift doanh số thật so với chi phí |",
@@ -317,7 +317,7 @@ def doc_feasibility(d):
     sc = d["scenarios"]; na = d["new_agent"]
     L = ["# 03 — Tính khả thi tại thị trường Việt Nam", "", COVER, "",
          "Nguồn thị trường: Market Discovery Report (2026-11-28) — số IAV/MOF/NSO đều gắn nhãn nguồn. "
-         f"Mốc tham khảo «≤ ~{vn(REFERENCE_CEILING, 0)}tr FYP/đại lý hoạt động/tháng» là **phép chia thô** từ số IAV (doanh thu kênh đại lý ÷ «hơn 60.000 đại lý đang hoạt động», không định nghĩa), "
+         f"Mốc tham khảo «~{vn(REFERENCE_CEILING, 0)}tr FYP/đại lý hoạt động/tháng» (IAV 9T/2026) là **phép chia thô** từ số IAV (doanh thu kênh đại lý ÷ «hơn 60.000 đại lý đang hoạt động», không định nghĩa), "
          "`SOURCE CLAIM` + `CONFLICTING EVIDENCE` — **không phải benchmark**. Tỷ lệ hoạt động thị trường = `UNKNOWN`.", "",
          "## 1. Ba kịch bản (`SYNTHETIC ASSUMPTION`, 45 đại lý)", "",
          "| Kịch bản | FYP khu vực/tháng | Đại lý hoạt động | FYP / ĐL hoạt động | Phân bổ (số ĐL × FYP tr/tháng) |", "|---|---:|---:|---:|---|"]
@@ -339,7 +339,7 @@ def doc_feasibility(d):
           "| Vùng miền | Hệ số vùng neo lương tối thiểu (100/89/78/70%); 2027 tỷ lệ gần như giữ nguyên nhưng danh mục địa bàn đổi (NĐ 399/2026, `SOURCE CLAIM`); vùng miền núi có thể cần bậc thấp hơn | Thứ cấp |",
           "| Chất lượng | Persistency thị trường không có số công khai; ngưỡng K2 80% của Đề xuất cao hơn ngưỡng nhận đủ danh nghĩa của 3 hãng (khác định nghĩa) | `UNKNOWN` |",
           f"| Bền vững tài chính | Đề xuất: tổng chi {pct(hy['HIGH']['cost_pct'])} (High) / {pct(hy['BASE']['cost_pct'])} (Base) / {pct(hy['CONS']['cost_pct'])} (Conservative); "
-          f"tỷ trọng cố định {pct(hy['HIGH']['fixed_share'])} / {pct(hy['BASE']['fixed_share'])} / {pct(hy['CONS']['fixed_share'])}. VNB `UNKNOWN` | Mô phỏng |", "",
+          f"tỷ trọng định mức có điều kiện {pct(hy['HIGH']['fixed_share'])} / {pct(hy['BASE']['fixed_share'])} / {pct(hy['CONS']['fixed_share'])}. VNB `UNKNOWN` | Mô phỏng |", "",
           "## 2a. Thu nhập lãnh đạo khu vực theo kịch bản (triệu đồng/tháng, phí quản lý thuần, earned)", "",
           "| Phương án | High | Base | Conservative |", "|---|---:|---:|---:|"]
     for s in SCHEMES:
@@ -386,7 +386,7 @@ def doc_options(d):
          "Chính sách Đề xuất 2026 **không phải phương án thắng mặc định**: trong mô phỏng, động lực bán thêm thấp hơn 3 hãng đã mô hình hóa và tổng chi thu nhập kênh/FYP cao hơn AIA và Manulife ở kịch bản High, "
          "đổi lại chi trả co mạnh khi K2 xấu (−" + vn(d["payout_drop"]["Hybrid"]) + "% khi K2 85%→65%, độ nhạy chi phí mô phỏng — chưa phải bằng chứng chất lượng kinh doanh).", "",
          "## Đánh đổi giữa Tăng trưởng doanh số · Chất lượng kinh doanh · Hiệu quả đầu tư (ROI) — phần chi phí mô phỏng (Đề xuất 2026, K2 85%)", "",
-         "| Kịch bản | Tổng chi / FYP | Tỷ trọng cố định | Trả trong năm đầu | Rổ Điều 52 |", "|---|---:|---:|---:|---:|"]
+         "| Kịch bản | Tổng chi / FYP | Tỷ trọng định mức có điều kiện | Trả trong năm đầu | Rổ Điều 52 |", "|---|---:|---:|---:|---:|"]
     for k in ("HIGH", "BASE", "CONS"):
         h = sc[k]["schemes"]["Hybrid"]
         L.append(f"| {sc[k]['name']} | {pct(h['cost_pct'])} | {pct(h['fixed_share'])} | {pct(h['cash_share'])} | {pct(h['art52_pct'])} |")
@@ -398,7 +398,6 @@ def doc_financial(d):
     L = ["# 05 — Phân tích tài chính, hòa vốn và độ nhạy", "", COVER, "",
          "**Định nghĩa:** *Chi phí thu nhập kênh đại lý / FYP* = hoa hồng + thưởng + phí quản lý năm đầu (tiền được hưởng). "
          "*Chi phí phân phối / FYP* = chỉ số trên + văn phòng, đào tạo, tuyển dụng, marketing, công nghệ — **phần thêm = `UNKNOWN`**. "
-         "Báo cáo tài chính các hãng lớn cho (hoa hồng + chi phí bán hàng) ≈ 110–180% doanh thu khai thác mới 2024–2025 (`SOURCE CLAIM`, **phạm vi khác**: gồm tái tục, ngân hàng, marketing). "
          "**Chi phí/FYP không phải ROI.** ROI thật = `UNKNOWN`. Số Chubb tầng lãnh đạo và tổng chi giả định Giám đốc vùng (RD) đủ điều kiện hưởng và cả khu vực thuộc nhánh trực tiếp — phạm vi này chưa xác lập, xem `07` mục 0.", "",
          "## 1. Chi phí thu nhập kênh đại lý / FYP theo kịch bản (K2 85%)", "",
          "| Phương án | High | Base | Conservative | Joint adverse (Conservative + K2 70% + hoa hồng 40%) |", "|---|---:|---:|---:|---:|"]
@@ -409,7 +408,7 @@ def doc_financial(d):
           "phí cơ bản lãnh đạo chạm sàn (Manulife và Đề xuất về 0 khi đạt dưới 30% chỉ tiêu), trợ cấp Full-time và phần trả chậm của Đề xuất mất khi K2 dưới ngưỡng. "
           "Nghĩa là **thu nhập của người bán và quản lý sụt mạnh** — rủi ro bỏ nghề, xem `03` §2a.", ""]
     L += ["", "## 2. Cố định và biến đổi; dòng tiền của khu vực (triệu đồng/tháng)", "",
-          "| Phương án | Kịch bản | Tổng chi/tháng | Trong đó cố định | Trả trong năm đầu/tháng | Tỷ trọng cố định |", "|---|---|---:|---:|---:|---:|"]
+          "| Phương án | Kịch bản | Tổng chi/tháng | Trong đó cố định | Trả trong năm đầu/tháng | Tỷ trọng định mức có điều kiện |", "|---|---|---:|---:|---:|---:|"]
     for s in SCHEMES:
         for k in ("HIGH", "CONS"):
             r = sc[k]["schemes"][s]
@@ -473,17 +472,14 @@ def doc_limits(d):
     fyp_hi, base = d["scenarios"]["HIGH"]["stats"]["org_fyp_m"], H.song_hanh_params()
     rd_all = P2.leader("Chubb", fyp_hi, 45, 85.0, base)["total"] / 12
     rd_5 = P2.leader("Chubb", fyp_hi, 45, 85.0, base, active_agents=5)["total"] / 12
-    rdb = lambda f: calc_chubb_rd_12m([5 * f] * 12, [5 * f * 0.3] * 12, [5] * 12, [5] * 12, [0.0] * 12, k2_pct=85.0,
-                                      weighted_reported_fyp_monthly=fyp_hi, training_classes_monthly=4,
-                                      prior_year_q_fyp=[5 * f * 3] * 4)["total_earned"] / 12
-    rd_b20, rd_b77 = rdb(20.0), rdb(77.0)
     return ["# 07 — Giới hạn và dữ liệu cần bổ sung", "", COVER, "",
             "## Giới hạn đã công khai", "",
             f"0. **Phạm vi hưởng của Giám đốc vùng (RD) Chubb chưa xác lập:** văn bản xét EHC/3MAA và FYP theo «nhánh trực tiếp» của RD, phân biệt với toàn nhánh "
             f"[CHH0DCEB260003V : 4, 6-9, 13-14]. Mô hình coi cả {45} đại lý của khu vực thuộc nhánh trực tiếp và đếm EHC/3MAA bằng số đại lý có doanh số (cận trên). "
             f"Độ nhạy (kịch bản High, phí RD được hưởng): mô hình {vn(rd_all)} triệu/tháng; chỉ đổi số người đạt EHC/3MAA xuống {5}, giữ FYP/FYC toàn vùng → {vn(rd_5)}; "
-            f"nếu nhánh trực tiếp chỉ gồm {5} đại lý (FYP/FYC cũng chỉ của 5 người, bán {vn(20, 0)} hoặc {vn(77, 0)} triệu/tháng mỗi người) → {vn(rd_b20)} đến {vn(rd_b77)}, "
-            "và nhánh có thể không qua cổng duy trì. Đây là độ nhạy, không phải số đã xác lập; các số Chubb tầng lãnh đạo và tổng chi phụ thuộc giả định này. "
+            "nếu nhánh trực tiếp thật nhỏ hơn khu vực thì FYP/FYC, FYP đào tạo có trọng số theo cấp báo cáo và cổng duy trì của nhánh đều đổi — phí RD khi đó = `UNKNOWN` "
+            "cho tới khi có sơ đồ báo cáo. Đây là độ nhạy, không phải số đã xác lập; các số Chubb tầng lãnh đạo và tổng chi phụ thuộc giả định này. "
+            "Trong kịch bản lặp đều, số đại lý có doanh số được dùng làm đại diện cho EHC/3MAA; tăng trưởng RD giả định FYP đi ngang. "
             "Cần sơ đồ báo cáo thật của doanh nghiệp để chốt.",
             "1. **Không xếp hạng** các phương án: phạm vi khoản giữa các hãng chưa tương đương; điểm theo thang chấm thiết kế là `DRAFT — RESEARCH USE ONLY`, tự chấm, chênh lệch nhỏ hơn biên độ nhạy.",
             "2. **Khoản bị loại khỏi so sánh (EXCLUDED):** Chubb phí phát triển SM (CHB-46) và phí RD II.7/II.8 (CHB-61/62); Manulife phí phát triển nhóm mới UM+ (A.IV), thưởng đại lý mới B.I/B.II; "

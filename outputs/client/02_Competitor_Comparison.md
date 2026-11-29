@@ -33,7 +33,7 @@ Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng nă
 | Khi năng suất −50% (bán đều) | 54,3% | 73,4% | 45,8% | 57,4% |
 | Chi phí / phí còn duy trì khi K2 65% | 78,4% | 106,7% | 73,0% | 67,8% |
 | Hoa hồng 40% (nghiêng bảo vệ thuần) | 79,4% | 116,2% | 74,8% | 71,1% |
-| Tỷ trọng cố định | 3,2% | 4,1% | 6,6% | 10,5% |
+| Tỷ trọng định mức có điều kiện | 3,2% | 4,1% | 6,6% | 10,5% |
 | Rổ Điều 52 (thưởng+hỗ trợ ĐL / FYP, mô phỏng, `CONDITIONAL`) | 8,7% | 19,8% | 10,9% | 11,5% |
 
 Đọc: chi phí thấp chưa chắc tốt (có thể đi kèm doanh số thấp hoặc đóng góp âm); chi phí cao chưa chắc xấu. Chỉ so được khi có VNB và BAU.
@@ -46,7 +46,7 @@ Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng nă
 | Thu hồi thưởng/hoa hồng khi hợp đồng hủy | [AIAVAD 2604-069 : 13], [CHH0DCEB260007V : 5-6], [0046M01_2026 : 9-10] | ADOPT | Chặn trả tiền cho hợp đồng không đứng vững; cả 3 hãng đều có | Tỷ lệ thu hồi thực tế |
 | Trả chậm nhiều năm gắn K2 cho quản lý/lãnh đạo | [AIAVAD 2601-034 : 3-6], [0048M01_2026 : 4-5] | ADAPT | Giữ người và giảm áp lực tiền mặt; nhưng làm thiếu tiền mặt cho người nhận | Phản ứng của quản lý; giá trị hiện tại |
 | Phí cơ bản lãnh đạo × % đạt chỉ tiêu, có sàn/trần | [0048M01_2026 : 1] | ADOPT | Phần cố định co theo kết quả | — |
-| Phí cố định lãnh đạo cao theo cấp | [AIAVAD 2601-035 : 3-4] | AVOID cho công ty mới / NEED VALIDATION | Định phí lớn khi năng suất thấp | Ngân sách và runway của DN đích |
+| Phí cơ bản lãnh đạo cao theo cấp (có điều kiện % đạt và chuyên cần) | [AIAVAD 2601-035 : 3-4] | AVOID cho công ty mới / NEED VALIDATION | Định phí lớn khi năng suất thấp | Ngân sách và runway của DN đích |
 | Cổng gián tiếp: nhóm trực tiếp phải đạt FYC tối thiểu | [CHH0DCEB260008V : 7-8] | ADOPT | Quản lý phải dẫn dắt đội trực tiếp | — |
 | Thưởng tăng trưởng quý của RD: so với quý liền trước khi thâm niên ≤ 12 tháng, so với cùng quý năm trước khi > 12 tháng | [CHH0DCEB260003V : 8-9, 13] | ADAPT | Kỳ so ngắn dễ dồn/nén số giữa các quý (`HYPOTHESIS`); kỳ so cùng quý năm trước giảm mùa vụ | Kiểm theo mùa vụ trong thí điểm |
 | Thưởng tháng tỷ lệ cao trả ngay | [CHH0DCEB260007V : 4-6] | NEED VALIDATION | Động lực mạnh nhưng trả trước khi biết hợp đồng có duy trì; tổng chi phụ thuộc K2 giả định (chất lượng thật chưa đo) | Uplift doanh số thật so với chi phí |

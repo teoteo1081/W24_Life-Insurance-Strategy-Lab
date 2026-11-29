@@ -25,7 +25,7 @@ Chính sách Đề xuất 2026 **không phải phương án thắng mặc địn
 
 ## Đánh đổi giữa Tăng trưởng doanh số · Chất lượng kinh doanh · Hiệu quả đầu tư (ROI) — phần chi phí mô phỏng (Đề xuất 2026, K2 85%)
 
-| Kịch bản | Tổng chi / FYP | Tỷ trọng cố định | Trả trong năm đầu | Rổ Điều 52 |
+| Kịch bản | Tổng chi / FYP | Tỷ trọng định mức có điều kiện | Trả trong năm đầu | Rổ Điều 52 |
 |---|---:|---:|---:|---:|
 | High — văn phòng chuyên nghiệp năng suất cao (mô hình W24 hiện hành) | 68,5% | 10,5% | 88,5% | 11,5% |
 | Base — giả định tổng hợp | 62,1% | 11,7% | 87,5% | 6,7% |
