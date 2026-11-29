@@ -1211,7 +1211,7 @@ function matrixTable(mid, table) {
   if (!cells.length) return "";
   const cos = CO3.filter(co => cells.some(c => c.company === co));
   const rows = [...new Set(cells.map(c => c.row_no))].sort((a, b) => a - b);
-  return `<div class="tbl-wrap"><table><thead><tr><th>Dòng quyền lợi</th>${cos.map(co => `<th>${esc(co)} · ${esc((cells.find(c => c.company === co) || {}).title || "")}</th>`).join("")}</tr></thead><tbody>`
+  return `<div class="tbl-wrap"><table class="bmx"><thead><tr><th>Dòng quyền lợi</th>${cos.map(co => `<th>${esc(co)} · ${esc((cells.find(c => c.company === co) || {}).title || "")}</th>`).join("")}</tr></thead><tbody>`
     + rows.map(rn => `<tr><th scope="row">${esc((cells.find(c => c.row_no === rn) || {}).row_label || "")}</th>${cos.map(co => {
       const c = cells.find(x => x.company === co && x.row_no === rn);
       return c ? `<td class="small" data-co="${esc(co)} · ${esc((cells.find(x => x.company === co) || {}).title || "")}">${linkifyCites(c.value_text)} ${linkifyCites(c.citation)}${lblTag(c.label)}${confTag(c)}</td>` : "<td></td>";

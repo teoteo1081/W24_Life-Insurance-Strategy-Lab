@@ -489,6 +489,9 @@ body.report .rmove .tw,body.report .rpilot .tw{overflow-x:auto;max-width:100%;-w
 @media (max-width:700px){body.report .robj .tbl-wrap{overflow:visible}body.report .robj table,body.report .robj tbody,body.report .robj tr,body.report .robj th,body.report .robj td{display:block;width:auto;min-width:0}body.report .robj thead{display:none}body.report .robj tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px;background:var(--surface)}body.report .robj th[scope=row]{font-size:16px;padding:0 0 6px;border:0}body.report .robj td{border:0;padding:6px 0 0}body.report .robj td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}}
 @media (max-width:700px){body.report table.rcards,body.report table.rcards tbody,body.report table.rcards tr,body.report table.rcards td,body.report table.rcards tbody th{display:block;width:auto;min-width:0;white-space:normal}body.report table.rcards thead{display:none}body.report table.rcards tr{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:0 0 10px;background:var(--surface)}body.report table.rcards td,body.report table.rcards tbody th{border:0;padding:5px 0}body.report table.rcards td[data-label]::before,body.report table.rcards tbody th[data-label]::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:1px}body.report .tbl-wrap:has(table.rcards),body.report .tw:has(table.rcards){overflow:visible}}
 body.report details.bizfull{margin:6px 0 12px}body.report details.bizfull>summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}
+@media (min-width:1100px){body.report .pdfpane{width:min(720px,44vw);box-shadow:none}body.report .app.pdf-open .main{margin-right:min(720px,44vw)}body.report .rdrawer{width:min(640px,42vw);box-shadow:none}body.report:has(#rdrawer:not([hidden])) .main{margin-right:min(640px,42vw)}body.report .app.pdf-open .main .wrap,body.report:has(#rdrawer:not([hidden])) .main .wrap{padding-right:24px}}
+body.report table.bmx th[scope=row],body.report table.bmx thead th:first-child{min-width:150px;width:170px}
+@media (max-width:700px){body.report table.bmx th[scope=row],body.report table.bmx thead th:first-child{min-width:0;width:auto}}
 </style>
 </head>
 <body>
@@ -1401,7 +1404,7 @@ function matrixTable(mid, table) {
   if (!cells.length) return "";
   const cos = CO3.filter(co => cells.some(c => c.company === co));
   const rows = [...new Set(cells.map(c => c.row_no))].sort((a, b) => a - b);
-  return `<div class="tbl-wrap"><table><thead><tr><th>Dòng quyền lợi</th>${cos.map(co => `<th>${esc(co)} · ${esc((cells.find(c => c.company === co) || {}).title || "")}</th>`).join("")}</tr></thead><tbody>`
+  return `<div class="tbl-wrap"><table class="bmx"><thead><tr><th>Dòng quyền lợi</th>${cos.map(co => `<th>${esc(co)} · ${esc((cells.find(c => c.company === co) || {}).title || "")}</th>`).join("")}</tr></thead><tbody>`
     + rows.map(rn => `<tr><th scope="row">${esc((cells.find(c => c.row_no === rn) || {}).row_label || "")}</th>${cos.map(co => {
       const c = cells.find(x => x.company === co && x.row_no === rn);
       return c ? `<td class="small" data-co="${esc(co)} · ${esc((cells.find(x => x.company === co) || {}).title || "")}">${linkifyCites(c.value_text)} ${linkifyCites(c.citation)}${lblTag(c.label)}${confTag(c)}</td>` : "<td></td>";
