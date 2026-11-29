@@ -23,7 +23,7 @@
 | | AIA Alpha | Chubb Life | Manulife |
 |---|---|---|---|
 | Cách trả chính | Thưởng quý/năm theo FYC, nhân hệ số FY; lãnh đạo PAF+ có phí cố định theo cấp [AIAVAD 2604-069 : 3-7], [AIAVAD 2601-035 : 2-5] | Thưởng tháng theo FYC 3 tháng, trả sớm, tỷ lệ cao; RD có phí tăng trưởng quý [CHH0DCEB260007V : 4-6], [CHH0DCEB260003V : 5-10] | Thưởng tháng/quý vừa phải; lãnh đạo phí cơ bản × % đạt chỉ tiêu (sàn 30%, trần 150%), phần dài hạn trả chậm 3 năm [0046M01_2026 : 4-7], [0048M01_2026 : 1-5] |
-| Chất lượng | Hệ số FY: 2026 dưới 65% giảm dần; 2027 dưới 70% về 0 [AIAVAD 2604-069 : 3] | Tỷ lệ điều chỉnh theo K2: dưới 50% vẫn nhận 25% [CHH0DCEB260007V : 4] | Hệ số TLDTHD: dưới 50% còn một nửa [0046M01_2026 : 1] |
+| Chất lượng | Hệ số FY: 2026 dưới 65% giảm dần; 2027 dưới 70% về 0 [AIAVAD 2604-069 : 3] | Tỷ lệ điều chỉnh theo K2: dưới 50% vẫn nhận 25% [CHH0DCEB260007V : 4] | TLDTHD năm 2 từ 04/2026: dưới 50% hệ số = TLDTHD ÷ 2 [0046M01_2026 : 1] |
 | Thời điểm trả | Thưởng quý/năm trả kỳ 1 của quý/năm sau [AIAVAD 2604-069 : 12] | Thưởng tháng/quý tạm ứng trong kỳ; phí quý quản lý trả tháng 1/4/7/10 [CHH0DCEB260008V : 7] | M-Star năm và phần dài hạn trả năm sau [0046M01_2026 : 7-8] |
 
 Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, triệu đồng; L2–L4 không gồm tự bán):

@@ -11,7 +11,8 @@ VI = json.loads((REPO / "web/content/vi.json").read_text(encoding="utf-8"))
 T = VI["text"]
 # cụm từ từng làm lệch nghĩa đề bài: "giữ" ≠ "nâng cao" chất lượng; "kiểm soát chi phí" ≠ ROI; vế 3 bị gọi là "Chi phí"
 BANNED = [r"giữ chất lượng", r"kiểm soát chi phí(?! vận hành)",   # "kiểm soát chi phí vận hành kiểm tra FNA" là nhận định cơ chế trong dữ liệu nghiên cứu, không phải diễn đạt mục tiêu
-           r"Doanh số · Chất lượng · Chi phí", r"Chi phí ≠ ROI"]
+           r"Doanh số · Chất lượng · Chi phí", r"Chi phí ≠ ROI",
+           r"(?<!không phải )mẫu số của ROI"]   # Codex F03: Cost/FYP không phải mẫu số ROI
 SURFACES = ["web/content/vi.json", "web/template.html", "web/report/report.js",
             "outputs/public/W24_Bao_Cao.html", "outputs/public/W24_Strategy_Lab.html"] + \
            [str(p.relative_to(REPO)) for p in sorted((REPO / "outputs/client").glob("*.md"))]

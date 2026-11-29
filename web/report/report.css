@@ -180,3 +180,5 @@ body.report .rsrc{margin:-4px 0 8px}
 .rgrid button.legacy{border-style:dashed;opacity:.9}
 /* C18: mỗi phần đã có câu hỏi làm tiêu đề — ẩn tiêu đề cũ của renderer (tránh 2 tên cho 1 phần) */
 body.report .rblock:not(#sec-exec) section.panel>h2:first-child{display:none}
+/* C18b (Codex F07): bảng trích Package A trong trang chính tự cuộn ngang, không làm trang rộng hơn màn hình */
+body.report .rmove .tw,body.report .rpilot .tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}

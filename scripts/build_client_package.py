@@ -227,7 +227,7 @@ def doc_exec(d):
          "## 1. Chính sách thu nhập giữa các công ty khác nhau thế nào?", "",
          "| | AIA Alpha | Chubb Life | Manulife |", "|---|---|---|---|",
          "| Cách trả chính | Thưởng quý/năm theo FYC, nhân hệ số FY; lãnh đạo PAF+ có phí cố định theo cấp [AIAVAD 2604-069 : 3-7], [AIAVAD 2601-035 : 2-5] | Thưởng tháng theo FYC 3 tháng, trả sớm, tỷ lệ cao; RD có phí tăng trưởng quý [CHH0DCEB260007V : 4-6], [CHH0DCEB260003V : 5-10] | Thưởng tháng/quý vừa phải; lãnh đạo phí cơ bản × % đạt chỉ tiêu (sàn 30%, trần 150%), phần dài hạn trả chậm 3 năm [0046M01_2026 : 4-7], [0048M01_2026 : 1-5] |",
-         "| Chất lượng | Hệ số FY: 2026 dưới 65% giảm dần; 2027 dưới 70% về 0 [AIAVAD 2604-069 : 3] | Tỷ lệ điều chỉnh theo K2: dưới 50% vẫn nhận 25% [CHH0DCEB260007V : 4] | Hệ số TLDTHD: dưới 50% còn một nửa [0046M01_2026 : 1] |",
+         "| Chất lượng | Hệ số FY: 2026 dưới 65% giảm dần; 2027 dưới 70% về 0 [AIAVAD 2604-069 : 3] | Tỷ lệ điều chỉnh theo K2: dưới 50% vẫn nhận 25% [CHH0DCEB260007V : 4] | TLDTHD năm 2 từ 04/2026: dưới 50% hệ số = TLDTHD ÷ 2 [0046M01_2026 : 1] |",
          "| Thời điểm trả | Thưởng quý/năm trả kỳ 1 của quý/năm sau [AIAVAD 2604-069 : 12] | Thưởng tháng/quý tạm ứng trong kỳ; phí quý quản lý trả tháng 1/4/7/10 [CHH0DCEB260008V : 7] | M-Star năm và phần dài hạn trả năm sau [0046M01_2026 : 7-8] |", "",
          "Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, triệu đồng; L2–L4 không gồm tự bán):", ""]
     L += tier_table(d)
@@ -274,7 +274,7 @@ def doc_exec(d):
 
 def doc_competitor(d):
     L = ["# 02 — So sánh chính sách thu nhập giữa các công ty", "", COVER, "",
-         "Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng năm đầu 30% FYP (`ASSUMPTION`: biểu hoa hồng không có trong 9 văn bản), "
+         "Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng năm đầu 30% FYP (`ASSUMPTION`: trong bộ 9 văn bản chỉ Chubb có biểu hoa hồng theo sản phẩm [CHH0DCEB260007V : 13-19]; AIA và Manulife dẫn sang văn bản khác; 30% là mức chuẩn hóa chung, không đại diện danh mục của hãng nào), "
          "khu vực 45 đại lý. Thu nhập tính trên **tiền được hưởng (earned)**; tiền thực trả trong năm thấp hơn ở các khoản trả năm sau.", "",
          "## 1. Thu nhập 4 tầng (triệu đồng/tháng, bình quân)", ""]
     L += tier_table(d)
@@ -284,7 +284,7 @@ def doc_competitor(d):
           "| Điều kiện đạt thưởng | FYC quý ≥16tr mới có thưởng quý; hệ số FY [AIAVAD 2604-069 : 3-6] | FYC 3 tháng ≥5tr; mỗi tháng tính lại [CHH0DCEB260007V : 4] | FYC 3 tháng ≥5tr (≤6 tháng đầu) / ≥10tr; mỗi tháng ≥1 HĐ thực cấp [0046M01_2026 : 4] |",
           "| Dòng tiền | Thưởng quý/năm trả sau kỳ → tiền đến chậm hơn thưởng tháng [AIAVAD 2604-069 : 12] | Trả sớm nhất (tháng) [CHH0DCEB260007V : 4-6] | Thưởng tháng; M-Star năm, thưởng dài hạn trả năm sau [0046M01_2026 : 7-8] |",
           "| Lộ trình | SA → UM/SUM/DM/SDM → PAF+ [AIAVAD 2604-069 : 2], [AIAVAD 2601-034 : 2, 8-11], [AIAVAD 2601-035 : 2-12] | AR → AL (UM/SM/DM) → RD [CHH0DCEB260007V : 7-8], [CHH0DCEB260008V : 4-10], [CHH0DCEB260003V : 1-15] | Đại Lý → UM+ → PSM+ / HKD [0046M01_2026 : 1-11], [0047M01_2026 : 1-8], [0048M01_2026 : 1, 5-6] |",
-          "| Rủi ro mất tiền | 2027: FY dưới 70% về 0 [AIAVAD 2604-069 : 3]; thu hồi khi HĐ hủy trong 6 tháng [AIAVAD 2604-069 : 13] | Thu hồi thưởng khi HĐ trong kỳ bị hủy [CHH0DCEB260007V : 5-6] | Thu hồi 100% hoa hồng khi HĐ mất hiệu lực [0046M01_2026 : 9-10] |", "",
+          "| Rủi ro mất tiền | 2027: FY dưới 70% về 0 [AIAVAD 2604-069 : 3]; thu hồi khi HĐ hủy trong 6 tháng [AIAVAD 2604-069 : 13] | Thu hồi thưởng khi HĐ trong kỳ bị hủy [CHH0DCEB260007V : 5-6] | Thu hồi 100% hoa hồng khi HĐ mất hiệu lực/bị hủy mà chưa đóng phí kỳ tháng thứ 6 hoặc kỳ quý thứ 2 (theo kỳ đóng phí) [0046M01_2026 : 10] |", "",
           "## 3. Góc nhìn doanh nghiệp (khu vực 45 đại lý, 1,2 tỷ FYP/tháng, K2 85%)", "",
           "| Chỉ số | " + " | ".join(NAME[s] for s in SCHEMES) + " |", "|---|" + "---:|" * len(SCHEMES)]
     H_ = d["scenarios"]["HIGH"]["schemes"]; S_ = d["sens"]
@@ -333,7 +333,7 @@ def doc_feasibility(d):
           "| Thu nhập & dòng tiền đại lý mới | Xem bảng §3. 3 và 6 tháng đầu = `UNKNOWN` (cần lịch bảng lương thật) | Mô hình; thiếu khoản (Manulife B.I/B.II, Chubb thưởng ĐL mới cần số HĐ) |",
           "| Thu hút quản lý | Đề xuất không có gói chuyển đổi (mất phần trả chậm ở hãng cũ); thu nhập lãnh đạo đối thủ là cận dưới | `UNKNOWN` |",
           "| Tuyển dụng & kích hoạt | Thị trường tuyển mới giảm >20% (IAV 6T/2026); đỗ chứng chỉ ~58% (2024) — `SOURCE CLAIM` | Thứ cấp |",
-          "| Năng suất | Mô hình hiện hành cao hơn trần thô thị trường ~2 lần | Mâu thuẫn mẫu số |",
+          "| Năng suất | Mô hình hiện hành cao hơn phép chia thô toàn thị trường (mọi kênh, khác cohort và kỳ) khoảng 2 lần — đây không phải trần năng suất | Mâu thuẫn mẫu số |",
           "| Khả năng chi trả của khách hàng | Phí bình quân HĐ mới ~13,9tr (mọi kênh, 9T/2026); tử kỳ chiếm 50% số HĐ mới — HĐ nhỏ làm khó đạt quota FYP; ≥2 HĐ/tháng không giãn theo vùng (hướng tác động `UNKNOWN`) | Thứ cấp, suy ra |",
           "| Vùng miền | Hệ số vùng neo lương tối thiểu (100/89/78/70%); 2027 tỷ lệ gần như giữ nguyên nhưng danh mục địa bàn đổi (NĐ 399/2026, `SOURCE CLAIM`); vùng miền núi có thể cần bậc thấp hơn | Thứ cấp |",
           "| Chất lượng | Persistency thị trường không có số công khai; ngưỡng K2 80% của Đề xuất cao hơn ngưỡng nhận đủ danh nghĩa của 3 hãng (khác định nghĩa) | `UNKNOWN` |",
@@ -475,7 +475,7 @@ def doc_limits(d):
             "AIA gói Exchange/Pro (không có văn bản). Thu nhập quản lý/lãnh đạo các hãng này là cận dưới khi có thăng cấp.",
             "3. **Thời điểm trả:** đã tách cho AIA đại lý [AIAVAD 2604-069 : 12], Chubb quản lý [CHH0DCEB260008V : 7], Manulife thưởng xuất sắc [0046M01_2026 : 5]; "
             "các vai trò khác văn bản không nêu lịch → tính theo tiền được hưởng. Dòng tiền 3 và 6 tháng đầu = `UNKNOWN`.",
-            "4. **Hoa hồng 30% FYP** là giả định (biểu hoa hồng không có trong 9 văn bản).",
+            "4. **Hoa hồng 30% FYP** là giả định chuẩn hóa: trong 9 văn bản chỉ Chubb có biểu hoa hồng theo sản phẩm [CHH0DCEB260007V : 13-19]; AIA/Manulife dẫn sang văn bản khác. Mức 40% (bảo vệ thuần) là kịch bản stress, không đại diện danh mục Chubb.",
             "4b. **Excel và mô hình 1 vùng 12 tỷ** (trang «Phân tích sâu» của HTML) **chưa tách** tiền được hưởng với tiền trả trong năm: vẫn tính thưởng quý 4/thưởng năm AIA và phí quý 4 Chubb AL vào tiền mặt năm 1. Số tổng chi không đổi.",
             "5. **Kịch bản Base/Conservative** là giả định tổng hợp; mốc ~15tr FYP/đại lý hoạt động là phép chia thô, không phải benchmark; tỷ lệ hoạt động thị trường `UNKNOWN`.",
             "6. **Pháp lý** `CONDITIONAL`: toàn văn Điều 51–52 TT 67/2023 (hợp nhất 44/2026) chưa đối chiếu; kiểm Điều 52 trong mô phỏng không phải ý kiến pháp lý.",
@@ -491,7 +491,7 @@ def doc_limits(d):
             "| Bảng lương thực trả theo tháng | Dòng tiền đại lý mới, tháng thấp nhất | Payroll |",
             "| Chi phí tuyển, đào tạo, cấp chứng chỉ / đại lý | Kinh tế tuyển dụng | HR / Agency |",
             "| Chính sách hiện hành (BAU) của doanh nghiệp đích | Phản thực tế ROI | TJ / khách hàng |",
-            "| Biểu hoa hồng theo sản phẩm, gói AIA Exchange/Pro, văn bản Chubb 260005V/006V/009V, Manulife 0050M01 | Đóng khoản bị loại | Issuer |",
+            "| Biểu hoa hồng theo sản phẩm của AIA và Manulife, gói AIA Exchange/Pro, văn bản Chubb 260005V/006V/009V, Manulife 0050M01 | Đóng khoản bị loại | Issuer |",
             "| Ý kiến Pháp chế | Cổng pháp lý | Legal |"]
 
 

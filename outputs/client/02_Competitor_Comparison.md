@@ -2,7 +2,7 @@
 
 > **Package A — tài liệu trả bài.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng (`MODEL_OUTPUT`) hoặc đề xuất (`PROPOSAL`), **chưa được kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.
 
-Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng năm đầu 30% FYP (`ASSUMPTION`: biểu hoa hồng không có trong 9 văn bản), khu vực 45 đại lý. Thu nhập tính trên **tiền được hưởng (earned)**; tiền thực trả trong năm thấp hơn ở các khoản trả năm sau.
+Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng năm đầu 30% FYP (`ASSUMPTION`: trong bộ 9 văn bản chỉ Chubb có biểu hoa hồng theo sản phẩm [CHH0DCEB260007V : 13-19]; AIA và Manulife dẫn sang văn bản khác; 30% là mức chuẩn hóa chung, không đại diện danh mục của hãng nào), khu vực 45 đại lý. Thu nhập tính trên **tiền được hưởng (earned)**; tiền thực trả trong năm thấp hơn ở các khoản trả năm sau.
 
 ## 1. Thu nhập 4 tầng (triệu đồng/tháng, bình quân)
 
@@ -22,7 +22,7 @@ Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng nă
 | Điều kiện đạt thưởng | FYC quý ≥16tr mới có thưởng quý; hệ số FY [AIAVAD 2604-069 : 3-6] | FYC 3 tháng ≥5tr; mỗi tháng tính lại [CHH0DCEB260007V : 4] | FYC 3 tháng ≥5tr (≤6 tháng đầu) / ≥10tr; mỗi tháng ≥1 HĐ thực cấp [0046M01_2026 : 4] |
 | Dòng tiền | Thưởng quý/năm trả sau kỳ → tiền đến chậm hơn thưởng tháng [AIAVAD 2604-069 : 12] | Trả sớm nhất (tháng) [CHH0DCEB260007V : 4-6] | Thưởng tháng; M-Star năm, thưởng dài hạn trả năm sau [0046M01_2026 : 7-8] |
 | Lộ trình | SA → UM/SUM/DM/SDM → PAF+ [AIAVAD 2604-069 : 2], [AIAVAD 2601-034 : 2, 8-11], [AIAVAD 2601-035 : 2-12] | AR → AL (UM/SM/DM) → RD [CHH0DCEB260007V : 7-8], [CHH0DCEB260008V : 4-10], [CHH0DCEB260003V : 1-15] | Đại Lý → UM+ → PSM+ / HKD [0046M01_2026 : 1-11], [0047M01_2026 : 1-8], [0048M01_2026 : 1, 5-6] |
-| Rủi ro mất tiền | 2027: FY dưới 70% về 0 [AIAVAD 2604-069 : 3]; thu hồi khi HĐ hủy trong 6 tháng [AIAVAD 2604-069 : 13] | Thu hồi thưởng khi HĐ trong kỳ bị hủy [CHH0DCEB260007V : 5-6] | Thu hồi 100% hoa hồng khi HĐ mất hiệu lực [0046M01_2026 : 9-10] |
+| Rủi ro mất tiền | 2027: FY dưới 70% về 0 [AIAVAD 2604-069 : 3]; thu hồi khi HĐ hủy trong 6 tháng [AIAVAD 2604-069 : 13] | Thu hồi thưởng khi HĐ trong kỳ bị hủy [CHH0DCEB260007V : 5-6] | Thu hồi 100% hoa hồng khi HĐ mất hiệu lực/bị hủy mà chưa đóng phí kỳ tháng thứ 6 hoặc kỳ quý thứ 2 (theo kỳ đóng phí) [0046M01_2026 : 10] |
 
 ## 3. Góc nhìn doanh nghiệp (khu vực 45 đại lý, 1,2 tỷ FYP/tháng, K2 85%)
 
