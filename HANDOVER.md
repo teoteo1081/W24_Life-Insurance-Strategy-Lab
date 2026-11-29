@@ -1,8 +1,16 @@
 # HANDOVER.md — Điểm Bàn giao & Single Source of Truth (Trạng thái Hiện hành)
 
-**Cập nhật lần cuối** 2026-11-28 — DEC-23 hoàn thành gói trả bài · trước đó DEC-18 sửa AIA · trước đó 2026-11-27 (đêm) — Giai đoạn 2 (phân tích & Chính sách Lai) + Giai đoạn 3 (web 3 tab, 8 bảng Supabase)
+**Cập nhật lần cuối** 2026-11-29 (tối) — bản khách hàng + đo lượt đọc đang chạy · trước đó 2026-11-28 DEC-23 hoàn thành gói trả bài · DEC-18 sửa AIA · 2026-11-27 (đêm) Giai đoạn 2 + 3
 
 ## Trạng thái hiện hành
+
+**2026-11-29 (tối) — ĐANG CHẠY: bản `7a6817b` (TJ duyệt đổi đường dẫn, deploy, push).** Không đổi engine, công thức, số liệu hay kết luận so với `dea1c92`.
+- Đóng gói cho khách hàng (C19, Codex C19→C19d = GO WITH DISCLOSED LIMITATIONS cho `cebdfbd`): nhãn phân loại hiển thị tiếng Việt (bảng nhãn chung Python/JS, `tests/test_label_display.py`), bỏ mã vai trò nội bộ khỏi chữ khách hàng đọc, bảng thẻ trên điện thoại, một ngăn bên phải mỗi lúc (PDF hoặc tài liệu). Giới hạn đã công bố: «Song Hành» còn trong trang lưu trữ có nhãn; ca biên ký tự U+11B60 khác nhau giữa Python/Node.
+- Tên trang «Phân tích và đề xuất Chính sách thu nhập đại lý» (`vi.json` page_title); đầu trang canh giữa, chấm nhấp nháy. Đường dẫn công khai đã đổi; đường dẫn cũ là trang tự chuyển (giữ `?r=` và `#mục`). Địa chỉ phục vụ chỉ ghi trong hồ sơ triển khai ngoài repo (DEC-35), không ghi vào repo công khai.
+- Đo lượt đọc (GA4) `web/report/track.js`: mã đo để trống trong repo, chỉ điền lúc triển khai (`deploy_static.py --ga4 … --ga4-host …`); chỉ chạy trên https đúng host, không chạy khi trình duyệt tự động. Đo: thời gian từng phần và từng khối nội dung, mạch kể chuyện (đúng thứ tự / nhảy cóc / quay lại / đọc hết), thuật ngữ, phần chi tiết, biểu đồ, thử bối cảnh, PDF, tài liệu, chép, điều hướng, độ cuộn. Chỉ gửi mã ngắn, không gửi chữ người xem gõ. Link theo kênh `?r=mã` cùng bộ mã với portfolio (+ instagram, threads), `?r=khNN` = link gửi riêng từng khách hàng, `?r=kênh.bài` = theo bài đăng. Lượt xem của chủ trang loại bằng `?toi_la_chu_trang=1`. Test: `tests/test_report_tracking.py`.
+- Báo cáo số liệu: Sheet theo dõi GA4 chung với portfolio, tab «BC · …» (Nhận định, Theo khách, Phần được xem, Khối nội dung, Mạch kể chuyện, Chỗ săm soi, Cách khám phá, Danh bạ mã) do Apps Script tự cập nhật 7–8h; bản lưu mã nằm ở repo portfolio-source W17 `tools/bao_cao_doc.gs`. Danh bạ mã khách hàng chỉ nằm trong Sheet.
+- Kiểm: 245 test, quét public PASS; kiểm thật trên đường dẫn mới: mọi link 200, 0 lỗi JS, không tràn ngang 390px, `?r=` ghi đúng nguồn/kênh.
+- Việc tiếp: theo dõi Sheet sau khi gửi khách hàng; backlog 07 §4b (diễn đạt cũ); nút 👍/👎 cuối mỗi phần (chờ TJ quyết).
 
 **2026-11-29 — BẢN NỘP BƯỚC 1: `90d7c7e` = GO WITH DISCLOSED LIMITATIONS (Codex C18h, AUDIT_PASS).** Chuỗi kiểm toán: db2502b NO-GO → f22afc1 → 990ebdf → 4621fbb → 915448c → 66fd3b3 → cdedc0c (NO-GO) → 90d7c7e GO WDL. Sáu nhóm giới hạn công bố: cơ sở so sánh; Chubb RD (cả vùng = nhánh trực tiếp, đủ điều kiện); dòng tiền theo lịch giả định; doanh số/chất lượng/VNB/Actual ROI UNKNOWN, pháp lý CONDITIONAL; quyền nguồn; giao diện chỉ kiểm Chromium. TJ duyệt push + deploy (DEC-37). Báo cáo kiểm toán lưu ngoài repo.
 
