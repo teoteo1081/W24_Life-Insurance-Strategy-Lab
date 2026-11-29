@@ -914,13 +914,13 @@ function renderCost() {
   const extra = (cur.total_earned - base.total_earned) / 1000;
   $("p-cost").innerHTML = `
   <h2>Chi phí toàn hệ thống (K2 = ${k2}%)</h2>
-  <div class="tbl-wrap"><table><thead><tr><th>Chính sách</th><th class="n">Tổng chi thu nhập kênh % FYP</th><th class="n">Tiền mặt năm 1</th><th class="n">Thưởng ĐL % FYP</th><th class="n">Chi phí / phí còn sống N2</th><th class="n">Biên gộp hòa vốn</th></tr></thead><tbody>
+  <div class="tbl-wrap"><table><thead><tr><th>Chính sách</th><th class="n">Tổng chi thu nhập kênh % FYP</th><th class="n">Tiền mặt năm 1 (% FYP của vùng)</th><th class="n">Thưởng ĐL % FYP</th><th class="n">Chi phí / phí còn sống N2</th><th class="n">Biên gộp hòa vốn</th></tr></thead><tbody>
   ${ents.concat([{name: "AIA Alpha 2027", color: "var(--s-aia27)", ent: comp("AIA_Alpha_2027", k2)}]).map(x => `<tr class="${x.key === state.plan ? "plan" : ""}"><td><span class="dot" style="background:${x.color}"></span>${esc(x.name)}</td>
     <td class="n">${pct(x.ent.earned_pct_fyp)}</td><td class="n">${pct(x.ent.cash_y1_pct_fyp)}</td><td class="n">${pct(x.ent.art52_bonus_pct_fyp)}</td>
     <td class="n">${pct(x.ent.cost_per_persisted_y2_pct)}</td><td class="n">${pct(x.plan ? x.ent.breakeven_gross_margin_pct : x.ent.earned_pct_fyp + state.opex)}</td></tr>`).join("")}
   </tbody></table></div>
   <div class="grid g2" style="margin-top:12px">
-    <p class="small muted" style="grid-column:1/-1;margin:0">Mô hình đời trước (1 vùng 12 tỷ): «Tiền mặt năm 1» theo quy ước cũ — đã trừ phần trả chậm có điều kiện của mô hình (ví dụ AIA CQL), nhưng chưa dời khoản tháng 12/quý 4 của AIA PAF+ và Chubb RD sang năm sau; không phải dòng tiền thực nhận.</p>
+    <p class="small muted" style="grid-column:1/-1;margin:0">Mô hình đời trước (1 vùng 12 tỷ): «Tiền mặt năm 1» = tỷ lệ % trên FYP năm của vùng, theo quy ước cũ — đã trừ phần trả chậm có điều kiện của mô hình (ví dụ AIA CQL), nhưng chưa dời khoản tháng 12/quý 4 của AIA PAF+ và Chubb RD sang năm sau; không phải dòng tiền thực nhận.</p>
     <div class="card"><h3 style="margin-top:0">Tổng chi thu nhập kênh % FYP khi K2 thay đổi</h3>
       ${lineChart(series.map(s => ({name: s[0], color: s[1], dash: s[3], w: s[0] === PLAN_META[state.plan].name ? 3 : 2, pts: ks.map(k => [k, s[2](k)])})), {xlabel: "K2 (%)", xticks: [50, 60, 70, 80, 90], marker: k2, yd: 0, label: "Chi phí theo K2"})}
       <p class="small muted">K2 là <b>kịch bản</b>, không phải kết quả mô hình dự báo. Chi phí giảm khi K2 thấp vì thưởng bị cắt theo K2.</p></div>
