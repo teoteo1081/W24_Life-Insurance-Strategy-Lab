@@ -40,6 +40,17 @@ class TestReportTracking(unittest.TestCase):
         self.assertNotIn(".value", js)                                  # không đọc giá trị ô nhập nào
         self.assertIn("if (active) setInterval(tick, 1000)", js)        # không đo thời gian khi chưa bật
 
+    def test_channel_codes_match_portfolio(self) -> None:
+        """Mã ?r= của báo cáo phải gồm đủ mã kênh của portfolio, cùng loại kênh (một Sheet theo dõi chung)."""
+        js = (REPO / "web/report/track.js").read_text(encoding="utf-8")
+        block = js[js.index("const CHANNEL = {"):js.index("};", js.index("const CHANNEL = {"))]
+        got = dict(re.findall(r'(\w+): "(\w+)"', block))
+        portfolio = {"ban_be": "referral", "other": "referral", "upwork": "freelance_platform", "freelancer": "freelance_platform",
+                     "fiverr": "freelance_platform", "vlance": "freelance_platform", "topcv": "job_board", "vietnamworks": "job_board",
+                     "linkedin": "social", "facebook": "group", "zalo": "chat", "email": "email"}
+        for k, v in portfolio.items():
+            self.assertEqual(got.get(k), v, k)
+
 
 if __name__ == "__main__":
     unittest.main()

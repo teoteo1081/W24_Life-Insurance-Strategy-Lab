@@ -531,7 +531,9 @@ body.report #p-exec>.lede{margin-bottom:28px;font-size:15.5px}
       return localStorage.getItem(KEY_OWNER) === "1";
     } catch (e) { return false; }
   })();
-  const CHANNEL = {linkedin: "social", facebook: "group", zalo: "chat", email: "email", portfolio: "internal_link", cv: "internal_link"};
+  const CHANNEL = {ban_be: "referral", other: "referral", upwork: "freelance_platform", freelancer: "freelance_platform",
+    fiverr: "freelance_platform", vlance: "freelance_platform", topcv: "job_board", vietnamworks: "job_board",
+    linkedin: "social", instagram: "social", threads: "social", facebook: "group", zalo: "chat", email: "email", portfolio: "internal_link", cv: "internal_link"};
   function mapRef(r) {
     const parts = r.split(".");
     if (/^kh\d{1,4}$/.test(parts[0])) return {source: parts[0], medium: "client_link", content: parts[1] || ""};

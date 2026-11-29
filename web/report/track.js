@@ -30,7 +30,11 @@
   })();
 
   /* ?r=ma → utm_* (GA4 đọc qua page_location). kh01, kh02… = link gửi riêng từng khách hàng. */
-  const CHANNEL = {linkedin: "social", facebook: "group", zalo: "chat", email: "email", portfolio: "internal_link", cv: "internal_link"};
+  /* Cùng bộ mã kênh với portfolio (tab «Link theo kênh» trong Sheet); thêm instagram + link nội bộ portfolio/cv.
+     Dạng ma.nhom (vd. facebook.nhom_bao_hiem, linkedin.bai_roi) ghi thêm nhóm / bài đăng vào utm_content. */
+  const CHANNEL = {ban_be: "referral", other: "referral", upwork: "freelance_platform", freelancer: "freelance_platform",
+    fiverr: "freelance_platform", vlance: "freelance_platform", topcv: "job_board", vietnamworks: "job_board",
+    linkedin: "social", instagram: "social", threads: "social", facebook: "group", zalo: "chat", email: "email", portfolio: "internal_link", cv: "internal_link"};
   function mapRef(r) {
     const parts = r.split(".");
     if (/^kh\d{1,4}$/.test(parts[0])) return {source: parts[0], medium: "client_link", content: parts[1] || ""};
