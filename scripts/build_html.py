@@ -2,7 +2,8 @@
 
 - Số của đối thủ (AIA Alpha 2026/2027, Chubb Life, Manulife tầng vùng) tính sẵn bằng engine Python ở mọi K2 50–95.
 - Phương án đề xuất tính trực tiếp trong trình duyệt bằng web/engine.js (kiểm khớp Python: tests/test_web_parity.py).
-- 112 quy tắc + 7 nguồn + kiểm mẫu 14 quy tắc, mỗi mục có link mở đúng trang PDF trên R2.
+- 112 quy tắc + 9 nguồn + kiểm mẫu 14 quy tắc, mỗi mục có link mở đúng trang PDF (7 trên R2; 0046M01/0047M01 link tương đối vào repo, DEC-22 —
+  chép trang sang nơi khác phải dùng scripts/deploy_static.py).
 Đầu ra: outputs/interactive/W24_Strategy_Lab.html  ·  web/golden.json (lưới golden cho kiểm khớp JS↔Python).
 Dùng:  py -3 scripts/build_html.py [--public] [--report]
   --report: giao diện "Báo cáo" (DEC-26) → outputs/interactive|public/W24_Bao_Cao.html. CÙNG template, renderer, engine,

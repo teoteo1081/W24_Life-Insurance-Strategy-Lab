@@ -4,6 +4,8 @@
 
 ## Trạng thái hiện hành
 
+**2026-11-29 — Sự cố chuyển nơi phục vụ (C18 RCA):** chép riêng file HTML sang nơi khác làm gãy 2 link PDF Manulife (link tương đối DEC-22). Từ nay chuyển/chép trang phải qua `scripts/deploy_static.py` (chép kèm tài sản, kiểm 0 link gãy, `--verify-base` gọi thật mọi link) — có test tái lập `tests/test_deploy_static.py`. Gốc rễ kiến trúc còn mở: 2 PDF chưa lên R2 (thiếu `CF_W24_TOKEN` trên máy này).
+
 **2026-11-29 — C17 (DEC-34): sửa 5 điểm sau review designer + UI/UX** — một tên cho mỗi phần; 6 thẻ ngay sau đề bài (điện thoại: thẻ đầu ở ~1.370px, trước ~4.500px); Thí điểm trích Package A 06; Cơ chế & chi phí theo nhân quả, bỏ bảng điểm trùng ở phần Đề xuất; vùng chạm ≥ 44px, thanh ✕ một dòng. “chị Nhi” → “khách hàng” trên sản phẩm giao. Bộ kiểm `qa-claude/c17/probe_c17.py` + hồi quy C16 đạt 4/4 tổ hợp; 60/60; 211 test. Public Demo vẫn còn tên khách (chưa dựng lại, chờ TJ). Chưa có kiểm toán độc lập; chưa bàn giao khách.
 
 **2026-11-29 — C16 (DEC-33): bố cục 6 thẻ kiểu Portfolio W17** trên bản chính thức duy nhất (Báo cáo). Trang đầu = câu hỏi & câu trả lời + 6 thẻ; mỗi thẻ mở màn hình riêng có nút ✕. Bộ kiểm chốt trước `qa-claude/c16/probe_c16.py` (ngoài repo) đạt 4/4 tổ hợp; hồi quy 60/60, 36 tổ hợp, 0 lỗi JS. Chưa có kiểm toán độc lập; chưa bàn giao khách.
@@ -175,7 +177,7 @@ Khoanh vùng nhân quả — sửa ở đâu → đổi gì:
 **Sản phẩm trình bày cho chị Nhi:** `outputs/interactive/W24_Strategy_Lab.html` (1 file, mở trực tiếp hoặc qua localhost; dựng lại bằng `py -3 scripts/build_html.py`).
 - Slicer phương án (Song Hành ⭐ / Cân bằng / Thưởng Theo Chất / Tự chỉnh), thanh K2 50–95%, 9 tab: Tổng quan, Thu nhập theo tầng, Chi phí & ROI, Chấm điểm, Tự chỉnh thông số, So sánh cơ chế, Cách tính, Bằng chứng, Giả định & giới hạn.
 - Phương án đề xuất tính trực tiếp bằng `web/engine.js`; `tests/test_web_parity.py` so 240 ca với Python (đạt, lệch < 0,02tr do làm tròn). Trang tự kiểm 60 ca mẫu khi mở.
-- Bằng chứng: 7 PDF trên R2 qua Worker chỉ-đọc `tj-w24-evidence` (DEC-11), link mở đúng trang `#page=N`. Kiểm mẫu độc lập 14/112 quy tắc: 14/14 khớp (`qa/spot-check-14-rules.md`).
+- Bằng chứng: 9 PDF — 7 trên R2 qua Worker chỉ-đọc `tj-w24-evidence` (DEC-11), 0046M01/0047M01 link tương đối vào repo (DEC-22, chỉ chạy khi trang phục vụ từ repo), link mở đúng trang `#page=N`. Kiểm mẫu độc lập 14/112 quy tắc: 14/14 khớp (`qa/spot-check-14-rules.md`).
 
 **Mô hình (PROPOSAL / MODEL_OUTPUT, không phải ROI thực tế):**
 - Thu nhập đại lý 3 năm có tái tục (`scripts/agent_income_multiyear.py`, giả định chung 20%/10%). Phương án Cân bằng cũ trả thấp nhất thị trường ở mọi tầng.
