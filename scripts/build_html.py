@@ -350,7 +350,8 @@ def main(argv=None) -> int:
     args = sys.argv[1:] if argv is None else argv
     public, report = "--public" in args, "--report" in args
     manifest = json.loads((REPO / "infra/evidence-worker/manifest.json").read_text(encoding="utf-8"))
-    _fill_repo_pdf_urls(manifest)
+    if not public:   # DEC-36: chỉ bản nội bộ link thẳng PDF trong repo; bản công khai hiện "chưa có bản online"
+        _fill_repo_pdf_urls(manifest)
     plans = plan_params()
     data = {"generated": "2026-11-27", "k2_range": [K2_RANGE[0], K2_RANGE[-1]], "fyc_levels": FYC_LEVELS,
             "plans": plans, "competitors": competitor_data(), "knowledge": knowledge(manifest),

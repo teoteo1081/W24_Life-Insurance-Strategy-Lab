@@ -26,7 +26,11 @@ SECRET_PATTERNS = [r"sb_secret_[A-Za-z0-9_\-]+", r"SUPABASE_SERVICE_KEY", r"serv
 LOCAL_PATTERNS = [r"[A-Za-z]:\\\\?Users\\\\", r"[A-Za-z]:/Users/", r"file:///", r"/home/\w+/", r"%PDF-",
                   r"(?<![A-Za-z])[A-Za-z]:(?:\\\\|\\|/)(?:[A-Za-z0-9_.-]+(?:\\\\|\\|/))+",   # mọi đường dẫn ổ đĩa Windows (C:\…, D:/…)
                   r"[A-Za-z0-9._%+-]+@gmail\.com",
-                  r"zalo\.me/"]   # DEC-26: mọi link Zalo chỉ ở bản xem trước cục bộ cho tới khi TJ duyệt công khai
+                  r"zalo\.me/",   # DEC-26: mọi link Zalo chỉ ở bản xem trước cục bộ cho tới khi TJ duyệt công khai
+                  r"(?:\.\./)+private/"]   # DEC-36: bản công khai không được trỏ vào thư mục private/ (sự cố 0046M01/0047M01)
+# DEC-36: tài nguyên (ngoài 2 file HTML) được phép đi kèm khi chép trang sang nơi phục vụ khác — mặc định RỖNG (từ chối hết).
+# Thêm đường dẫn tương đối từ gốc repo vào đây chỉ khi TJ đã duyệt công bố tài nguyên đó.
+RELEASE_ASSETS: set = set()
 
 
 def _jwt_service_roles(text: str) -> list:

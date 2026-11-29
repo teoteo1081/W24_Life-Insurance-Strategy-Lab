@@ -1,18 +1,22 @@
-"""Đưa một trang HTML đã dựng sang nơi phục vụ khác mà không làm gãy link (C18, sau sự cố 0046M01/0047M01).
+"""Chép một trang công khai đã dựng sang nơi phục vụ khác — mặc định TỪ CHỐI (DEC-36).
 
-Sự cố: trang HTML coi là "1 file tự chứa" nhưng dữ liệu nhúng còn link tương đối `../../private/sources/...`
-(DEC-22) → chép riêng file HTML sang nơi khác thì 2 PDF Manulife thành 404.
+Bối cảnh: sự cố 0046M01/0047M01. Chép riêng file HTML làm gãy 2 link tương đối. Nhưng nếu tự động chép kèm
+mọi file được tham chiếu thì có thể đưa tài liệu nội bộ ra ngoài. Vì vậy script này:
 
-Script này:
-  1. tìm MỌI tham chiếu tương đối trong trang (thuộc tính href/src và trường "url" trong dữ liệu nhúng),
-  2. chép file được tham chiếu vào <đích>/assets/ và sửa tham chiếu cho khớp,
-  3. thêm thẻ noindex (trang không công bố),
-  4. KIỂM: không còn tham chiếu tương đối nào trỏ tới file không có ở đích;
-     tùy chọn --verify-base <URL đã phục vụ>: gọi thật mọi link (PDF nguồn, tài sản) phải trả 200.
+  * chỉ nhận trang nằm trong thư mục phát hành công khai `outputs/public/` (không nhận bản nội bộ),
+  * bắt trang qua trình quét có sẵn `check_public_build.scan` (secret, đường dẫn cục bộ, thư mục private, dấu vết nội bộ),
+  * mọi tham chiếu tương đối phải nằm trong danh sách duyệt `check_public_build.RELEASE_ASSETS` (mặc định RỖNG),
+    không bao giờ được nằm trong `private/` hay có dạng credentials (.env, khóa, token) — gặp là BLOCKED, không chép gì,
+  * `--dry-run`: in bản kê phát hành (trang, tài nguyên sẽ chép, tham chiếu bị chặn, link ngoài) mà không ghi file,
+  * chỉ ghi vào <đích>/index.html và <đích>/assets/<tên file>, đích không được nằm trong repo,
+  * `--verify-base <URL>`: sau khi đã phục vụ, gọi thật mọi link PDF nguồn và tài nguyên → phải 200.
+
+Thẻ noindex chỉ xin máy tìm kiếm không lập chỉ mục — KHÔNG phải kiểm soát truy cập: ai có link vẫn mở được.
 Địa chỉ nơi phục vụ chỉ truyền lúc chạy, KHÔNG ghi vào repo (repo đang công khai).
 
-Dùng: py -3 scripts/deploy_static.py <file.html> <thư-mục-đích> [--verify-base https://.../]
+Dùng: py -3 scripts/deploy_static.py <outputs/public/x.html> <thư-mục-đích> [--dry-run] [--verify-base URL]
       py -3 scripts/deploy_static.py --check <file.html đã triển khai>      # chỉ kiểm link gãy
+Mã thoát: 0 đạt · 1 link gãy / kiểm thật lỗi · 2 BLOCKED (chính sách phát hành)
 """
 from __future__ import annotations
 
@@ -24,10 +28,19 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin
 
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "scripts"))
+import check_public_build as CPB  # noqa: E402  (trình quét phát hành có sẵn — nguồn duy nhất của danh sách duyệt)
+
+PUBLIC_DIR = REPO / "outputs" / "public"
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
-# tham chiếu trong thuộc tính và trong JSON nhúng; bỏ qua http(s), mailto, #, data:, và chuỗi mẫu JS (${...})
 REF_RE = re.compile(r'(?P<pre>(?:\b(?:href|src)=|"url":)")(?P<ref>[^"#?]+)(?P<post>[#?][^"]*)?"')
 ABS_RE = re.compile(r'"url":"(https?://[^"#?]+)')
+SECRET_NAME_RE = re.compile(r"(^|[._-])(env|secret|token|key|credential|password)s?([._-]|$)|\.(pem|key|p12|pfx)$", re.I)
+
+
+class Blocked(Exception):
+    """Vi phạm chính sách phát hành — không được chép."""
 
 
 def _is_local(ref: str) -> bool:
@@ -44,20 +57,54 @@ def dangling(html_path: Path) -> list[str]:
     return [r for r in local_refs(html) if not (html_path.parent / unquote(r)).is_file()]
 
 
-def deploy(src: Path, dest_dir: Path) -> Path:
+def inventory(src: Path, *, release_root: Path = PUBLIC_DIR, allow: set | None = None, repo: Path = REPO, scan: bool = True) -> dict:
+    """Bản kê phát hành. Không ghi gì. Ném Blocked nếu vi phạm chính sách."""
+    allow = CPB.RELEASE_ASSETS if allow is None else allow
+    src = src.resolve()
+    if release_root.resolve() not in src.parents:
+        raise Blocked(f"chỉ được phát hành trang trong {release_root} (bản nội bộ không được chép ra ngoài): {src}")
+    if scan:
+        errs = CPB.scan(src)
+        if errs:
+            raise Blocked("trình quét bản công khai báo lỗi: " + "; ".join(errs))
     html = src.read_text(encoding="utf-8")
-    dest_dir.mkdir(parents=True, exist_ok=True)
-    mapping = {}
+    assets, blocked = {}, []
     for ref in local_refs(html):
         f = (src.parent / unquote(ref)).resolve()
-        if not f.is_file():
-            raise SystemExit(f"nguồn đã gãy trước khi triển khai: {ref}")
-        (dest_dir / "assets").mkdir(exist_ok=True)
+        try:
+            rel = f.relative_to(repo.resolve()).as_posix()
+        except ValueError:
+            blocked.append(f"{ref} → ngoài repo"); continue
+        if "private" in Path(rel).parts or SECRET_NAME_RE.search(f.name):
+            blocked.append(f"{ref} → {rel} (thư mục private / dạng credentials — luôn cấm)")
+        elif rel not in allow:
+            blocked.append(f"{ref} → {rel} (chưa có trong RELEASE_ASSETS — chưa được duyệt công bố)")
+        elif not f.is_file():
+            blocked.append(f"{ref} → {rel} (không tồn tại)")
+        else:
+            assets[ref] = f
+    if blocked:
+        raise Blocked("tham chiếu bị chặn: " + " | ".join(blocked))
+    return {"page": src, "assets": assets, "external": sorted(set(ABS_RE.findall(html)))}
+
+
+def deploy(src: Path, dest_dir: Path, *, dry_run: bool = False, **kw) -> Path | dict:
+    inv = inventory(src, **kw)
+    dest_dir = dest_dir.resolve()
+    if REPO.resolve() == dest_dir or REPO.resolve() in dest_dir.parents:
+        raise Blocked(f"đích không được nằm trong repo W24: {dest_dir}")
+    if dry_run:
+        return inv
+    html = Path(src).read_text(encoding="utf-8")
+    mapping = {}
+    for ref, f in inv["assets"].items():
+        (dest_dir / "assets").mkdir(parents=True, exist_ok=True)
         shutil.copy2(f, dest_dir / "assets" / f.name)
         mapping[ref] = "assets/" + quote(f.name)
     html = REF_RE.sub(lambda m: m.group("pre") + mapping.get(m.group("ref"), m.group("ref")) + (m.group("post") or "") + '"', html)
     if NOINDEX not in html:
         html = html.replace("<head>", "<head>\n" + NOINDEX, 1)
+    dest_dir.mkdir(parents=True, exist_ok=True)
     out = dest_dir / "index.html"
     out.write_text(html, encoding="utf-8", newline="")
     bad = dangling(out)
@@ -67,7 +114,6 @@ def deploy(src: Path, dest_dir: Path) -> Path:
 
 
 def verify_live(html_path: Path, base: str) -> list[str]:
-    """Gọi thật mọi link PDF nguồn (tuyệt đối) và mọi tài sản tương đối trên nơi phục vụ; trả về danh sách lỗi."""
     html = html_path.read_text(encoding="utf-8")
     urls = sorted(set(ABS_RE.findall(html)) | {urljoin(base, r) for r in local_refs(html)})
     errs = []
@@ -87,16 +133,25 @@ def main() -> int:
     ap.add_argument("src")
     ap.add_argument("dest", nargs="?")
     ap.add_argument("--verify-base")
+    ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     if a.check:
         bad = dangling(Path(a.src))
         print("link gãy:", bad or "0")
         return 1 if bad else 0
-    out = deploy(Path(a.src), Path(a.dest))
-    print(f"đã triển khai {out} · tài sản chép kèm: {len(local_refs(Path(a.src).read_text(encoding='utf-8')))} · link gãy: 0")
+    try:
+        res = deploy(Path(a.src), Path(a.dest or "."), dry_run=a.dry_run)
+    except Blocked as e:
+        print("BLOCKED —", e)
+        return 2
+    if a.dry_run:
+        print(f"BẢN KÊ PHÁT HÀNH (dry-run, chưa ghi gì)\n  trang: {res['page']}\n  tài nguyên sẽ chép: {[str(p) for p in res['assets'].values()] or 'không có'}"
+              f"\n  link ngoài (kho bằng chứng…): {len(res['external'])}\n  lưu ý: noindex không phải kiểm soát truy cập")
+        return 0
+    print(f"đã triển khai {res} · tài nguyên chép kèm: 0 ngoài danh sách duyệt · link gãy: 0")
     if a.verify_base:
-        errs = verify_live(out, a.verify_base)
+        errs = verify_live(res, a.verify_base)
         print("kiểm link thật:", errs or "tất cả 200")
         return 1 if errs else 0
     return 0
