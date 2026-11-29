@@ -1,8 +1,8 @@
 # 05 — Phân tích tài chính, hòa vốn và độ nhạy
 
-> **Package A — tài liệu trả bài.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng (`MODEL_OUTPUT`) hoặc đề xuất (`PROPOSAL`), **chưa được kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.
+> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]`. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
 
-**Định nghĩa:** *Chi phí thu nhập kênh đại lý / FYP* = hoa hồng + thưởng + phí quản lý năm đầu (tiền được hưởng). *Chi phí phân phối / FYP* = chỉ số trên + văn phòng, đào tạo, tuyển dụng, marketing, công nghệ — **phần thêm = `UNKNOWN`**. **Chi phí/FYP không phải ROI.** ROI thật = `UNKNOWN`. Số Chubb tầng lãnh đạo và tổng chi giả định Giám đốc vùng (RD) đủ điều kiện hưởng và cả khu vực thuộc nhánh trực tiếp — phạm vi này chưa xác lập, xem `07` mục 0.
+**Định nghĩa:** *Chi phí thu nhập kênh đại lý / FYP* = hoa hồng + thưởng + phí quản lý năm đầu (tiền được hưởng). *Chi phí phân phối / FYP* = chỉ số trên + văn phòng, đào tạo, tuyển dụng, marketing, công nghệ — **phần thêm = *(chưa có dữ liệu)***. **Chi phí/FYP không phải ROI.** ROI thật = *(chưa có dữ liệu)*. Số Chubb tầng lãnh đạo và tổng chi giả định Giám đốc vùng (RD) đủ điều kiện hưởng và cả khu vực thuộc nhánh trực tiếp — phạm vi này chưa xác lập, xem `07` mục 0.
 
 ## 1. Chi phí thu nhập kênh đại lý / FYP theo kịch bản (K2 85%)
 
@@ -20,22 +20,22 @@
 
 | Phương án | Kịch bản | Tổng chi/tháng | Trong đó cố định | Dòng tiền năm 1 theo lịch giả định/tháng | Tỷ trọng định mức có điều kiện |
 |---|---|---:|---:|---:|---:|
-| AIA Alpha | HIGH | 739,6 | 24,0 | 645,4 | 3,2% |
-| AIA Alpha | CONS | 107,7 | 22,7 | 102,1 | 21,0% |
-| Chubb Life | HIGH | 1.098,3 | 45,0 | 1.059,9 | 4,1% |
-| Chubb Life | CONS | 124,3 | 22,5 | 120,6 | 18,1% |
-| Manulife | HIGH | 686,7 | 45,5 | 661,1 | 6,6% |
-| Manulife | CONS | 75,5 | 0,0 | 75,5 | 0,0% |
-| Chính sách Đề xuất 2026 | HIGH | 822,0 | 86,4 | 727,2 | 10,5% |
-| Chính sách Đề xuất 2026 | CONS | 105,5 | 6,0 | 90,7 | 5,7% |
+| AIA Alpha | Năng suất cao | 739,6 | 24,0 | 645,4 | 3,2% |
+| AIA Alpha | Thận trọng | 107,7 | 22,7 | 102,1 | 21,0% |
+| Chubb Life | Năng suất cao | 1.098,3 | 45,0 | 1.059,9 | 4,1% |
+| Chubb Life | Thận trọng | 124,3 | 22,5 | 120,6 | 18,1% |
+| Manulife | Năng suất cao | 686,7 | 45,5 | 661,1 | 6,6% |
+| Manulife | Thận trọng | 75,5 | 0,0 | 75,5 | 0,0% |
+| Chính sách Đề xuất 2026 | Năng suất cao | 822,0 | 86,4 | 727,2 | 10,5% |
+| Chính sách Đề xuất 2026 | Thận trọng | 105,5 | 6,0 | 90,7 | 5,7% |
 
-*Dòng tiền năm 1 theo lịch giả định* (kỳ tháng 1–12, trước thuế, không có số dư năm trước): AIA PAF+ và Chubb RD dời khoản tháng 12, quý 4 (và phí thâm niên PAF+) sang năm 2; phần trả chậm có điều kiện (AIA CQL, Manulife PSM+/UM+) tách khỏi năm 1; các khoản tháng/quý còn lại của AIA CQL và Manulife PSM+/UM+ chưa có lịch chi đối soát nên tính theo tiền được hưởng (kỳ chi `UNKNOWN`). *Tỷ trọng định mức có điều kiện* = các khoản trả theo biểu tiền khi đạt KPI (phí cơ bản, trợ cấp…) ÷ tổng chi mô phỏng cùng kịch bản. Chubb: kịch bản coi cả khu vực là nhánh trực tiếp của Giám đốc vùng (RD) và RD đủ điều kiện hưởng; nhánh thật và cổng duy trì = `UNKNOWN` (`07` mục 0).
+*Dòng tiền năm 1 theo lịch giả định* (kỳ tháng 1–12, trước thuế, không có số dư năm trước): AIA PAF+ và Chubb RD dời khoản tháng 12, quý 4 (và phí thâm niên PAF+) sang năm 2; phần trả chậm có điều kiện (AIA CQL, Manulife PSM+/UM+) tách khỏi năm 1; các khoản tháng/quý còn lại của AIA CQL và Manulife PSM+/UM+ chưa có lịch chi đối soát nên tính theo tiền được hưởng (kỳ chi *(chưa có dữ liệu)*). *Tỷ trọng định mức có điều kiện* = các khoản trả theo biểu tiền khi đạt KPI (phí cơ bản, trợ cấp…) ÷ tổng chi mô phỏng cùng kịch bản. Chubb: kịch bản coi cả khu vực là nhánh trực tiếp của Giám đốc vùng (RD) và RD đủ điều kiện hưởng; nhánh thật và cổng duy trì = *(chưa có dữ liệu)* (`07` mục 0).
 
 *Trả trong năm đầu* = cơ sở năm thứ nhất (không có khoản năm trước mang sang); với văn phòng đã ổn định nhiều năm, tiền trả hằng năm ≈ tiền được hưởng. Không dùng chênh lệch tỷ trọng tiền mặt giữa các hãng làm bằng chứng thanh khoản tốt hơn.
 
 ## 3. Hòa vốn: đóng góp kinh tế tối thiểu
 
-Để chỉ riêng chi phí thu nhập kênh đại lý được bù, **biên đóng góp của sản phẩm trước chi phí phân phối** (theo chuẩn Actuarial) phải ≥ tỷ lệ chi phí/FYP ở bảng §1, cộng thêm chi phí phân phối khác (`UNKNOWN`). Ví dụ Đề xuất: ≥ 68,5% FYP (High), ≥ 55,0% (Conservative). Biên VNB thật chưa có → hòa vốn kinh tế = `UNKNOWN`.
+Để chỉ riêng chi phí thu nhập kênh đại lý được bù, **biên đóng góp của sản phẩm trước chi phí phân phối** (theo chuẩn Actuarial) phải ≥ tỷ lệ chi phí/FYP ở bảng §1, cộng thêm chi phí phân phối khác (*chưa có dữ liệu*). Ví dụ Đề xuất: ≥ 68,5% FYP (High), ≥ 55,0% (Conservative). Biên VNB thật chưa có → hòa vốn kinh tế = *(chưa có dữ liệu)*.
 
 ## 4. Độ nhạy (bán đều 26,7tr FYP/ĐL, High)
 

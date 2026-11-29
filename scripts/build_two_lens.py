@@ -76,7 +76,7 @@ SIX = {
         "Hợp đồng mất hiệu lực: thu hồi 100% hoa hồng; hủy/từ chối: thu hồi thu nhập tương ứng [0046M01_2026 : 9-10]",
     ],
     "Hybrid": [
-        "Đại lý 2 đường ray: Full-time (cam kết) / Part-time (thuần biến phí) — `PROPOSAL` (hybrid_scheme.py)",
+        "Đại lý 2 đường ray: Full-time (cam kết) / Part-time (thuần biến phí) — `PROPOSAL` (mô hình đề xuất)",
         "Hoa hồng 30% FYP năm đầu (`ASSUMPTION`, như 3 hãng trong mô hình); thưởng tháng trên FYC tháng",
         "Thưởng tháng 5 bậc 10,24% → 48,64% FYC (ngưỡng FYC 5 / 12 / 22 / 35 / 55 tr); Full-time thêm trợ cấp 3 tr/tháng (Vùng I) khi đạt quota 30 tr FYP và ≥2 hợp đồng — `PROPOSAL`",
         "Thưởng × hệ số K2 liên tục (sàn 60%); trợ cấp chỉ khi K2 ≥80%; ngưỡng giãn theo vùng (100/89/78/70%) — `PROPOSAL`",

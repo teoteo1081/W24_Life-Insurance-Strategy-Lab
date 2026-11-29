@@ -9,6 +9,7 @@ Dùng:  py -3 scripts/build_client_package.py
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -61,7 +62,7 @@ FYC_RATE = 0.30
 
 # ---- Kịch bản (SYNTHETIC ASSUMPTION — thay bằng dữ liệu DN đích khi có; KHÔNG phải benchmark) ----
 SCENARIOS = {
-    "HIGH": {"name": "High — văn phòng chuyên nghiệp năng suất cao (mô hình W24 hiện hành)",
+    "HIGH": {"name": "High — văn phòng chuyên nghiệp năng suất cao (khu vực chuẩn)",
              "mix": [(n, f) for _, n, f in P2.PRODUCTIVITY_MIX]},
     "BASE": {"name": "Base — giả định tổng hợp", "mix": [(18, 0.0), (14, 7.0), (10, 17.0), (3, 45.0)]},
     "CONS": {"name": "Conservative — giả định tổng hợp", "mix": [(27, 0.0), (10, 5.0), (6, 12.0), (2, 35.0)]},
@@ -184,9 +185,8 @@ def compute() -> dict:
 
 
 # ---------------------------------------------------------------- render ----------------------------------------------------------------
-COVER = ("> **Package A — tài liệu trả bài.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, "
-         "chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng (`MODEL_OUTPUT`) hoặc đề xuất (`PROPOSAL`), "
-         "**chưa được kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.")
+COVER = ("> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, "
+         "chỉ dẫn chiếu `[Mã văn bản : trang]`. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.")
 
 
 def tier_table(d):
@@ -214,7 +214,7 @@ def doc_exec(d):
     hs, bs, cs = (d["scenarios"][k]["stats"] for k in ("HIGH", "BASE", "CONS"))
     na = d["new_agent"]
     CV = content_vi()
-    L = ["# W24 — Tóm tắt điều hành: Chính sách thu nhập đại lý BHNT tại Việt Nam (Bước 1)", "", COVER, "",
+    L = ["# Tóm tắt điều hành: Chính sách thu nhập đại lý BHNT tại Việt Nam (Bước 1)", "", COVER, "",
          f"**① Nguyên văn đề bài** *(yêu cầu của khách hàng — trích nguyên văn, không chỉnh sửa)*: “{anchor_brief()}”", "",
          f"**② Mục tiêu kinh doanh** *({CV['text']['layer2_sub']})*:", "",
          *[f"{i}. {bind(x)}" for i, x in enumerate(CV["lists"]["objectives"], 1)], "",
@@ -222,7 +222,7 @@ def doc_exec(d):
          *[f"{i}. {bind(x)}" for i, x in enumerate(CV["lists"]["approach"], 1)], "",
          "**Trả lời ngắn:** ba hãng (AIA Alpha, Chubb Life, Manulife) dùng ba cách trả khác nhau, mỗi cách có điểm mạnh và rủi ro riêng. "
          "**Chưa có cơ sở để nói chính sách nào tốt nhất:** phạm vi khoản được tính giữa các hãng chưa tương đương, và chưa có dữ liệu thị trường "
-         "hay dữ liệu doanh nghiệp đích để đo kết quả thật. W24 đề xuất một **chiến lược theo bối cảnh doanh nghiệp**, trong đó "
+         "hay dữ liệu doanh nghiệp đích để đo kết quả thật. Nhóm tư vấn đề xuất một **chiến lược theo bối cảnh doanh nghiệp**, trong đó "
          "*Chính sách Đề xuất 2026* (Balanced Hybrid) là **ứng viên thí điểm có điều kiện** cho doanh nghiệp đang mở rộng hoặc đã có kênh đại lý.", "",
          "## 1. Chính sách thu nhập giữa các công ty khác nhau thế nào?", "",
          "| | AIA Alpha | Chubb Life | Manulife |", "|---|---|---|---|",
@@ -368,7 +368,7 @@ def doc_feasibility(d):
 def doc_options(d):
     sc = d["scenarios"]
     L = ["# 04 — Ba phương án chiến lược, khuyến nghị và đánh đổi", "", COVER, "",
-         "Không xây 3 engine riêng. *Balanced Hybrid* = Chính sách Đề xuất 2026 (có số mô phỏng). *Quality First* kế thừa hướng «Song Hành siết K2 / Thưởng Theo Chất» đã thử ở mô hình 1 vùng. "
+         "Ba hướng dùng chung một khung tính, không dựng ba mô hình riêng. *Balanced Hybrid* = Chính sách Đề xuất 2026 (có số mô phỏng). *Quality First* kế thừa các biến thể siết K2 / thưởng theo chất lượng đã thử ở mô hình 1 vùng đời trước. "
          "*Growth First* **chỉ ở mức thiết kế, không có số**.", "",
          "| | Growth First | Quality First | Balanced Hybrid (Đề xuất 2026) |", "|---|---|---|---|",
          "| Hành vi muốn có | Tuyển nhanh, ra HĐ đầu tiên sớm, bán đều | Bán đúng nhu cầu, giữ HĐ, chăm sóc tái tục | Bán đều có chất lượng; quản lý xây đội |",
@@ -386,6 +386,15 @@ def doc_options(d):
          "3. **Trưởng thành:** nghiêng *Quality First* khi đã có dữ liệu persistency; kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi.", "",
          "Chính sách Đề xuất 2026 **không phải phương án thắng mặc định**: trong mô phỏng, động lực bán thêm thấp hơn 3 hãng đã mô hình hóa và tổng chi thu nhập kênh/FYP cao hơn AIA và Manulife ở kịch bản High, "
          "đổi lại chi trả co mạnh khi K2 xấu (−" + vn(d["payout_drop"]["Hybrid"]) + "% khi K2 85%→65%, độ nhạy chi phí mô phỏng — chưa phải bằng chứng chất lượng kinh doanh).", "",
+         "## Khung triển khai cho kênh đang mở rộng (định tính — mức cụ thể do doanh nghiệp đặt ở Bước 2)", "",
+         "**Gói chuyển đổi cho quản lý tuyển từ hãng khác.** Thành phần: (1) bù một phần thu nhập trả chậm mà người đó mất ở hãng cũ, chỉ cho phần có chứng từ; "
+         "(2) chi theo đợt, gắn chỉ tiêu tuyển và giữ đội, chất lượng hợp đồng (K2) của đội; (3) điều khoản thu hồi nếu nghỉ sớm, thời hạn do doanh nghiệp đặt; "
+         "(4) trần tổng gói và tính vào quỹ thu nhập kênh để không vượt trần chi. Định mức và thời hạn = chưa có dữ liệu — cần bảng lương và dữ liệu tuyển dụng của doanh nghiệp.", "",
+         "**Truyền thông về trần tổng chi 75%.** Công bố trước công thức và ví dụ cá nhân; cảnh báo sớm theo tháng khi quỹ tiến gần trần; "
+         "điều chỉnh áp cho kỳ sau, không hồi tố phần đã công bố; kênh hỏi đáp cho quản lý; theo dõi tỷ lệ nghỉ việc của đội năng suất cao.", "",
+         "**Rủi ro vận hành của cơ chế co quỹ khi chạm trần** (phản biện từ góc nhìn kênh bán): co thưởng và phí quản lý giữa kỳ có thể gây phản ứng mạnh của đội ngũ, "
+         "nhất là khi nguyên nhân là cơ cấu sản phẩm toàn công ty. Đây là rủi ro cần kiểm trong thí điểm, cùng hai phương án thay thế để so sánh: "
+         "(a) trần tính theo năm, phần vượt điều chỉnh vào biểu của năm sau; (b) trích trước quỹ đệm dự phòng để không co thu nhập trong năm. Thiết kế hiện tại chưa đổi.", "",
          "## Đánh đổi giữa Tăng trưởng doanh số · Chất lượng kinh doanh · Hiệu quả đầu tư (ROI) — phần chi phí mô phỏng (Đề xuất 2026, K2 85%)", "",
          "| Kịch bản | Tổng chi / FYP | Tỷ trọng định mức có điều kiện | Trả trong năm đầu | Rổ Điều 52 |", "|---|---:|---:|---:|---:|"]
     for k in ("HIGH", "BASE", "CONS"):
@@ -415,7 +424,7 @@ def doc_financial(d):
     for s in SCHEMES:
         for k in ("HIGH", "CONS"):
             r = sc[k]["schemes"][s]
-            L.append(f"| {NAME[s]} | {k} | {vn(r['total_y'] / 12)} | {vn(r['fixed_y'] / 12)} | {vn(r['cash_y'] / 12)} | {pct(r['fixed_share'])} |")
+            L.append(f"| {NAME[s]} | {SCEN_VI[k]} | {vn(r['total_y'] / 12)} | {vn(r['fixed_y'] / 12)} | {vn(r['cash_y'] / 12)} | {pct(r['fixed_share'])} |")
     L += ["", "*Dòng tiền năm 1 theo lịch giả định* (kỳ tháng 1–12, trước thuế, không có số dư năm trước): AIA PAF+ và Chubb RD dời khoản tháng 12, quý 4 (và phí thâm niên PAF+) sang năm 2; phần trả chậm có điều kiện (AIA CQL, Manulife PSM+/UM+) tách khỏi năm 1; các khoản tháng/quý còn lại của AIA CQL và Manulife PSM+/UM+ chưa có lịch chi đối soát nên tính theo tiền được hưởng (kỳ chi `UNKNOWN`). *Tỷ trọng định mức có điều kiện* = các khoản trả theo biểu tiền khi đạt KPI (phí cơ bản, trợ cấp…) ÷ tổng chi mô phỏng cùng kịch bản. Chubb: kịch bản coi cả khu vực là nhánh trực tiếp của Giám đốc vùng (RD) và RD đủ điều kiện hưởng; nhánh thật và cổng duy trì = `UNKNOWN` (`07` mục 0).", "", "*Trả trong năm đầu* = cơ sở năm thứ nhất (không có khoản năm trước mang sang); với văn phòng đã ổn định nhiều năm, tiền trả hằng năm ≈ tiền được hưởng. "
           "Không dùng chênh lệch tỷ trọng tiền mặt giữa các hãng làm bằng chứng thanh khoản tốt hơn.", "",
           "## 3. Hòa vốn: đóng góp kinh tế tối thiểu", "",
@@ -511,6 +520,16 @@ def doc_limits(d):
             "| Ý kiến Pháp chế | Cổng pháp lý | Legal |"]
 
 
+SCEN_VI = {"HIGH": "Năng suất cao", "BASE": "Cơ sở", "CONS": "Thận trọng"}
+DOC_DESC = {
+    "01_Executive_Summary.md": "Tóm tắt điều hành: câu trả lời cho đề bài theo 3 mục tiêu, khuyến nghị theo bối cảnh, thí điểm",
+    "02_Competitor_Comparison.md": "So sánh AIA, Chubb Life, Manulife: thu nhập theo tầng, góc nhìn người bán và doanh nghiệp, học từ đối thủ",
+    "03_Vietnam_Market_Feasibility.md": "Mức phù hợp với thị trường Việt Nam: năng suất, thu nhập đại lý mới, rủi ro theo kịch bản",
+    "04_Strategic_Options_and_Recommendation.md": "Ba hướng chính sách, khuyến nghị theo giai đoạn doanh nghiệp, khung triển khai cho kênh đang mở rộng",
+    "05_Financial_Scenarios_Breakeven.md": "Chi phí thu nhập kênh, dòng tiền năm 1, hòa vốn và cách đo ROI thật",
+    "06_Pilot_Proposal.md": "Thiết kế thí điểm có văn phòng đối chứng, chỉ số, ngưỡng dừng, điều kiện mở rộng",
+    "07_Limitations_and_Required_Data.md": "Giới hạn của phân tích và dữ liệu doanh nghiệp cần cung cấp",
+}
 DOCS = {"01_Executive_Summary.md": doc_exec, "02_Competitor_Comparison.md": doc_competitor,
         "03_Vietnam_Market_Feasibility.md": doc_feasibility, "04_Strategic_Options_and_Recommendation.md": doc_options,
         "05_Financial_Scenarios_Breakeven.md": doc_financial, "06_Pilot_Proposal.md": doc_pilot,
@@ -527,16 +546,37 @@ def headline(d) -> dict:
     return h
 
 
+# TJ 2026-11-29 (quyết định A): khách đọc nhãn phân loại bằng tiếng Việt; nghĩa giữ nguyên (Từ điển ghi nhãn gốc).
+LABEL_VI = [("SYNTHETIC ASSUMPTION", "giả định tổng hợp"), ("VERIFIED_FACT", "theo văn bản gốc"), ("VERIFIED FACT", "theo văn bản gốc"), ("SOURCE_NOT_VERIFIED", "chưa đối chiếu nguồn"),
+            ("SOURCE_CLAIM", "nguồn thứ cấp"), ("SOURCE CLAIM", "nguồn thứ cấp"), ("CONFLICTING_EVIDENCE", "nguồn mâu thuẫn"),
+            ("CONFLICTING EVIDENCE", "nguồn mâu thuẫn"), ("MODEL_OUTPUT", "mô phỏng"), ("PROPOSAL", "đề xuất"), ("ASSUMPTION", "giả định"),
+            ("HYPOTHESIS", "giả thuyết"), ("UNKNOWN", "chưa có dữ liệu"), ("CONDITIONAL", "có điều kiện"), ("NEED VALIDATION", "cần kiểm chứng"),
+            ("ADOPT", "áp dụng"), ("ADAPT", "cải tiến"), ("AVOID", "tránh")]
+
+
+def vn_labels(text: str) -> str:
+    text = text.replace("DRAFT — RESEARCH USE ONLY — NOT APPROVED FOR AUTOMATED PILOT OR DEPLOYMENT DECISIONS",
+                        "Bản nghiên cứu — chưa dùng cho quyết định thí điểm hay triển khai").replace("DRAFT — RESEARCH USE ONLY", "bản nghiên cứu")
+    text = text.replace("`DRAFT — RESEARCH USE ONLY`", "*bản nghiên cứu*")
+    text = re.sub(r"`(DRAFT — RESEARCH USE ONLY[^`]*)`", r"**", text)
+    for en, vi in LABEL_VI:
+        text = re.sub(rf"`{re.escape(en)}`", f"*({vi})*", text)
+        text = re.sub(rf"(?<![A-Za-z_]){re.escape(en)}(?![A-Za-z_])", vi, text)
+    text = re.sub(r"`([Bb]ản nghiên cứu[^`]*)`", r"*\1*", text)
+    text = re.sub(r"\(\*\(([^()*]+)\)\*", r"(*\1*", text)   # "(`X`, …" → "(*x*, …", tránh ngoặc kép
+    return text
+
+
 def main() -> int:
     d = compute()
     OUT.mkdir(parents=True, exist_ok=True)
-    readme = ["# Package A — Gói trả bài Bước 1 (khách hàng)", "", COVER, "",
-              "| File | Nội dung |", "|---|---|"] + [f"| `{f}` | {fn.__doc__ or ''} |" for f, fn in DOCS.items()] + [
+    readme = ["# Bộ tài liệu phân tích Bước 1", "", COVER, "",
+              "| File | Nội dung |", "|---|---|"] + [f"| `{f}` | {DOC_DESC[f]} |" for f in DOCS] + [
               "", "Mọi con số trong gói được sinh từ cùng mô hình tính với trang tương tác, không nhập tay.",
-              "Package B (working papers nội bộ) **không** nằm trong gói này."]
-    (OUT / "00_README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
+              "Hồ sơ làm việc nội bộ của nhóm tư vấn không nằm trong bộ tài liệu này."]
+    (OUT / "00_README.md").write_text(vn_labels("\n".join(readme)) + "\n", encoding="utf-8")
     for f, fn in DOCS.items():
-        (OUT / f).write_text("\n".join(fn(d)) + "\n", encoding="utf-8")
+        (OUT / f).write_text(vn_labels("\n".join(fn(d))) + "\n", encoding="utf-8")
     (OUT / "client_numbers.json").write_text(json.dumps({"headline": headline(d), "data": d}, ensure_ascii=False, indent=1, default=str),
                                              encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)} ({len(DOCS) + 2} files)")

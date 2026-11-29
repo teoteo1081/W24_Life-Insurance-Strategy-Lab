@@ -1,6 +1,6 @@
 # 06 — Đề xuất thí điểm và tiêu chí thành công
 
-> **Package A — tài liệu trả bài.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng (`MODEL_OUTPUT`) hoặc đề xuất (`PROPOSAL`), **chưa được kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.
+> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]`. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
 
 ## 1. Câu hỏi thí điểm
 
@@ -13,7 +13,7 @@
 
 - Đơn vị: **văn phòng** (không phải từng đại lý, để tránh so bì trong cùng văn phòng). Ghép cặp theo vùng, quy mô, năng suất và persistency 6–12 tháng trước; ngẫu nhiên hóa trong cặp nếu được.
 - Phân tích chênh lệch kép (DiD) so với văn phòng đối chứng; kiểm xu hướng song song trước thí điểm.
-- 2–4 văn phòng mỗi nhánh chỉ phát hiện được hiệu ứng **lớn**; mức tác động tối thiểu phát hiện được = `UNKNOWN` cho tới khi có phương sai nền.
+- 2–4 văn phòng mỗi nhánh chỉ phát hiện được hiệu ứng **lớn**; mức tác động tối thiểu phát hiện được = *(chưa có dữ liệu)* cho tới khi có phương sai nền.
 - Thời lượng 6–12 tháng; đọc sớm sau 1 quý (chỉ báo sớm); persistency kết luận ở tháng 13–15.
 
 ## 3. Điều kiện vào thí điểm (checklist, do TJ/Finance/Legal cung cấp)

@@ -1817,11 +1817,11 @@
   {
    "abbr": "Hybrid",
    "english": "Hybrid Scheme",
-   "vietnamese": "Chính sách Lai VN 2026 (đề xuất W24): 2 đường ray Full-time / Part-time, chốt K2 ≥80%, trần tổng chi 75% FYP",
+   "vietnamese": "Chính sách Lai VN 2026 (đề xuất của nhóm tư vấn): 2 đường ray Full-time / Part-time, chốt K2 ≥80%, trần tổng chi 75% FYP",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Hybrid compensation design",
    "note": "PROPOSAL — tham số ở model/compensation/hybrid_scheme.py; báo cáo 03_De_Xuat_Chinh_Sach_Lai_VN2026.md",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -1835,7 +1835,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Geographic quota adjustment",
    "note": "PROPOSAL của TJ; hệ số giãn mọi ngưỡng FYP/FYC, không đổi tỷ lệ %",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -1849,7 +1849,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Tầng 1B — Đại lý toàn thời gian",
    "note": "Phần cố định duy nhất của đại lý trong Chính sách Lai",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -1866,7 +1866,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Tầng 1 — Đại lý cá nhân",
    "note": "Không phát sinh định phí cho người bán không đều",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -1883,7 +1883,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Sales target",
    "note": "Nhân hệ số vùng: Vùng 2 24,8tr; Vùng 3 20,2tr",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -1897,7 +1897,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Compensation design scorecard",
    "note": "4 trụ cột tính bằng công thức; Vận hành & Pháp lý là đánh giá, không cộng vào tổng; điểm Chính sách Đề xuất 2026 là tự chấm",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -1910,7 +1910,7 @@
    "vietnamese": "Chính sách thu nhập hiện hành của doanh nghiệp đích — dùng làm nhóm đối chứng khi đo hiệu quả tăng thêm",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Baseline / control policy",
-   "note": "Dữ liệu BAU của doanh nghiệp đích chưa có (UNKNOWN) — xem Package A 05 §5",
+   "note": "Dữ liệu BAU của doanh nghiệp đích chưa có (UNKNOWN) — xem tài liệu 05 §5",
    "group": "Chỉ số",
    "companies": [
     "Chung"
@@ -1955,7 +1955,7 @@
    "vietnamese": "Thu hồi hoa hồng/thưởng đã trả khi hợp đồng bị hủy sớm",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Chargeback",
-   "note": "Cả 3 hãng có điều khoản thu hồi khi hợp đồng hủy (Package A 01 §3); mức và thời hạn khác nhau theo văn bản từng hãng",
+   "note": "Cả 3 hãng có điều khoản thu hồi khi hợp đồng hủy (tài liệu 01 §3); mức và thời hạn khác nhau theo văn bản từng hãng",
    "group": "Chỉ số",
    "companies": [
     "Chung"
@@ -2014,8 +2014,8 @@
    "vietnamese": "Hướng chiến lược ưu tiên tuyển nhanh, ra hợp đồng đầu tiên sớm, bán đều; hỗ trợ khởi nghiệp có điều kiện, thu hồi khi hủy",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Strategic option",
-   "note": "Chỉ ở mức thiết kế, chưa có số mô phỏng (Package A 04)",
-   "group": "Đề xuất W24",
+   "note": "Chỉ ở mức thiết kế, chưa có số mô phỏng (tài liệu 04)",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2028,8 +2028,8 @@
    "vietnamese": "Hướng chiến lược ưu tiên bán đúng nhu cầu và giữ hợp đồng: hệ số K2 mạnh, phần trả chậm lớn",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Strategic option",
-   "note": "Kế thừa hướng Song Hành siết K2 đã thử ở mô hình 1 vùng (Package A 04)",
-   "group": "Đề xuất W24",
+   "note": "Kế thừa hướng Song Hành siết K2 đã thử ở mô hình 1 vùng (tài liệu 04)",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2042,8 +2042,8 @@
    "vietnamese": "Hướng cân bằng, chính là Chính sách Đề xuất 2026: thưởng tháng 5 bậc, trợ cấp Full-time khi đạt quota, hệ số K2 liên tục, trần tổng chi thu nhập kênh 75% FYP",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Strategic option",
-   "note": "Có số mô phỏng; PROPOSAL, chưa ban hành (Package A 04)",
-   "group": "Đề xuất W24",
+   "note": "Có số mô phỏng; PROPOSAL, chưa ban hành (tài liệu 04)",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2056,8 +2056,8 @@
    "vietnamese": "Mốc 1 — cá nhân, 30 triệu FYP/tháng (thu nhập cá nhân, gồm tự bán)",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Tầng 1 — Đại lý",
-   "note": "Mốc so sánh chuẩn hóa của W24 (trang So sánh)",
-   "group": "Đề xuất W24",
+   "note": "Mốc so sánh chuẩn hóa của nhóm tư vấn (trang So sánh)",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2070,8 +2070,8 @@
    "vietnamese": "Mốc 2 — nhóm 6 người, 150 triệu FYP/tháng (phí quản lý thuần, không gồm tự bán)",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Tầng 2 — Trưởng nhóm",
-   "note": "Mốc so sánh chuẩn hóa của W24",
-   "group": "Đề xuất W24",
+   "note": "Mốc so sánh chuẩn hóa của nhóm tư vấn",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2084,8 +2084,8 @@
    "vietnamese": "Mốc 3 — ban 15 người, 450 triệu FYP/tháng (phí quản lý thuần)",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Tầng 3 — Trưởng ban",
-   "note": "Mốc so sánh chuẩn hóa của W24",
-   "group": "Đề xuất W24",
+   "note": "Mốc so sánh chuẩn hóa của nhóm tư vấn",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2098,8 +2098,8 @@
    "vietnamese": "Mốc 4 — khu vực 45 người, 1,2 tỷ FYP/tháng (phí quản lý thuần)",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Tầng 4 — Lãnh đạo khu vực",
-   "note": "Mốc so sánh chuẩn hóa của W24",
-   "group": "Đề xuất W24",
+   "note": "Mốc so sánh chuẩn hóa của nhóm tư vấn",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2112,8 +2112,8 @@
    "vietnamese": "Tầng 1 — đại lý (thu nhập cá nhân, 30 triệu FYP/tháng)",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "M1",
-   "note": "Cùng mốc với M1; dùng trong Package A",
-   "group": "Đề xuất W24",
+   "note": "Cùng mốc với M1; dùng trong Bộ tài liệu",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2126,8 +2126,8 @@
    "vietnamese": "Tầng 2 — trưởng nhóm 5 đại lý (phí quản lý thuần)",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "M2",
-   "note": "Cùng mốc với M2; dùng trong Package A",
-   "group": "Đề xuất W24",
+   "note": "Cùng mốc với M2; dùng trong Bộ tài liệu",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2140,8 +2140,8 @@
    "vietnamese": "Tầng 3 — trưởng ban 15 đại lý (phí quản lý thuần)",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "M3",
-   "note": "Cùng mốc với M3; dùng trong Package A",
-   "group": "Đề xuất W24",
+   "note": "Cùng mốc với M3; dùng trong Bộ tài liệu",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2154,8 +2154,8 @@
    "vietnamese": "Tầng 4 — lãnh đạo khu vực 45 đại lý (phí quản lý thuần)",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "M4",
-   "note": "Cùng mốc với M4; dùng trong Package A",
-   "group": "Đề xuất W24",
+   "note": "Cùng mốc với M4; dùng trong Bộ tài liệu",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2272,7 +2272,7 @@
    "vietnamese": "Hiệp hội Bảo hiểm Việt Nam",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Industry association",
-   "note": "Nguồn số liệu thị trường được gắn nhãn nguồn (Package A 03)",
+   "note": "Nguồn số liệu thị trường được gắn nhãn nguồn (tài liệu 03)",
    "group": "Chỉ số",
    "companies": [
     "Chung"
@@ -2351,7 +2351,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Evidence label",
    "note": "Nhãn bằng chứng của dự án",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2368,7 +2368,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Evidence label",
    "note": "Dùng được nhưng cần kiểm lại trước khi ra quyết định",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2385,7 +2385,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Evidence label",
    "note": "Thay bằng số thật của doanh nghiệp thì kết quả tính lại",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2399,7 +2399,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Evidence label",
    "note": "Chưa phải kết luận",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2413,7 +2413,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Evidence label",
    "note": "Chính sách Đề xuất 2026 mang nhãn này",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2427,7 +2427,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Evidence label",
    "note": "Ví dụ: doanh số thật, persistency thật, ROI thật",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2437,11 +2437,11 @@
   {
    "abbr": "MODEL_OUTPUT",
    "english": "Model output",
-   "vietnamese": "Kết quả mô phỏng của mô hình W24",
+   "vietnamese": "Kết quả mô phỏng của mô hình phân tích",
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Evidence label",
    "note": "Phụ thuộc giả định đang dùng; không phải số thực tế",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2455,7 +2455,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Evidence label",
    "note": "Thường gắn với điều khoản pháp lý chưa đối chiếu toàn văn",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2469,7 +2469,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Evidence label",
    "note": "Ví dụ: Chubb W1 80% hay 50%",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2486,7 +2486,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Rule status",
    "note": "Trạng thái trong thư viện quy tắc (trang Bằng chứng)",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2500,7 +2500,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Rule status",
    "note": "Không dùng như sự thật đã kiểm",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2514,7 +2514,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Rule status",
    "note": "Cần tài liệu bổ sung để mô hình hóa đầy đủ",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2528,7 +2528,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Rule status",
    "note": "Trạng thái kiểm thử trong thư viện quy tắc",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2542,7 +2542,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Rule status",
    "note": "Trạng thái kiểm thử trong thư viện quy tắc",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],
@@ -2556,7 +2556,7 @@
    "company_and_memo": "Chung toàn ngành / thuật ngữ dự án (không có trong 9 PDF)",
    "market_equivalent": "Rule status",
    "note": "Thường do thiếu tài liệu phụ thuộc hoặc ngoài phạm vi so sánh",
-   "group": "Đề xuất W24",
+   "group": "Đề xuất của nhóm tư vấn",
    "companies": [
     "Chung"
    ],

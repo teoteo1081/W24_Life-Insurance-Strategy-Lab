@@ -18,10 +18,10 @@
 
 | Vùng | Hệ số quota FYP | Quota Full-time (tr FYP/tháng) | Trợ cấp Full-time (tr/tháng) | Chỉ tiêu lãnh đạo (tr FYP/tháng) | Giữ nguyên |
 |---|---:|---:|---:|---:|---|
-| Vùng I theo NĐ 293/2025 (gồm nội thành Hà Nội, TP.HCM) | 100,0% | 30,0 | 3,00 | 1.000 | ≥2 HĐ/tháng; K2 ≥80% — PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
-| Vùng II theo NĐ 293/2025 | 89,0% | 26,7 | 2,67 | 890 | ≥2 HĐ/tháng; K2 ≥80% — PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
-| Vùng III theo NĐ 293/2025 | 78,0% | 23,4 | 2,34 | 780 | ≥2 HĐ/tháng; K2 ≥80% — PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
-| Vùng IV theo NĐ 293/2025 | 70,0% | 21,0 | 2,10 | 700 | ≥2 HĐ/tháng; K2 ≥80% — PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
+| Vùng I theo NĐ 293/2025 (gồm nội thành Hà Nội, TP.HCM) | 100,0% | 30,0 | 3,00 | 1.000 | ≥2 HĐ/tháng; K2 ≥80% — PROPOSAL (mô hình đề xuất) `PROPOSAL` |
+| Vùng II theo NĐ 293/2025 | 89,0% | 26,7 | 2,67 | 890 | ≥2 HĐ/tháng; K2 ≥80% — PROPOSAL (mô hình đề xuất) `PROPOSAL` |
+| Vùng III theo NĐ 293/2025 | 78,0% | 23,4 | 2,34 | 780 | ≥2 HĐ/tháng; K2 ≥80% — PROPOSAL (mô hình đề xuất) `PROPOSAL` |
+| Vùng IV theo NĐ 293/2025 | 70,0% | 21,0 | 2,10 | 700 | ≥2 HĐ/tháng; K2 ≥80% — PROPOSAL (mô hình đề xuất) `PROPOSAL` |
 
 Hệ số giãn **mọi ngưỡng FYP/FYC** của Chính sách Đề xuất 2026: quota, bậc thưởng tháng, ngưỡng thưởng nhất quán (4tr FYC/tháng), MDRT (400tr FYC/năm), thưởng nhập môn (8tr), cổng gián tiếp, chỉ tiêu lãnh đạo; và **trợ cấp Full-time** (3tr × hệ số). **Không giãn:** tỷ lệ %, số hợp đồng, K2, và trần override đội phẳng 60tr FYC (nhắm vào quy mô đội, không phải năng suất). Hệ số = lương tối thiểu vùng 2026 theo NĐ 293/2025/NĐ-CP (5,31 / 4,73 / 4,14 / 3,70 tr/tháng → 100 / 89 / 78 / 70%) — `SOURCE_CLAIM` (wheel-check r2 câu 5); thay bộ tự đặt 100 / 82,5 / 67,5% trước đây. Đối chiếu thu nhập bình quân đầu người VHLSS 2025: thành phố lớn 84–87% Hà Nội/TP.HCM, cả nước 73%, miền núi 31–50% → Vùng IV 70% vẫn cao so với tỉnh miền núi nghèo nhất (`HYPOTHESIS`: có thể cần bậc thứ 5).
 
@@ -31,11 +31,11 @@ Hai cách đọc: **cùng FYP** (cùng năng suất ở mọi vùng) và **FYP v
 
 | Vai trò | V1 cùng FYP | V1 FYP vùng | V2 cùng FYP | V2 FYP vùng | V3 cùng FYP | V3 FYP vùng | V4 cùng FYP | V4 FYP vùng | Nguồn |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| M1 · Đại lý Full-time | 23,2 | 23,2 | 22,9 | 20,7 | 22,6 | 18,1 | 23,6 | 16,3 | PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
-| M1 · Đại lý Part-time | 19,9 | 19,9 | 19,9 | 17,7 | 19,9 | 15,5 | 20,7 | 13,9 | PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
-| M2 · Trưởng nhóm (phí thuần) | 27,3 | 27,3 | 27,3 | 24,3 | 27,3 | 21,3 | 27,3 | 19,1 | PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
-| M3 · Trưởng ban (phí thuần) | 40,8 | 40,8 | 40,8 | 36,3 | 40,8 | 31,8 | 40,8 | 28,6 | PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
-| M4 · Lãnh đạo khu vực (phí thuần) | 106,0 | 106,0 | 106,0 | 100,6 | 106,0 | 95,1 | 106,0 | 91,1 | PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
+| M1 · Đại lý Full-time | 23,2 | 23,2 | 22,9 | 20,7 | 22,6 | 18,1 | 23,6 | 16,3 | PROPOSAL (mô hình đề xuất) `PROPOSAL` |
+| M1 · Đại lý Part-time | 19,9 | 19,9 | 19,9 | 17,7 | 19,9 | 15,5 | 20,7 | 13,9 | PROPOSAL (mô hình đề xuất) `PROPOSAL` |
+| M2 · Trưởng nhóm (phí thuần) | 27,3 | 27,3 | 27,3 | 24,3 | 27,3 | 21,3 | 27,3 | 19,1 | PROPOSAL (mô hình đề xuất) `PROPOSAL` |
+| M3 · Trưởng ban (phí thuần) | 40,8 | 40,8 | 40,8 | 36,3 | 40,8 | 31,8 | 40,8 | 28,6 | PROPOSAL (mô hình đề xuất) `PROPOSAL` |
+| M4 · Lãnh đạo khu vực (phí thuần) | 106,0 | 106,0 | 106,0 | 100,6 | 106,0 | 95,1 | 106,0 | 91,1 | PROPOSAL (mô hình đề xuất) `PROPOSAL` |
 
 ## 4. Đáp ứng khác biệt vùng miền (`HYPOTHESIS` — chưa có dữ liệu hành vi theo vùng)
 
@@ -51,7 +51,7 @@ Hai cách đọc: **cùng FYP** (cùng năng suất ở mọi vùng) và **FYP v
 
 | Phương án | Điểm có trọng số (1–5) |
 |---|---:|
-| **Chính sách Đề xuất 2026** | 3,77 — PROPOSAL (hybrid_scheme.py) `PROPOSAL` |
+| **Chính sách Đề xuất 2026** | 3,77 — PROPOSAL (mô hình đề xuất) `PROPOSAL` |
 | Manulife | 3,74 — [0046M01_2026 : 1-8], [0047M01_2026 : 1-3], [0048M01_2026 : 1-5] `MODEL_OUTPUT` |
 | AIA Alpha | 3,69 — [AIAVAD 2601-034 : 3-6], [AIAVAD 2601-035 : 2-5], [AIAVAD 2604-069 : 3-7] `MODEL_OUTPUT` |
 | Chubb Life | 3,22 — [CHH0DCEB260007V : 4-7], [CHH0DCEB260008V : 5-10], [CHH0DCEB260003V : 5-10] `MODEL_OUTPUT` |

@@ -1,6 +1,6 @@
-# W24 — Tóm tắt điều hành: Chính sách thu nhập đại lý BHNT tại Việt Nam (Bước 1)
+# Tóm tắt điều hành: Chính sách thu nhập đại lý BHNT tại Việt Nam (Bước 1)
 
-> **Package A — tài liệu trả bài.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng (`MODEL_OUTPUT`) hoặc đề xuất (`PROPOSAL`), **chưa được kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.
+> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]`. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
 
 **① Nguyên văn đề bài** *(yêu cầu của khách hàng — trích nguyên văn, không chỉnh sửa)*: “Bước 1: Phân tích các chính sách thu nhập giữa các công ty, và đề xuất chính sách phù hợp tại thị trường VN, nhằm thúc đẩy gia tăng doanh số, chất lượng kinh doanh và hiệu quả về mặt chi phí (ROI).”
 
@@ -16,7 +16,7 @@
 2. Chuẩn hóa theo các mốc quy mô từ đại lý tới lãnh đạo khu vực và 3 kịch bản năng suất giả định; chi phí là mô phỏng, không xếp hạng
 3. Đề xuất theo bối cảnh doanh nghiệp, kèm điều kiện thí điểm để đo doanh số, chất lượng và ROI thật
 
-**Trả lời ngắn:** ba hãng (AIA Alpha, Chubb Life, Manulife) dùng ba cách trả khác nhau, mỗi cách có điểm mạnh và rủi ro riêng. **Chưa có cơ sở để nói chính sách nào tốt nhất:** phạm vi khoản được tính giữa các hãng chưa tương đương, và chưa có dữ liệu thị trường hay dữ liệu doanh nghiệp đích để đo kết quả thật. W24 đề xuất một **chiến lược theo bối cảnh doanh nghiệp**, trong đó *Chính sách Đề xuất 2026* (Balanced Hybrid) là **ứng viên thí điểm có điều kiện** cho doanh nghiệp đang mở rộng hoặc đã có kênh đại lý.
+**Trả lời ngắn:** ba hãng (AIA Alpha, Chubb Life, Manulife) dùng ba cách trả khác nhau, mỗi cách có điểm mạnh và rủi ro riêng. **Chưa có cơ sở để nói chính sách nào tốt nhất:** phạm vi khoản được tính giữa các hãng chưa tương đương, và chưa có dữ liệu thị trường hay dữ liệu doanh nghiệp đích để đo kết quả thật. Nhóm tư vấn đề xuất một **chiến lược theo bối cảnh doanh nghiệp**, trong đó *Chính sách Đề xuất 2026* (Balanced Hybrid) là **ứng viên thí điểm có điều kiện** cho doanh nghiệp đang mở rộng hoặc đã có kênh đại lý.
 
 ## 1. Chính sách thu nhập giữa các công ty khác nhau thế nào?
 
@@ -30,10 +30,10 @@ Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, tri
 
 | Tầng | AIA Alpha | Chubb Life | Manulife | Chính sách Đề xuất 2026 |
 |---|---:|---:|---:|---:|
-| L1 · Đại lý (cá nhân, 30tr FYP/tháng) | 18,1 | 22,5 | 17,8 | 23,2 *(PROPOSAL)* |
-| L2 · Trưởng nhóm (5 ĐL, phí quản lý thuần) | 17,6 | ~ 54,2 | ~ 11,0 | 27,3 *(PROPOSAL)* |
-| L3 · Trưởng ban (15 ĐL, phí quản lý thuần) | 25,6 | ~ 86,6 | ~ 18,2 | 40,8 *(PROPOSAL)* |
-| L4 · Lãnh đạo khu vực (45 ĐL, phí quản lý thuần) | 136,3 | ~ 186,6 | 105,1 | 106,0 *(PROPOSAL)* |
+| L1 · Đại lý (cá nhân, 30tr FYP/tháng) | 18,1 | 22,5 | 17,8 | 23,2 *(đề xuất)* |
+| L2 · Trưởng nhóm (5 ĐL, phí quản lý thuần) | 17,6 | ~ 54,2 | ~ 11,0 | 27,3 *(đề xuất)* |
+| L3 · Trưởng ban (15 ĐL, phí quản lý thuần) | 25,6 | ~ 86,6 | ~ 18,2 | 40,8 *(đề xuất)* |
+| L4 · Lãnh đạo khu vực (45 ĐL, phí quản lý thuần) | 136,3 | ~ 186,6 | 105,1 | 106,0 *(đề xuất)* |
 
 *«~» = mô phỏng khi đủ điều kiện, không bảo đảm; L4 Chubb: RYC giả định, cả vùng là nhánh RD; trừ khoản thăng cấp/phát triển quản lý (CHB-46, CHB-61/62, A.IV). **Không xếp hạng**.*
 
@@ -42,7 +42,7 @@ Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, tri
 - **Thưởng lũy tiến theo FYC 3 tháng trả hằng tháng** (Chubb) tạo động lực bán ngay, nhưng trả trước khi biết hợp đồng có duy trì hay không, nên tổng chi phụ thuộc K2 giả định (độ nhạy chi phí mô phỏng; chất lượng thật chưa đo).
 - **Bậc thưởng quý/năm có ngưỡng** (AIA, Manulife) khuyến khích bán đều, nhưng tạo vách đá ở ngưỡng.
 - **Hỗ trợ khởi nghiệp có điều kiện cho đại lý mới** (AIA 72H/3M; Chubb thưởng đại lý mới M3/M6/M12) giúp kích hoạt; hiệu quả thật chưa đo được.
-- Trong mô phỏng, động lực bán thêm của Đề xuất 2026 thấp hơn 3 hãng đã mô hình hóa: bán gấp 1,5 lần thì thu nhập tăng ít hơn (trang 02 §3). **Tác động doanh số thật = UNKNOWN**, cần thí điểm có đối chứng.
+- Trong mô phỏng, động lực bán thêm của Đề xuất 2026 thấp hơn 3 hãng đã mô hình hóa: bán gấp 1,5 lần thì thu nhập tăng ít hơn (trang 02 §3). **Tác động doanh số thật = chưa có dữ liệu**, cần thí điểm có đối chứng.
 
 ## 3. Cơ chế nào hỗ trợ chất lượng kinh doanh?
 
@@ -55,7 +55,7 @@ Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, tri
 - **Tổng chi trả kênh đại lý / FYP** (hoa hồng + thưởng + phí quản lý, năm đầu, K2 85%), khu vực 45 đại lý × 1,2 tỷ FYP/tháng: mọi đại lý bán đều 26,7tr — AIA Alpha 58,4% · Chubb Life 88,1% · Manulife 50,8% · Chính sách Đề xuất 2026 61,1%; cùng tổng FYP nhưng chia 4 nhóm năng suất (High) — AIA Alpha 61,6% · Chubb Life 91,5% · Manulife 57,2% · Chính sách Đề xuất 2026 68,5%.
 - Ở kịch bản Base (403tr FYP/tháng, 60% đại lý hoạt động) và Conservative (192tr, 40%): AIA Alpha 56,8% / 56,1% · Chubb Life 70,1% / 64,7% · Manulife 45,0% / 39,3% · Chính sách Đề xuất 2026 62,1% / 55,0%. Hai kịch bản này là **giả định tổng hợp**, không phải số thị trường. Tỷ lệ chi phí thấp hơn ở kịch bản yếu **không phải hiệu quả** mà là thu nhập người bán và lãnh đạo sụt (thưởng bậc thấp, phí cơ bản chạm sàn).
 - Chubb lãnh đạo, tổng chi: phạm vi này chưa xác lập (`07` mục 0).
-- Đây là **chi phí mô phỏng, không phải ROI.** Chi phí phân phối đầy đủ (văn phòng, đào tạo, marketing, công nghệ) = `UNKNOWN`. ROI thật cần giá trị hợp đồng mới (VNB) theo sản phẩm và so với chính sách hiện hành của doanh nghiệp (BAU), cùng nhóm đại lý, cùng kỳ.
+- Đây là **chi phí mô phỏng, không phải ROI.** Chi phí phân phối đầy đủ (văn phòng, đào tạo, marketing, công nghệ) = *(chưa có dữ liệu)*. ROI thật cần giá trị hợp đồng mới (VNB) theo sản phẩm và so với chính sách hiện hành của doanh nghiệp (BAU), cùng nhóm đại lý, cùng kỳ.
 
 ## 5. Chính sách nào có tiềm năng phù hợp Việt Nam, trong điều kiện nào?
 

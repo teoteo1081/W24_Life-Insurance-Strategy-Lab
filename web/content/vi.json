@@ -87,8 +87,8 @@
     "sec_pilot_eye": "Đo ROI thật",
     "pilot_title": "Đo doanh số, chất lượng và ROI thật bằng thí điểm",
     "pilot_lede": "Mô phỏng không thay được số thật. Chỉ vào thí điểm khi đủ {{bind:client.pilot_conditions.length}} điều kiện dưới đây. Bên dưới là câu hỏi thí điểm, thiết kế, chỉ số, ngưỡng dừng và điều kiện mở rộng.",
-    "pilot_doc_btn": "Đọc đề xuất thí điểm (Package A 06)",
-    "pilot_lim_btn": "Giới hạn & dữ liệu cần thêm (Package A 07)",
+    "pilot_doc_btn": "Đọc đề xuất thí điểm (tài liệu 06)",
+    "pilot_lim_btn": "Giới hạn & dữ liệu cần thêm (tài liệu 07)",
     "appx_eye": "TRA CỨU",
     "appx_title": "Tra cứu, phương pháp và công cụ phân tích sâu",
     "appx_lede": "Phần nghiên cứu kỹ thuật nằm ở đây. Giới hạn trọng yếu vẫn hiện ngay cạnh số liệu trong Báo cáo.",
@@ -135,7 +135,7 @@
     "sec_appx_tag": "Bằng chứng & tra cứu",
     "sec_appx_q": "Số liệu, nguồn PDF và cách tính nằm ở đâu?",
     "sec_appx_desc": "Thư viện quy tắc dẫn trang PDF, giả định, từ điển, {{bind:pdfs.length}} văn bản nguồn; mô hình đời trước để lưu trữ.",
-    "pilot_src": "Trích nguyên văn từ Package A 06 — là đề xuất, chưa phải kế hoạch đã duyệt.",
+    "pilot_src": "Trích nguyên văn từ tài liệu 06 — là đề xuất, chưa phải kế hoạch đã duyệt.",
     "t3_rubric_title": "Điểm chấm thiết kế — chỉ để nghiên cứu, không xếp hạng",
     "t3_rubric_note": "Bảng điểm đầy đủ (cổng loại, trọng số, căn cứ từng điểm) chỉ đặt ở một chỗ — cuối phần Cơ chế & chi phí — để không bị đọc thành bảng xếp hạng.",
     "t3_rubric_btn": "Xem bảng chấm điểm →",
@@ -145,7 +145,7 @@
     "hero_q": "Chính sách thu nhập đại lý nào giúp tăng trưởng doanh số, nâng cao chất lượng kinh doanh và hiệu quả đầu tư (ROI) tại Việt Nam?",
     "hero_em": "tăng trưởng doanh số, nâng cao chất lượng kinh doanh",
     "short_title": "Trả lời ngắn",
-    "short_src": "trích Tóm tắt điều hành (Package A 01)",
+    "short_src": "trích Tóm tắt điều hành (tài liệu 01)",
     "obj_title": "Ba mục tiêu của đề bài — đã biết gì, đo thật bằng gì",
     "obj_col_lever": "Đòn bẩy thiết kế",
     "obj_col_model": "Có gì hôm nay (mô phỏng)",
@@ -165,10 +165,11 @@
     "obj_roi_status": "Actual ROI: chưa xác định — có kế hoạch đo, không dùng số giả định.",
     "legacy_badge": "Lưu trữ — mô hình đời trước, không phải khuyến nghị hiện hành",
     "learn_title": "Học từ đối thủ: Áp dụng · Cải tiến · Tránh",
-    "learn_src": "trích So sánh đối thủ (Package A 02 §4) — theo cơ chế, không theo hãng",
+    "learn_src": "trích So sánh đối thủ (tài liệu 02 §4) — theo cơ chế, không theo hãng",
     "options_title": "Ba hướng chính sách và mức bằng chứng",
-    "options_src": "trích Phương án chiến lược (Package A 04)",
+    "options_src": "trích Phương án chiến lược (tài liệu 04)",
     "context_title": "Khuyến nghị theo bối cảnh doanh nghiệp",
-    "context_src": "trích Tóm tắt điều hành (Package A 01 §5)"
+    "context_src": "trích Tóm tắt điều hành (tài liệu 01 §5)",
+    "biz_note": "Điểm chấm thiết kế từng hãng và công thức chấm nằm ở phần Tra cứu — chỉ để nghiên cứu, không phải xếp hạng."
   }
 }

@@ -1261,7 +1261,7 @@ function execBriefHtml() {
     <div><span class="lb">Đề bài</span><blockquote>“${esc(DE_BAI)}”</blockquote>
       <p class="small muted" style="margin:8px 0 0">Đề bài không nêu ngân sách, chỉ tiêu hay quy mô — bài tự đặt giả định: trần tổng chi 75% FYP, khu vực 45 đại lý · 1,2 tỷ FYP/tháng, K2 85% (chuẩn) / 65% (xấu). Chi phí thu nhập kênh / FYP chỉ là chỉ số tham khảo — <b>ROI thật = UNKNOWN</b> (cần VNB và so với chính sách hiện hành).</p>
       <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="go" data-go="answer">Xem đủ giả định đang dùng</button><button type="button" class="go" id="guideOpen2">? Hướng dẫn đọc báo cáo</button></div></div>
-    <div><span class="lb">Tài liệu nguồn · ${pdfs.length} PDF, ${fmt(pdfs.reduce((a, f) => a + f.pages, 0))} trang — bấm để mở bên phải</span>
+    <div><span class="lb">Tài liệu nguồn · ${pdfs.length} PDF, ${fmt(pdfs.reduce((a, f) => a + f.pages, 0))} trang — bấm để mở văn bản</span>
       <div class="xdocs">${cos.map(c => `<div><h4>${c}</h4>${pdfs.filter(f => docCo(f.file_id) === c).map(item).join("")}${c === "Manulife" ? hidden : ""}</div>`).join("")}</div>
       <div style="margin-top:8px"><button type="button" class="go" data-go="glossary">Từ điển & mục lục từng PDF</button></div></div>
   </div>`;
@@ -1286,7 +1286,7 @@ function renderLens() {
   <div class="tbl-wrap"><table><thead><tr><th>Câu hỏi</th>${S.map(s => `<th>${esc(X(s).name)}</th>`).join("")}</tr></thead><tbody>
   ${L.six_questions.map((q, i) => `<tr><th scope="row">${esc(q)}</th>${S.map(s => `<td class="small">${cell(X(s).six[i])}</td>`).join("")}</tr>`).join("")}
   </tbody></table></div>
-  <p class="note">Nguồn: bộ quy tắc đọc 2 lượt độc lập và đối chiếu ảnh trang (qa/source-reading). Bấm mã [văn bản : trang] để mở trang gốc.</p>
+  <p class="note">Nguồn: bộ quy tắc đọc 2 lượt độc lập và đối chiếu ảnh chụp trang văn bản gốc. Bấm mã [văn bản : trang] để mở trang gốc.</p>
   <h3>B · Người bán nhận gì</h3>
   <p class="small"><b>Một năm nhận những khoản gì</b> (đại lý «Nòng cốt», 20 tr FYP/tháng):</p>
   <ul class="small">${S.map(s => `<li><b>${esc(X(s).name)}</b> — ${fmt(X(s).items_total, 1)} tr/năm: ${X(s).items.map(it => `${esc(it.name)} ${fmt(it.year, 1)} tr`).join("; ")}</li>`).join("")}</ul>
@@ -1385,7 +1385,7 @@ function decisionHtml() {
   </div>
   <div class="dnow" id="dNow"><span class="lb">Đang dùng</span>
     <span><b>${esc(ctx.short)}:</b> ${esc(ctx.name)}.</span>
-    <span><b>${esc(SCEN_NAME[scen])}:</b> ${st.agents} đại lý, ${st.active} hoạt động (${fmt(st.active_ratio, 0)}%), ${fmt(st.org_fyp_m, 0)}tr FYP/tháng, năng suất ${fmt(st.fyp_per_active, 1)}tr/đại lý hoạt động — ${scen === "HIGH" ? "mô hình W24 hiện hành" : "giả định tổng hợp, không phải số thị trường"}.</span>
+    <span><b>${esc(SCEN_NAME[scen])}:</b> ${st.agents} đại lý, ${st.active} hoạt động (${fmt(st.active_ratio, 0)}%), ${fmt(st.org_fyp_m, 0)}tr FYP/tháng, năng suất ${fmt(st.fyp_per_active, 1)}tr/đại lý hoạt động — ${scen === "HIGH" ? "khu vực chuẩn" : "giả định tổng hợp, không phải số thị trường"}.</span>
     <span><b>${esc(MIX_NAME[mixR])}:</b> hoa hồng năm đầu ${mixR}% FYP. Cố định cho mọi lựa chọn: K2 85%, cùng một tổng FYP cho 4 phương án.</span></div>
   <div class="card drec"><div class="drh"><span>CÂU TRẢ LỜI · ${esc(ctx.name)} ${dep("bối cảnh")}</span>${ctx.id === CTX_DEFAULT ? '<span class="badge">giả thuyết làm việc — chưa được khách hàng xác nhận</span>' : ""}</div><div class="drb">
     <h3><span class="badge ${/^Ứng/.test(ctx.verdict) ? "good" : "bad"}">${esc(ctx.verdict)}</span> ${esc(ctx.concept)}</h3>
@@ -1503,7 +1503,7 @@ function renderExec() {
   $("dPresent").onclick = () => $("presentBtn").click();
   document.querySelectorAll("#p-exec [data-doc]").forEach(b => b.onclick = () => {
     const f = b.dataset.doc, md = ((DATA.client || {}).docs || {})[f], box = $("pkgDoc");
-    box.innerHTML = md ? `<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb">Package A · ${esc(f)}</span><button type="button" class="go" id="pkgClose">Đóng</button></div>${mdLite(md)}<p class="dfoot"><button type="button" class="go" id="pkgClose2">▲ Đóng tài liệu</button></p></div>` : '<p class="muted">Không có nội dung.</p>';
+    box.innerHTML = md ? `<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb">Tài liệu · ${esc(f)}</span><button type="button" class="go" id="pkgClose">Đóng</button></div>${mdLite(md)}<p class="dfoot"><button type="button" class="go" id="pkgClose2">▲ Đóng tài liệu</button></p></div>` : '<p class="muted">Không có nội dung.</p>';
     const c = $("pkgClose"); if (c) c.onclick = () => { box.innerHTML = ""; };
     const c2 = $("pkgClose2"); if (c2) c2.onclick = () => { box.innerHTML = ""; const s = document.querySelector("#p-exec .dstory"); if (s) { s.style.scrollMarginTop = stickyTopOffset(s) + "px"; s.scrollIntoView({block: "start", behavior: "instant"}); } };
     box.style.scrollMarginTop = stickyTopOffset(box) + "px";   // C8-02: không để thanh dính che tiêu đề / nút Đóng
@@ -1546,7 +1546,7 @@ function execDetailHtml() {
       <div class="xleg">${["AIA", "Chubb", "Manulife", "Hybrid"].map(s => `<span><i style="background:${XCOL[s]}"></i>${esc(XNAME[s])}</span>`).join("")}</div>
       ${execAgentChart(es.agent, per)}
       <p class="xsum"><b>Tầng có thu nhập hấp dẫn:</b> Chính sách Đề xuất 2026 hấp dẫn ở ${good.join(", ") || "—"}${low.length ? `; <b>${low.join(", ")} thấp hơn cả các hãng</b> (đánh đổi có chủ đích: ít phí cố định, trả chậm)` : ""}.${notGood.length ? ` Chưa hấp dẫn: ${notGood.join(", ")} (quản lý thu ít hơn tự bán).` : ""}</p>
-      <p class="small muted" style="margin:4px 0 0">L1 = thu nhập cá nhân; L2–L4 = phí quản lý thuần. Rê chuột vào cột để xem chức danh. «Hấp dẫn / Thấp hơn» là so với mức <b>thấp nhất đã mô hình hóa</b> của 3 hãng ở cùng tầng, không phải xếp hạng; thu nhập lãnh đạo Chubb và Manulife là <b>cận dưới</b> (chưa gồm phí phát triển/chuyển cấp CHB-46, CHB-61/62, Manulife A.IV).</p></div>
+      <p class="small muted" style="margin:4px 0 0">L1 = thu nhập cá nhân; L2–L4 = phí quản lý thuần. Chạm hoặc rê chuột vào cột để xem chức danh. «Hấp dẫn / Thấp hơn» là so với mức <b>thấp nhất đã mô hình hóa</b> của 3 hãng ở cùng tầng, không phải xếp hạng; thu nhập lãnh đạo Chubb và Manulife là <b>cận dưới</b> (chưa gồm phí phát triển/chuyển cấp CHB-46, CHB-61/62, Manulife A.IV).</p></div>
     <div class="card"><div class="hd"><h3>Góc nhìn công ty — Tổng chi / FYP</h3></div>
       <div class="xleg"><span><i style="background:var(--s-plan)"></i>Tổng chi (K2 85%)</span><span>◇ Đỉnh stress test</span><span><i style="background:var(--bad);width:3px"></i>Trần 75%</span></div>
       ${execCostChart(co)}
@@ -1635,7 +1635,7 @@ function renderT3() {
   const ws = s => RB.filter(r => r.scheme === s).reduce((a, r) => a + r.weight * r.score, 0);
   $("p-t3").innerHTML = `
   <h2>3 · Chính sách Đề xuất 2026 & Phân vùng</h2>
-  <p class="note"><span class="tag ADAPT">PROPOSAL</span> Không phải chính sách đã ban hành. Kế thừa bộ tham số Song Hành; hệ số vùng là đề xuất của TJ.</p>
+  <p class="note"><span class="tag ADAPT">PROPOSAL</span> Không phải chính sách đã ban hành. Kế thừa bộ tham số gốc của mô hình đời trước; hệ số vùng do nhóm tư vấn đề xuất.</p>
   <div class="grid g2">
     <div class="card"><h3 style="margin-top:0">Khung chính sách</h3><ul class="small">
       <li><b>Full-time</b> (cam kết): thưởng tháng 100% + trợ cấp 3tr/tháng × hệ số vùng khi đạt quota vùng, ≥2 HĐ/tháng và K2 ≥80%.</li>
@@ -1913,7 +1913,7 @@ $("resetAll").onclick = () => {
     ctx: CTX_DEFAULT, scen: null, mixRate: "30", exPeriod: "month", execMoreOpen: false});
   renderAll();
 };
-$("foot").innerHTML = `<p title="Tự kiểm khi mở trang: ${st.ok}/${st.n} ca mẫu khớp · dữ liệu dựng ngày ${esc(DATA.generated)}"><b>W24 Strategy Lab</b> · Dữ liệu chuẩn hóa 2026 · ${DATA.knowledge.rules.length} quy tắc · ${(DATA.pdfs || []).length} tài liệu nguồn</p><p>Tài liệu gốc thuộc quyền của các công ty phát hành; trang này dùng cho mục đích phân tích, không phải tài liệu chính thức của AIA, Chubb Life hay Manulife.</p>`;
+$("foot").innerHTML = `<p title="Tự kiểm khi mở trang: ${st.ok}/${st.n} ca mẫu khớp · dữ liệu dựng ngày ${esc(DATA.generated)}"><b>Báo cáo phân tích chính sách thu nhập đại lý</b> · Dữ liệu chuẩn hóa 2026 · ${DATA.knowledge.rules.length} quy tắc · ${(DATA.pdfs || []).length} tài liệu nguồn</p><p>Tài liệu gốc thuộc quyền của các công ty phát hành; trang này dùng cho mục đích phân tích, không phải tài liệu chính thức của AIA, Chubb Life hay Manulife.</p>`;
 if (/^#(glossary|tu-dien)$/.test(location.hash)) state.tab = "glossary";   // link thẳng tới Phụ lục tra cứu
 else if (TABS.some(t => "#" + t[0] === location.hash)) state.tab = location.hash.slice(1);   // #t1 / #t2 / #t3 …
 renderAll();

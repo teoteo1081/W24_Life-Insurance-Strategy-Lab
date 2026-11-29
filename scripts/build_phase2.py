@@ -194,7 +194,7 @@ def org_cost(scheme, k2, base, prod=1.0, region="V1", fyc_rate=FYC_RATE, mix=Non
 SCHEME_SRC = {"AIA": "[AIAVAD 2601-034 : 3-6], [AIAVAD 2601-035 : 2-5], [AIAVAD 2604-069 : 3-7]",
               "Chubb": "[CHH0DCEB260007V : 4-7], [CHH0DCEB260008V : 5-10], [CHH0DCEB260003V : 5-10]",
               "Manulife": "[0046M01_2026 : 1-8], [0047M01_2026 : 1-3], [0048M01_2026 : 1-5]",
-              "Hybrid": "PROPOSAL (hybrid_scheme.py)"}
+              "Hybrid": "PROPOSAL (mô hình đề xuất)"}
 CITE_RE = re.compile(r"\[[^\]]+ : [\d\-–]+\]|PROPOSAL \(")
 NEG_PROOF = [("Tiêu chí danh hiệu MBA Pro / Manulife Pro (0050M01/2026)", [r"0050M01", r"MBA Pro", r"Manulife Pro"]),
              ("Quy định chung Chubb 260005V / 260006V / 260009V", [r"260005V", r"260006V", r"260009V"])]
@@ -385,9 +385,9 @@ def compute() -> dict:
         c80 = manager(s, m2.fyp_per_agent, 80.0, base)["total"]
         c79 = manager(s, m2.fyp_per_agent, 79.0, base)["total"]
         cliff[s] = (c80 - c79) / c80 * 100 if c80 else 0.0
-        cite = {"AIA": "[AIAVAD 2601-034 : 3-5]", "Chubb": "[CHH0DCEB260008V : 5-7]", "Manulife": "[0047M01_2026 : 1-2]", "Hybrid": "PROPOSAL (hybrid_scheme.py)"}[s]
+        cite = {"AIA": "[AIAVAD 2601-034 : 3-5]", "Chubb": "[CHH0DCEB260008V : 5-7]", "Manulife": "[0047M01_2026 : 1-2]", "Hybrid": "PROPOSAL (mô hình đề xuất)"}[s]
         trap(s, "self_vs_manage", "Tự bán vs quản lý thuần", mg2 - a1,
-             f"Đại lý Mốc 1 {vn(a1)} tr/th; quản lý nhóm 5 người (phí thuần) {vn(mg2)} tr/th → {'quản lý thu ÍT hơn tự bán' if mg2 < a1 else 'quản lý thu nhiều hơn tự bán'}"
+             f"Đại lý Mốc 1: {vn(a1)} tr/th; quản lý nhóm 5 người (phí thuần): {vn(mg2)} tr/th → {'quản lý thu ÍT hơn tự bán' if mg2 < a1 else 'quản lý thu nhiều hơn tự bán'}"
              + (" (chưa gồm khoản Duy trì chất lượng HĐ tính trên RYC — vì vậy thấp hơn cột Tổng của Chubb UM ở bảng 01)" if s == "Chubb" else ""), cite,
              "PROPOSAL" if s == "Hybrid" else "MODEL_OUTPUT")
         trap(s, "flat_team", "Bẫy giữ đội phẳng", fl3 / st3,
@@ -414,12 +414,12 @@ def compute() -> dict:
     a79 = H.hybrid_agent_12m(30, 2, 79.0, "V1", "FULL_TIME", base)["total_earned"]
     trap("Hybrid", "agent_k2_cliff", "Vách đá K2 của đại lý Full-time", (a80 - a79) / a80 * 100,
          f"Đại lý Full-time 30tr FYP: K2 80% → 79% làm thu nhập năm giảm {vn((a80 - a79) / a80 * 100)}% ({vn(a80 / 12)} → {vn(a79 / 12)} tr/th) vì mất trọn trợ cấp — số này không gồm tái tục; con số Mốc 1 ở bảng 01 gồm tái tục (A7) và tính ở K2 85% nên cao hơn",
-         "PROPOSAL (hybrid_scheme.py)", "PROPOSAL")
+         "PROPOSAL (mô hình đề xuất)", "PROPOSAL")
     q1 = H.hybrid_agent_12m(30, 2, 85.0, "V1", "FULL_TIME", base)["total_earned"]
     q0 = H.hybrid_agent_12m(29.9, 2, 85.0, "V1", "FULL_TIME", base)["total_earned"]
     trap("Hybrid", "quota_cliff", "Vách đá quota & dồn hợp đồng", (q1 - q0) / 12,
          f"FYP 30 → 29,9tr/tháng: thu nhập {vn(q1 / 12)} → {vn(q0 / 12)} tr/th — động cơ dồn/chuyển hợp đồng giữa các tháng để chạm quota (HYPOTHESIS về hành vi)",
-         "PROPOSAL (hybrid_scheme.py)", "PROPOSAL")
+         "PROPOSAL (mô hình đề xuất)", "PROPOSAL")
     aia_norec = calc_aia_cql_12m([fy5] * 12, [5] * 12, fy_pct=85.0, tot_pct=85.0, quarterly_new_recruits=[0, 0, 0, 0])["total_earned"]
     aia_rec = manager("AIA", m2.fyp_per_agent, 85.0, base)["total"]
     trap("AIA", "recruit_gate", "Cổng tuyển mới", (aia_rec - aia_norec) / 12,
@@ -447,7 +447,7 @@ def compute() -> dict:
                   "Chubb": (13, "0008V mục II.1–II.5 (5) [CHH0DCEB260008V : 3]; 0003V mục II.1–II.8 (8) [CHH0DCEB260003V : 4]"),
                   "Manulife": (9, "0047M01 A.I–A.V (5) [0047M01_2026 : 1-5]; 0048M01 A.I–A.IV (4) [0048M01_2026 : 1-3]"),
                   "Hybrid": (5, "cùng đơn vị đếm với 3 hãng — 1 khoản = 1 mục chi trả có công thức riêng (các đời gián tiếp cùng công thức gộp 1 như [AIAVAD 2601-034 : 4]; phần giữ lại của cùng khoản không tính riêng): "
-                                "override trực tiếp; phí gián tiếp (đời 1–2); thưởng trả chậm quản lý (quỹ riêng 12% FYC); phí cơ bản lãnh đạo; override lãnh đạo (gồm phần trả chậm giữ lại) (hybrid_scheme.py)")}
+                                "override trực tiếp; phí gián tiếp (đời 1–2); thưởng trả chậm quản lý (quỹ riêng 12% FYC); phí cơ bản lãnh đạo; override lãnh đạo (gồm phần trả chậm giữ lại) (mô hình đề xuất)")}
     ops = {"AIA": (3.0, "Chấm công ≥50% (CQL) / ≥70% (PAF+), khóa học bắt buộc, trả chậm tới 2030 cần TOT ≥85% — nhiều cổng hành chính [AIAVAD 2601-034 : 3-5]"),
            "Chubb": (2.5, "RD phải có biên bản nghiệm thu dịch vụ hàng tháng; 9 trường hợp tạm giữ phí; 3 văn bản quy định chung không có trong nguồn (260005V/006V/009V) [CHH0DCEB260003V : 12-15]"),
            "Manulife": (3.5, "Hai hình thức hợp đồng PSM+/HKD cùng biểu phí, chuyển đổi bảo lưu kết quả; HKD tự xuất hóa đơn — tách rủi ro thuế [0048M01_2026 : 5-6]; điều kiện 'Đội ngũ chuyên cần' 4 buổi/tháng [0047M01_2026 : 3]"),
@@ -589,7 +589,7 @@ def write_reports(d: dict) -> None:
     pc = lambda x: "chưa hòa vốn trong +100%" if x is None else ("đã có lợi ở cùng FYP" if x <= 0 else f"+{vn(x)}%")
     for r in d.get("breakeven", []):
         w(f"| {'Bán đều 26,7tr/ĐL' if r['basis'] == 'uniform' else '4 nhóm năng suất'} | {names[r['vs']]} | {vn(r['cost_old_pct'])}% | {vn(r['cost_new_pct'])}% | "
-          f"{vn(r['extra_cost_bn_year'], 2)} | {pc(r['agents_pct'])} | {pc(r['prod_pct'])} | {pc(r['prod_stable_pct'])} | PROPOSAL (hybrid_scheme.py) | `PROPOSAL` |")
+          f"{vn(r['extra_cost_bn_year'], 2)} | {pc(r['agents_pct'])} | {pc(r['prod_pct'])} | {pc(r['prod_stable_pct'])} | PROPOSAL (mô hình đề xuất) | `PROPOSAL` |")
     w("")
     if d.get("mix"):
         mx = d["mix"]
@@ -674,7 +674,7 @@ def write_reports(d: dict) -> None:
     w(tbl)
     w("")
     w("Tiêu chí 1 theo kiểm kê `00_Role_Mapping_Audit.md` (9/9 file khớp SHA-256, 15/15 trang scan). Tiêu chí 2: 3 chức danh lãnh đạo Mốc 4 (AIA PAF, Chubb RD, Manulife PSM/SM) lấy từ ma trận `00_Role_And_Benefit_Matrix.md`. "
-      "Tiêu chí 3/5 đếm tự động mọi dòng bảng có số ở mục 1–2 (dòng Chính sách Đề xuất 2026 trích `PROPOSAL (hybrid_scheme.py)` vì không có trong PDF).")
+      "Tiêu chí 3/5 đếm tự động mọi dòng bảng có số ở mục 1–2 (dòng Chính sách Đề xuất 2026 trích `PROPOSAL (mô hình đề xuất)` vì không có trong PDF).")
     d["rubric02"] = tot
     OUT02.write_text("\n".join(L) + "\n", encoding="utf-8")
 
@@ -704,7 +704,7 @@ def write_reports(d: dict) -> None:
     w("| Vùng | Hệ số quota FYP | Quota Full-time (tr FYP/tháng) | Trợ cấp Full-time (tr/tháng) | Chỉ tiêu lãnh đạo (tr FYP/tháng) | Giữ nguyên |")
     w("|---|---:|---:|---:|---:|---|")
     for reg, meta in H.REGIONS.items():
-        w(f"| {meta['name']} | {vn(meta['coef'] * 100, 1)}% | {vn(P['ft_quota'] * meta['coef'])} | {vn(P['ft_allowance'] * meta['coef'], 2)} | {vn(P['leader_target'] * meta['coef'], 0)} | ≥{P['ft_cc']} HĐ/tháng; K2 ≥{int(P['k2_gate'])}% — PROPOSAL (hybrid_scheme.py) `PROPOSAL` |")
+        w(f"| {meta['name']} | {vn(meta['coef'] * 100, 1)}% | {vn(P['ft_quota'] * meta['coef'])} | {vn(P['ft_allowance'] * meta['coef'], 2)} | {vn(P['leader_target'] * meta['coef'], 0)} | ≥{P['ft_cc']} HĐ/tháng; K2 ≥{int(P['k2_gate'])}% — PROPOSAL (mô hình đề xuất) `PROPOSAL` |")
     w("")
     w("Hệ số giãn **mọi ngưỡng FYP/FYC** của Chính sách Đề xuất 2026: quota, bậc thưởng tháng, ngưỡng thưởng nhất quán (4tr FYC/tháng), MDRT (400tr FYC/năm), thưởng nhập môn (8tr), cổng gián tiếp, chỉ tiêu lãnh đạo; và **trợ cấp Full-time** (3tr × hệ số). "
       "**Không giãn:** tỷ lệ %, số hợp đồng, K2, và trần override đội phẳng 60tr FYC (nhắm vào quy mô đội, không phải năng suất). "
@@ -727,7 +727,7 @@ def write_reports(d: dict) -> None:
             for basis in ("national_fyp", "regional_fyp"):
                 x = next(r for r in d["regional"] if r["region"] == reg and r["track"] == tr and r["milestone_id"] == mid and r["basis"] == basis)
                 cells.append(vn(x["income_vnd_m_month"]))
-        w(f"| {mid} · {role} | " + " | ".join(cells) + " | PROPOSAL (hybrid_scheme.py) `PROPOSAL` |")
+        w(f"| {mid} · {role} | " + " | ".join(cells) + " | PROPOSAL (mô hình đề xuất) `PROPOSAL` |")
     w("")
     w("## 4. Đáp ứng khác biệt vùng miền (`HYPOTHESIS` — chưa có dữ liệu hành vi theo vùng)")
     w("")

@@ -156,7 +156,7 @@
    "risks": [
     {
      "trap": "Tự bán vs quản lý thuần",
-     "text": "Đại lý Mốc 1 18,1 tr/th; quản lý nhóm 5 người (phí thuần) 17,6 tr/th → quản lý thu ÍT hơn tự bán",
+     "text": "Đại lý Mốc 1: 18,1 tr/th; quản lý nhóm 5 người (phí thuần): 17,6 tr/th → quản lý thu ÍT hơn tự bán",
      "cite": "[AIAVAD 2601-034 : 3-5]",
      "label": "MODEL_OUTPUT"
     },
@@ -297,7 +297,7 @@
    "risks": [
     {
      "trap": "Tự bán vs quản lý thuần",
-     "text": "Đại lý Mốc 1 22,5 tr/th; quản lý nhóm 5 người (phí thuần) 48,6 tr/th → quản lý thu nhiều hơn tự bán (chưa gồm khoản Duy trì chất lượng HĐ tính trên RYC — vì vậy thấp hơn cột Tổng của Chubb UM ở bảng 01)",
+     "text": "Đại lý Mốc 1: 22,5 tr/th; quản lý nhóm 5 người (phí thuần): 48,6 tr/th → quản lý thu nhiều hơn tự bán (chưa gồm khoản Duy trì chất lượng HĐ tính trên RYC — vì vậy thấp hơn cột Tổng của Chubb UM ở bảng 01)",
      "cite": "[CHH0DCEB260008V : 5-7]",
      "label": "MODEL_OUTPUT"
     },
@@ -427,7 +427,7 @@
    "risks": [
     {
      "trap": "Tự bán vs quản lý thuần",
-     "text": "Đại lý Mốc 1 17,8 tr/th; quản lý nhóm 5 người (phí thuần) 11,0 tr/th → quản lý thu ÍT hơn tự bán",
+     "text": "Đại lý Mốc 1: 17,8 tr/th; quản lý nhóm 5 người (phí thuần): 11,0 tr/th → quản lý thu ÍT hơn tự bán",
      "cite": "[0047M01_2026 : 1-2]",
      "label": "MODEL_OUTPUT"
     },
@@ -478,7 +478,7 @@
   "Hybrid": {
    "name": "Chính sách Đề xuất 2026",
    "six": [
-    "Đại lý 2 đường ray: Full-time (cam kết) / Part-time (thuần biến phí) — `PROPOSAL` (hybrid_scheme.py)",
+    "Đại lý 2 đường ray: Full-time (cam kết) / Part-time (thuần biến phí) — `PROPOSAL` (mô hình đề xuất)",
     "Hoa hồng 30% FYP năm đầu (`ASSUMPTION`, như 3 hãng trong mô hình); thưởng tháng trên FYC tháng",
     "Thưởng tháng 5 bậc 10,24% → 48,64% FYC (ngưỡng FYC 5 / 12 / 22 / 35 / 55 tr); Full-time thêm trợ cấp 3 tr/tháng (Vùng I) khi đạt quota 30 tr FYP và ≥2 hợp đồng — `PROPOSAL`",
     "Thưởng × hệ số K2 liên tục (sàn 60%); trợ cấp chỉ khi K2 ≥80%; ngưỡng giãn theo vùng (100/89/78/70%) — `PROPOSAL`",
@@ -563,20 +563,20 @@
    "risks": [
     {
      "trap": "Tự bán vs quản lý thuần",
-     "text": "Đại lý Mốc 1 23,2 tr/th; quản lý nhóm 5 người (phí thuần) 27,3 tr/th → quản lý thu nhiều hơn tự bán",
-     "cite": "PROPOSAL (hybrid_scheme.py)",
+     "text": "Đại lý Mốc 1: 23,2 tr/th; quản lý nhóm 5 người (phí thuần): 27,3 tr/th → quản lý thu nhiều hơn tự bán",
+     "cite": "PROPOSAL (mô hình đề xuất)",
      "label": "PROPOSAL"
     },
     {
      "trap": "Bẫy giữ đội phẳng",
      "text": "Ban 15 ĐL: để phẳng (15 trực tiếp) 65,9 vs có 2 quản lý con 40,8 tr/th → tỷ lệ 1,61×",
-     "cite": "PROPOSAL (hybrid_scheme.py)",
+     "cite": "PROPOSAL (mô hình đề xuất)",
      "label": "PROPOSAL"
     },
     {
      "trap": "Vách đá K2 tại 80%",
      "text": "Quản lý nhóm: K2 80% → 79% làm phí năm giảm 21,9%",
-     "cite": "PROPOSAL (hybrid_scheme.py)",
+     "cite": "PROPOSAL (mô hình đề xuất)",
      "label": "PROPOSAL"
     },
     {
@@ -588,13 +588,13 @@
     {
      "trap": "Vách đá K2 của đại lý Full-time",
      "text": "Đại lý Full-time 30tr FYP: K2 80% → 79% làm thu nhập năm giảm 23,6% (13,1 → 10,0 tr/th) vì mất trọn trợ cấp — số này không gồm tái tục; con số Mốc 1 ở bảng 01 gồm tái tục (A7) và tính ở K2 85% nên cao hơn",
-     "cite": "PROPOSAL (hybrid_scheme.py)",
+     "cite": "PROPOSAL (mô hình đề xuất)",
      "label": "PROPOSAL"
     },
     {
      "trap": "Vách đá quota & dồn hợp đồng",
      "text": "FYP 30 → 29,9tr/tháng: thu nhập 13,2 → 10,2 tr/th — động cơ dồn/chuyển hợp đồng giữa các tháng để chạm quota (HYPOTHESIS về hành vi)",
-     "cite": "PROPOSAL (hybrid_scheme.py)",
+     "cite": "PROPOSAL (mô hình đề xuất)",
      "label": "PROPOSAL"
     }
    ],
@@ -613,7 +613,7 @@
      "Điều 52 TT 67/2023: thưởng + hỗ trợ đại lý ≤ 30% FYP ở kịch bản xấu nhất (CONDITIONAL): 24,9% / giới hạn 30,0% — ĐẠT",
      "Cam kết thiết kế của Đề xuất: tổng chi trả kênh đại lý ≤ 75% FYP ở kịch bản xấu nhất (PROPOSAL): 74,2% / giới hạn 75,0% — ĐẠT"
     ],
-    "ops": "5 khoản phí tuyến quản lý (≤4 = 5, ≥14 = 1): cùng đơn vị đếm với 3 hãng — 1 khoản = 1 mục chi trả có công thức riêng (các đời gián tiếp cùng công thức gộp 1 như [AIAVAD 2601-034 : 4]; phần giữ lại của cùng khoản không tính riêng): override trực tiếp; phí gián tiếp (đời 1–2); thưởng trả chậm quản lý (quỹ riêng 12% FYC); phí cơ bản lãnh đạo; override lãnh đạo (gồm phần trả chậm giữ lại) (hybrid_scheme.py)"
+    "ops": "5 khoản phí tuyến quản lý (≤4 = 5, ≥14 = 1): cùng đơn vị đếm với 3 hãng — 1 khoản = 1 mục chi trả có công thức riêng (các đời gián tiếp cùng công thức gộp 1 như [AIAVAD 2601-034 : 4]; phần giữ lại của cùng khoản không tính riêng): override trực tiếp; phí gián tiếp (đời 1–2); thưởng trả chậm quản lý (quỹ riêng 12% FYC); phí cơ bản lãnh đạo; override lãnh đạo (gồm phần trả chậm giữ lại) (mô hình đề xuất)"
    },
    "label": "PROPOSAL",
    "confidentiality": "public"

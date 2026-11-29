@@ -17,7 +17,7 @@
   /* ---------- chữ có khóa data-i18n (Editable Content) ---------- */
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", T(el.dataset.i18nAria)); });
-  document.title = T("brand_mark") + " · " + T("hero_badge") + " — W24";
+  document.title = T("brand_mark") + " · " + T("hero_badge");
 
   /* ---------- dựng khối mục theo layout (eyebrow + cách đọc + panel sẵn có) ---------- */
   const wrap = $("p-exec").parentNode, mark = document.createElement("div");
@@ -103,7 +103,7 @@
   let lastFocus = null;
   function openDoc(f, fromHistory) {
     const md = ((DATA.client || {}).docs || {})[f];
-    $("rdTitle").textContent = "Package A · " + f;
+    $("rdTitle").textContent = "Tài liệu · " + f;
     $("rdBody").innerHTML = md ? mdLite(md) : '<p class="muted">Không có nội dung.</p>';
     lastFocus = document.activeElement; $("rdrawer").hidden = false; $("rdBody").scrollTop = 0; $("rdClose").focus();
     if (!fromHistory) { navSnap(); try { history.pushState({w24: 1, tab: state.tab, y: Math.round(window.scrollY), drawer: 1, doc: f}, ""); } catch (e) {} }
@@ -280,6 +280,7 @@
     if (pid === "p-lens") {   // C18: góc nhìn người bán → phần Các hãng; góc nhìn doanh nghiệp → phần ROI hôm nay
       moveInto("mv-lens-seller", "t1", [...grabH3(P, /^A ·/), ...grabH3(P, /^B ·/)]);
       moveInto("mv-lens-biz", "t2", grabH3(P, /^C ·/));
+      cleanBizTable();
     }
     if (pid === "p-t2") {
       const traps = grabH3(P, /^Bẫy hành vi/);
@@ -325,7 +326,7 @@
       const objs = ["sales", "quality", "roi"], cols = ["lever", "model", "pilot", "status"];
       st.insertAdjacentHTML("beforebegin", (txt ? `<div class="card rshort"><div class="rsh"><b>${esc(T("short_title"))}</b><span>${esc(T("short_src"))}</span></div>${mdLite(txt)}</div>` : "") +
         `<div class="card robj"><h3>${esc(T("obj_title"))}</h3><div class="tbl-wrap"><table><thead><tr><th></th>${cols.map(c => `<th>${esc(T("obj_col_" + c))}</th>`).join("")}</tr></thead><tbody>` +
-        objs.map(o => `<tr><th scope="row">${esc(T("obj_" + o))}</th>${cols.map(c => `<td>${esc(T("obj_" + o + "_" + c))}</td>`).join("")}</tr>`).join("") + `</tbody></table></div></div>`);
+        objs.map(o => `<tr><th scope="row">${esc(T("obj_" + o))}</th>${cols.map(c => `<td data-label="${esc(T("obj_col_" + c))}">${esc(T("obj_" + o + "_" + c))}</td>`).join("")}</tr>`).join("") + `</tbody></table></div></div>`);
     }
     if (!st || st.querySelector(".rchaps")) return;
     const lb = st.querySelector(".lb"); if (lb) { lb.textContent = T("story_title"); lb.insertAdjacentHTML("afterend", `<p class="rcsub">${esc(T("story_sub"))}</p>`); }
@@ -353,6 +354,62 @@
   const origExec = renderExec;
   renderExec = function () { origExec(); decorateExec(); };
 
+  /* C19 — bảng «Doanh nghiệp được gì» trên trang chính: bỏ dòng điểm chấm và công thức chấm (giữ ở Tra cứu, không xếp hạng) */
+  function cleanBizTable() {
+    const b = $("mv-lens-biz"); if (!b || b.dataset.clean) return;
+    b.querySelectorAll("tr").forEach(tr => {
+      const th = tr.querySelector("th,td"); if (!th) return;
+      if (/^Điểm thiết kế/.test(th.textContent.trim())) { tr.remove(); return; }
+      tr.querySelectorAll("td").forEach(td => {
+        // điểm chấm đứng đầu ô: <b>4,08</b> — … → bỏ điểm, giữ câu mô tả
+        const f = td.firstElementChild;
+        if (f && f.tagName === "B" && /^\d+,\d+$/.test(f.textContent.trim()) && td.firstChild === f) {
+          f.remove(); if (td.firstChild && td.firstChild.nodeType === 3) td.firstChild.nodeValue = td.firstChild.nodeValue.replace(/^\s*—\s*/, "");
+        }
+        // phần điểm thành phần « · Sức hút … M1 80% · M2 … » → bỏ, giữ ý chính đứng trước
+        const w = document.createTreeWalker(td, NodeFilter.SHOW_TEXT); let n, cut = null;
+        while ((n = w.nextNode())) { const i = n.nodeValue.indexOf(" · Sức hút"); if (i >= 0) { n.nodeValue = n.nodeValue.slice(0, i); cut = n; break; } }
+        if (cut) { let x = cut; while (x && x !== td) { while (x.nextSibling) x.nextSibling.remove(); x = x.parentNode; } }
+        w.currentNode = td;
+        const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+        ns.forEach(t => { t.nodeValue = t.nodeValue.replace(/\s*\([^()]*=\s*[\d,]+[^()]*\)/g, ""); });
+      });
+    });
+    const tw = b.querySelector(".tbl-wrap, table");
+    if (tw) tw.insertAdjacentHTML("afterend", `<p class="small muted">${esc(T("biz_note"))}</p>`);
+    b.dataset.clean = "1";
+  }
+  /* C19 — quyết định A của TJ: nhãn phân loại hiển thị bằng tiếng Việt (nghĩa giữ nguyên; Từ điển giữ nhãn gốc) */
+  const LABEL_VI = [["VERIFIED_FACT", "theo văn bản gốc"], ["VERIFIED FACT", "theo văn bản gốc"], ["SOURCE_NOT_VERIFIED", "chưa đối chiếu nguồn"],
+    ["SOURCE_CLAIM", "nguồn thứ cấp"], ["SOURCE CLAIM", "nguồn thứ cấp"], ["CONFLICTING_EVIDENCE", "nguồn mâu thuẫn"], ["CONFLICTING EVIDENCE", "nguồn mâu thuẫn"],
+    ["MODEL_OUTPUT", "mô phỏng"], ["PROPOSAL", "đề xuất"], ["ASSUMPTION", "giả định"], ["HYPOTHESIS", "giả thuyết"], ["UNKNOWN", "chưa có dữ liệu"],
+    ["CONDITIONAL", "có điều kiện"], ["NEED VALIDATION", "cần kiểm chứng"], ["ADOPT", "áp dụng"], ["ADAPT", "cải tiến"], ["AVOID", "tránh"]]
+    .map(([en, vi]) => [new RegExp("(?<![A-Za-z_])" + en.replace(/ /g, "[ _]") + "(?![A-Za-z_])", "g"), vi]);
+  const vnText = s => {
+    let t = s.replace(/DRAFT — RESEARCH USE ONLY[^.<]*/g, "Bản nghiên cứu — chưa dùng cho quyết định thí điểm hay triển khai")
+             .replace(/\(?giả định A\d+(?:,\s*A\d+)*\)?/g, "giả định chuẩn hóa");
+    LABEL_VI.forEach(([re, vi]) => { t = t.replace(re, vi); });
+    return t;
+  };
+  function vnLabels(root) {
+    if (!root || root.nodeType !== 1 || root.closest("#p-glossary")) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+    ns.forEach(n => { if (n.parentElement && n.parentElement.closest("#p-glossary,script,style")) return; const t = vnText(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; });
+  }
+  /* C19 — bảng rộng ở trang chính và ngăn tài liệu: trên điện thoại thành thẻ dọc có nhãn cột */
+  function cardTables(root) {
+    if (!root || root.nodeType !== 1) return;
+    root.querySelectorAll(".rblock table, #rdrawer table").forEach(tb => {
+      if (tb.dataset.cards || tb.closest(".robj") || tb.classList.contains("t1") || tb.querySelector("[rowspan],[colspan]")) return;
+      const hs = [...tb.querySelectorAll("thead th")].map(th => th.textContent.trim()); if (hs.length < 3) return;
+      tb.querySelectorAll("tbody tr").forEach(tr => [...tr.children].forEach((c, i) => { if (hs[i]) c.setAttribute("data-label", hs[i]); }));
+      tb.classList.add("rcards"); tb.dataset.cards = "1";
+    });
+  }
+  let pend = false;
+  const touchUp = () => { pend = false; vnLabels(document.body); cardTables(document.body); };
+  new MutationObserver(() => { if (!pend) { pend = true; requestAnimationFrame(touchUp); } }).observe(document.body, {childList: true, subtree: true});
+
   /* ---------- khởi động ---------- */
   renderPilot(); renderAppx(); decorateExec(); Object.values(FOLD_PANELS).forEach(pid => openMain($(pid)));
   document.querySelectorAll(".rhead, #p-pilot").forEach(el => glossify(el));
@@ -361,4 +418,5 @@
   shown = null; showTab();
   Object.values(FOLD_PANELS).forEach(post);
   setTimeout(() => navSnap(), 0);   // mục lịch sử đầu tiên mang {tab, y} của bản Báo cáo
+  touchUp();
 })();

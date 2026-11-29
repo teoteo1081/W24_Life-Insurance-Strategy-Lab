@@ -1,8 +1,8 @@
 # 04 — Ba phương án chiến lược, khuyến nghị và đánh đổi
 
-> **Package A — tài liệu trả bài.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng (`MODEL_OUTPUT`) hoặc đề xuất (`PROPOSAL`), **chưa được kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.
+> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]`. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
 
-Không xây 3 engine riêng. *Balanced Hybrid* = Chính sách Đề xuất 2026 (có số mô phỏng). *Quality First* kế thừa hướng «Song Hành siết K2 / Thưởng Theo Chất» đã thử ở mô hình 1 vùng. *Growth First* **chỉ ở mức thiết kế, không có số**.
+Ba hướng dùng chung một khung tính, không dựng ba mô hình riêng. *Balanced Hybrid* = Chính sách Đề xuất 2026 (có số mô phỏng). *Quality First* kế thừa các biến thể siết K2 / thưởng theo chất lượng đã thử ở mô hình 1 vùng đời trước. *Growth First* **chỉ ở mức thiết kế, không có số**.
 
 | | Growth First | Quality First | Balanced Hybrid (Đề xuất 2026) |
 |---|---|---|---|
@@ -23,11 +23,19 @@ Không xây 3 engine riêng. *Balanced Hybrid* = Chính sách Đề xuất 2026 
 
 Chính sách Đề xuất 2026 **không phải phương án thắng mặc định**: trong mô phỏng, động lực bán thêm thấp hơn 3 hãng đã mô hình hóa và tổng chi thu nhập kênh/FYP cao hơn AIA và Manulife ở kịch bản High, đổi lại chi trả co mạnh khi K2 xấu (−27,9% khi K2 85%→65%, độ nhạy chi phí mô phỏng — chưa phải bằng chứng chất lượng kinh doanh).
 
+## Khung triển khai cho kênh đang mở rộng (định tính — mức cụ thể do doanh nghiệp đặt ở Bước 2)
+
+**Gói chuyển đổi cho quản lý tuyển từ hãng khác.** Thành phần: (1) bù một phần thu nhập trả chậm mà người đó mất ở hãng cũ, chỉ cho phần có chứng từ; (2) chi theo đợt, gắn chỉ tiêu tuyển và giữ đội, chất lượng hợp đồng (K2) của đội; (3) điều khoản thu hồi nếu nghỉ sớm, thời hạn do doanh nghiệp đặt; (4) trần tổng gói và tính vào quỹ thu nhập kênh để không vượt trần chi. Định mức và thời hạn = chưa có dữ liệu — cần bảng lương và dữ liệu tuyển dụng của doanh nghiệp.
+
+**Truyền thông về trần tổng chi 75%.** Công bố trước công thức và ví dụ cá nhân; cảnh báo sớm theo tháng khi quỹ tiến gần trần; điều chỉnh áp cho kỳ sau, không hồi tố phần đã công bố; kênh hỏi đáp cho quản lý; theo dõi tỷ lệ nghỉ việc của đội năng suất cao.
+
+**Rủi ro vận hành của cơ chế co quỹ khi chạm trần** (phản biện từ góc nhìn kênh bán): co thưởng và phí quản lý giữa kỳ có thể gây phản ứng mạnh của đội ngũ, nhất là khi nguyên nhân là cơ cấu sản phẩm toàn công ty. Đây là rủi ro cần kiểm trong thí điểm, cùng hai phương án thay thế để so sánh: (a) trần tính theo năm, phần vượt điều chỉnh vào biểu của năm sau; (b) trích trước quỹ đệm dự phòng để không co thu nhập trong năm. Thiết kế hiện tại chưa đổi.
+
 ## Đánh đổi giữa Tăng trưởng doanh số · Chất lượng kinh doanh · Hiệu quả đầu tư (ROI) — phần chi phí mô phỏng (Đề xuất 2026, K2 85%)
 
 | Kịch bản | Tổng chi / FYP | Tỷ trọng định mức có điều kiện | Trả trong năm đầu | Rổ Điều 52 |
 |---|---:|---:|---:|---:|
-| High — văn phòng chuyên nghiệp năng suất cao (mô hình W24 hiện hành) | 68,5% | 10,5% | 88,5% | 11,5% |
+| High — văn phòng chuyên nghiệp năng suất cao (khu vực chuẩn) | 68,5% | 10,5% | 88,5% | 11,5% |
 | Base — giả định tổng hợp | 62,1% | 11,7% | 87,5% | 6,7% |
 | Conservative — giả định tổng hợp | 55,0% | 5,7% | 86,0% | 4,6% |
 

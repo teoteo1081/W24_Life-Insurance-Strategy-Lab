@@ -40,7 +40,7 @@ class TestCodexC18Fixes(unittest.TestCase):
         lim = (REPO / "outputs/client/07_Limitations_and_Required_Data.md").read_text(encoding="utf-8")
         self.assertIn("Phạm vi hưởng của Giám đốc vùng (RD) Chubb chưa xác lập", lim)
         self.assertIn("chỉ đổi số người đạt EHC/3MAA xuống 5, giữ FYP/FYC toàn vùng → 61,9", lim)   # Codex N02: đúng định nghĩa phép thử
-        self.assertIn("phí RD khi đó = `UNKNOWN`", lim)                     # Codex C18c-01: không công bố ca 5 người sai bậc đào tạo
+        self.assertIn("phí RD khi đó = *(chưa có dữ liệu)*", lim)                     # Codex C18c-01: không công bố ca 5 người sai bậc đào tạo
         for f in ("01_Executive_Summary.md", "05_Financial_Scenarios_Breakeven.md"):
             self.assertIn("phạm vi này chưa xác lập", (REPO / "outputs/client" / f).read_text(encoding="utf-8"), f)
 
