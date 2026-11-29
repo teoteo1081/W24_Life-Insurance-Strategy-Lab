@@ -91,14 +91,19 @@ def validate_content(content: dict, data: dict) -> None:
             raise SystemExit(f"vi.json: số gõ tay {m.group(0)!r} trong “{t[:80]}” — dùng {{{{bind:…}}}} trỏ vào dữ liệu")
 
 
+# Đo lượt đọc (GA4): bản dựng trong repo luôn để TRỐNG; deploy_static.py --ga4 … --ga4-host … điền lúc triển khai.
+TRACK_META = '<meta name="w24-ga4" content="">\n<meta name="w24-ga4-host" content="">\n'
+
+
 def apply_report_shell(html: str) -> str:
     """Phủ lớp vỏ Báo cáo lên trang đã dựng (không đổi renderer / dữ liệu)."""
     shell = (REPO / "web/report/shell.html").read_text(encoding="utf-8")
     css = (REPO / "web/report/report.css").read_text(encoding="utf-8")
     js = (REPO / "web/report/report.js").read_text(encoding="utf-8")
+    track = (REPO / "web/report/track.js").read_text(encoding="utf-8")   # GA4: mã đo để trống, chỉ điền lúc triển khai
     for old, new in [
         ("<title>Chiến lược Thu nhập Đại lý 2026</title>", "<title>Phân tích &amp; Đề xuất — Chính sách thu nhập đại lý 2026</title>"),
-        ("</head>", "<style>\n" + css + "</style>\n</head>"),
+        ("</head>", "<style>\n" + css + "</style>\n" + TRACK_META + "<script>\n" + track.replace("</", "<\\/") + "</script>\n</head>"),
         ("<body>\n", "<body>\n" + shell),
         ('<footer id="foot"></footer>', '<section class="panel" id="p-pilot"></section>\n<section class="panel" id="p-appx"></section>\n<footer id="foot"></footer>'),
     ]:

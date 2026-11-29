@@ -14,7 +14,10 @@ mọi file được tham chiếu thì có thể đưa tài liệu nội bộ ra 
 Thẻ noindex chỉ xin máy tìm kiếm không lập chỉ mục — KHÔNG phải kiểm soát truy cập: ai có link vẫn mở được.
 Địa chỉ nơi phục vụ chỉ truyền lúc chạy, KHÔNG ghi vào repo (repo đang công khai).
 
-Dùng: py -3 scripts/deploy_static.py <outputs/public/x.html> <thư-mục-đích> [--dry-run] [--verify-base URL]
+Đo lượt đọc (GA4): bản dựng trong repo để trống mã đo; `--ga4 G-XXXX --ga4-host <host>` điền vào bản triển khai
+(mã đo không bao giờ ghi vào repo W24). Không truyền thì trang triển khai không đo gì.
+
+Dùng: py -3 scripts/deploy_static.py <outputs/public/x.html> <thư-mục-đích> [--dry-run] [--verify-base URL] [--ga4 ID --ga4-host HOST]
       py -3 scripts/deploy_static.py --check <file.html đã triển khai>      # chỉ kiểm link gãy
 Mã thoát: 0 đạt · 1 link gãy / kiểm thật lỗi · 2 BLOCKED (chính sách phát hành)
 """
@@ -36,6 +39,8 @@ PUBLIC_DIR = REPO / "outputs" / "public"
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 REF_RE = re.compile(r'(?P<pre>(?:\b(?:href|src)=|"url":)")(?P<ref>[^"#?]+)(?P<post>[#?][^"]*)?"')
 ABS_RE = re.compile(r'"url":"(https?://[^"#?]+)')
+GA4_ID_RE = re.compile(r"^G-[A-Z0-9]{6,12}$")
+GA4_HOST_RE = re.compile(r"^[a-z0-9.-]{3,80}$")
 SECRET_NAME_RE = re.compile(r"(^|[._-])(env|secret|token|key|credential|password)s?([._-]|$)|\.(pem|key|p12|pfx)$", re.I)
 
 
@@ -88,14 +93,28 @@ def inventory(src: Path, *, release_root: Path = PUBLIC_DIR, allow: set | None =
     return {"page": src, "assets": assets, "external": sorted(set(ABS_RE.findall(html)))}
 
 
-def deploy(src: Path, dest_dir: Path, *, dry_run: bool = False, **kw) -> Path | dict:
+def fill_tracking(html: str, ga4: str | None, host: str | None) -> str:
+    """Điền mã đo GA4 + host vào 2 thẻ meta trống của bản Báo cáo. Không truyền ⇒ giữ trống (không đo)."""
+    if not ga4 and not host:
+        return html
+    if not (ga4 and host and GA4_ID_RE.match(ga4) and GA4_HOST_RE.match(host)):
+        raise Blocked(f"--ga4 / --ga4-host không hợp lệ: {ga4!r} {host!r}")
+    for name, val in (("w24-ga4", ga4), ("w24-ga4-host", host)):
+        tag = f'<meta name="{name}" content="">'
+        if html.count(tag) != 1:
+            raise Blocked(f"trang không có đúng 1 thẻ {tag} để điền mã đo")
+        html = html.replace(tag, f'<meta name="{name}" content="{val}">')
+    return html
+
+
+def deploy(src: Path, dest_dir: Path, *, dry_run: bool = False, ga4: str | None = None, ga4_host: str | None = None, **kw) -> Path | dict:
     inv = inventory(src, **kw)
     dest_dir = dest_dir.resolve()
     if REPO.resolve() == dest_dir or REPO.resolve() in dest_dir.parents:
         raise Blocked(f"đích không được nằm trong repo W24: {dest_dir}")
+    html = fill_tracking(Path(src).read_text(encoding="utf-8"), ga4, ga4_host)
     if dry_run:
         return inv
-    html = Path(src).read_text(encoding="utf-8")
     mapping = {}
     for ref, f in inv["assets"].items():
         (dest_dir / "assets").mkdir(parents=True, exist_ok=True)
@@ -135,13 +154,15 @@ def main() -> int:
     ap.add_argument("--verify-base")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--ga4")
+    ap.add_argument("--ga4-host")
     a = ap.parse_args()
     if a.check:
         bad = dangling(Path(a.src))
         print("link gãy:", bad or "0")
         return 1 if bad else 0
     try:
-        res = deploy(Path(a.src), Path(a.dest or "."), dry_run=a.dry_run)
+        res = deploy(Path(a.src), Path(a.dest or "."), dry_run=a.dry_run, ga4=a.ga4, ga4_host=a.ga4_host)
     except Blocked as e:
         print("BLOCKED —", e)
         return 2

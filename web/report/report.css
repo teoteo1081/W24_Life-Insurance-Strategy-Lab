@@ -194,3 +194,20 @@ body.report details.bizfull{margin:6px 0 12px}body.report details.bizfull>summar
 /* C19h (TJ H2): bảng 6 dòng quyền lợi — cột đầu rộng như cột Mốc của bảng chính */
 body.report table.bmx th[scope=row],body.report table.bmx thead th:first-child{min-width:150px;width:170px}
 @media (max-width:700px){body.report table.bmx th[scope=row],body.report table.bmx thead th:first-child{min-width:0;width:auto}}
+/* Đo lượt đọc: banner quyền riêng tư (chỉ hiện khi bật đo và người xem ở châu Âu, hoặc tự mở từ chân trang) */
+.rconsent{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:420px;margin-left:auto;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 18px 40px -18px rgba(0,0,0,.55);font-size:14px;line-height:1.5}
+.rconsent b{display:block;margin-bottom:6px}.rconsent p{margin:0 0 8px;color:var(--muted)}.rconsent small{display:block;margin-bottom:8px;color:var(--muted)}
+.rconsent .rcrow{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#foot .rprivacy{background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+/* Hero canh giữa + chấm nhấp nháy ở nhãn, cùng phong cách trang portfolio (TJ 2026-11-29) */
+body.report #p-exec{position:relative}
+body.report #p-exec::before{content:"";position:absolute;left:50%;top:0;width:min(760px,100%);height:360px;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,transparent),transparent);pointer-events:none;z-index:0}
+body.report #p-exec>.xeye,body.report #p-exec>h2.xh,body.report #p-exec>.lede{position:relative;z-index:1}
+body.report #p-exec>.xeye{display:flex;width:fit-content;margin:0 auto 18px}
+body.report #p-exec>h2.xh{text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance}
+body.report #p-exec>.lede{text-align:center;margin:14px auto 0;max-width:72ch;text-wrap:pretty}
+body.report #p-exec .xeye::before{flex:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent);animation:rpulse 1.8s ease-out infinite}
+@keyframes rpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}80%,100%{box-shadow:0 0 0 7px transparent}}
+@media (prefers-reduced-motion:reduce){body.report #p-exec .xeye::before{animation:none}}
+body.report #p-exec>h2.xh{font-size:clamp(28px,4vw,46px);max-width:26ch}
+body.report #p-exec>.lede{margin-bottom:28px;font-size:15.5px}
