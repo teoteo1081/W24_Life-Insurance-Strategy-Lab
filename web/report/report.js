@@ -380,8 +380,12 @@
     b.querySelectorAll(".bizcav,details.bizfull").forEach(e => e.remove());
     const anchor = tb.closest(".tbl-wrap,.tw") || tb;
     anchor.insertAdjacentHTML("afterend", `<p class="small muted bizcav">${esc(T("biz_note"))}</p>` +
-      `<details class="bizfull"><summary>${esc(T("biz_full"))}</summary><div class="tbl-wrap"></div></details>`);
+      `<details class="bizfull"><summary>${esc(T("biz_full"))}</summary><div class="tbl-wrap"></div><p class="small">${esc(T("biz_formula"))}</p><div class="bizrub"></div></details>`);
     b.querySelector("details.bizfull .tbl-wrap").appendChild(full);
+    // bảng trọng số + cảnh báo tự chấm: sao từ mục «Bảng chấm điểm 5 tiêu chí» (cùng dữ liệu, không tính lại)
+    const h = [...document.querySelectorAll("h3")].find(x => x.textContent.trim() === "Bảng chấm điểm 5 tiêu chí" && !x.closest("details.bizfull"));
+    const box = b.querySelector("details.bizfull .bizrub");
+    if (h && box) { let x = h.nextElementSibling; while (x && !/^H[23]$/.test(x.tagName)) { box.appendChild(x.cloneNode(true)); x = x.nextElementSibling; } }
   }
   /* C19 — quyết định A của TJ: nhãn phân loại hiển thị bằng tiếng Việt (nghĩa giữ nguyên; Từ điển giữ nhãn gốc).
      Chỉ thay nhãn đứng riêng: không đụng từ ghép, mã dẫn chiếu [MÃ : trang], mã giả định A1…, số. Danh sách phải khớp LABEL_VI của build_client_package.py (test). */
@@ -390,7 +394,7 @@
     ["CONFLICTING_EVIDENCE", "nguồn mâu thuẫn"], ["CONFLICTING EVIDENCE", "nguồn mâu thuẫn"], ["MODEL_OUTPUT", "mô phỏng"], ["PROPOSAL", "đề xuất"],
     ["ASSUMPTION", "giả định"], ["HYPOTHESIS", "giả thuyết"], ["UNKNOWN", "chưa có dữ liệu"], ["CONDITIONAL", "có điều kiện"],
     ["NEED VALIDATION", "cần kiểm chứng"], ["ADOPT", "áp dụng"], ["ADAPT", "cải tiến"], ["AVOID", "tránh"]];
-  const LABEL_RE = LABEL_VI.map(([en, vi]) => [new RegExp("(?<![\\p{L}\\p{N}_\\[])" + en + "(?![\\p{L}\\p{N}_]|\\s*:\\s*\\d)", "gu"), vi]);
+  const LABEL_RE = LABEL_VI.map(([en, vi]) => [new RegExp("(?<![\\p{L}\\p{M}\\p{N}_\\[])" + en + "(?![\\p{L}\\p{M}\\p{N}_]|\\s*:\\s*\\d)", "gu"), vi]);
   const vnText = s => {
     let t = s.split("DRAFT — RESEARCH USE ONLY — NOT APPROVED FOR AUTOMATED PILOT OR DEPLOYMENT DECISIONS").join("Bản nghiên cứu — chưa dùng cho quyết định thí điểm hay triển khai")
              .split("DRAFT — RESEARCH USE ONLY").join("Bản nghiên cứu");

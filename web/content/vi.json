@@ -171,6 +171,7 @@
     "context_title": "Khuyến nghị theo bối cảnh doanh nghiệp",
     "context_src": "trích Tóm tắt điều hành (tài liệu 01 §5)",
     "biz_note": "Bảng chỉ giữ kết luận. Sức hút thu nhập so giữa các hãng có phạm vi khoản chi chưa tương đương — không xếp hạng.",
-    "biz_full": "Xem bảng đầy đủ: điểm chấm thiết kế, căn cứ và công thức (để nghiên cứu, không phải xếp hạng)"
+    "biz_full": "Xem bảng đầy đủ: điểm chấm thiết kế, căn cứ, trọng số và cách tính (để nghiên cứu, không phải xếp hạng)",
+    "biz_formula": "Cách tính điểm tổng: trung bình có trọng số của 4 trụ cột tính bằng công thức (trọng số ở bảng dưới); Vận hành & Pháp lý chỉ tham khảo, không cộng vào điểm. Điểm do bên thiết kế tự chấm — bản nghiên cứu, không xếp hạng."
   }
 }

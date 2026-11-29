@@ -555,6 +555,9 @@ LABEL_VI = [("SYNTHETIC ASSUMPTION", "giả định tổng hợp"), ("VERIFIED_F
             ("ADOPT", "áp dụng"), ("ADAPT", "cải tiến"), ("AVOID", "tránh")]
 
 
+MARKS = "\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f"   # dấu tổ hợp (NFD) — coi là một phần của từ
+
+
 def vn_labels(text: str) -> str:
     text = text.replace("DRAFT — RESEARCH USE ONLY — NOT APPROVED FOR AUTOMATED PILOT OR DEPLOYMENT DECISIONS",
                         "Bản nghiên cứu — chưa dùng cho quyết định thí điểm hay triển khai").replace("DRAFT — RESEARCH USE ONLY", "bản nghiên cứu")
@@ -562,7 +565,7 @@ def vn_labels(text: str) -> str:
     text = re.sub(r"`(DRAFT — RESEARCH USE ONLY[^`]*)`", r"**", text)
     for en, vi in LABEL_VI:
         text = re.sub(rf"`{re.escape(en)}`", f"*({vi})*", text)
-        text = re.sub(rf"(?<![\w\[]){re.escape(en)}(?![\w]|\s*:\s*\d)", vi, text)   # chỉ nhãn đứng riêng; giữ từ ghép, [MÃ : trang], số
+        text = re.sub(rf"(?<![\w\[{MARKS}]){re.escape(en)}(?![\w{MARKS}]|\s*:\s*\d)", vi, text)   # chỉ nhãn đứng riêng; giữ từ ghép, [MÃ : trang], số
     text = re.sub(r"`([Bb]ản nghiên cứu[^`]*)`", r"*\1*", text)
     text = re.sub(r"\(\*\(([^()*]+)\)\*", r"(*\1*", text)   # "(`X`, …" → "(*x*, …", tránh ngoặc kép
     return text

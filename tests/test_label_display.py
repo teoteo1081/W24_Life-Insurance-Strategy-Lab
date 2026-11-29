@@ -24,6 +24,31 @@ class TestLabelDisplay(unittest.TestCase):
         for s in ("préUNKNOWN", "UNKNOWN2", "[UNKNOWN : 7]", "giả định A1, A7", "[AIAVAD 2604-069 : 3]", "PROPOSALS"):
             self.assertEqual(B.vn_labels(s), s, s)
 
+    def test_combining_marks_are_part_of_word(self) -> None:
+        s = "pre\u0301UNKNOWN"   # «préUNKNOWN» dạng NFD
+        self.assertEqual(B.vn_labels(s), s)
+
+    def test_page_translator_same_cases(self) -> None:
+        """Chạy đúng đoạn LABEL_VI…vnText của report.js bằng Node với cùng ca biên."""
+        import json as _json, shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.fail("thiếu Node — không được báo PASS khi chưa chạy kiểm tra bản web")
+        js = (REPO / "web/report/report.js").read_text(encoding="utf-8")
+        code = js[js.index("const LABEL_VI = ["):js.index("function vnLabels")]
+        cases = {"préUNKNOWN": "préUNKNOWN", "pre\u0301UNKNOWN": "pre\u0301UNKNOWN", "UNKNOWN2": "UNKNOWN2", "[UNKNOWN : 7]": "[UNKNOWN : 7]",
+                 "giả định A1, A7": "giả định A1, A7", "ROI = UNKNOWN.": "ROI = chưa có dữ liệu.",
+                 "(SYNTHETIC ASSUMPTION)": "(giả định tổng hợp)", "SOURCE CLAIM": "nguồn chưa đối chiếu toàn văn"}
+        prog = code + "\nconst C = " + _json.dumps(cases, ensure_ascii=False) + ";\nconst out = {}; for (const k in C) out[k] = vnText(k);\n" \
+            "const d = vnText('DRAFT — RESEARCH USE ONLY. Điểm kiểm 75% ở Bước 2'); out.__draft = d;\nprocess.stdout.write(JSON.stringify(out));"
+        r = subprocess.run([node, "-e", prog], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = _json.loads(r.stdout)
+        for k, v in cases.items():
+            self.assertEqual(got[k], v, k)
+        self.assertIn("kiểm 75% ở Bước 2", got["__draft"])
+        self.assertNotIn("DRAFT", got["__draft"])
+
     def test_compound_and_draft(self) -> None:
         self.assertEqual(B.vn_labels("Ba kịch bản (`SYNTHETIC ASSUMPTION`, 45 đại lý)"), "Ba kịch bản (*giả định tổng hợp*, 45 đại lý)")
         self.assertEqual(B.vn_labels("`ADOPT` · `ADAPT` · `AVOID` · NEED VALIDATION"), "*(áp dụng)* · *(cải tiến)* · *(tránh)* · cần kiểm chứng")
