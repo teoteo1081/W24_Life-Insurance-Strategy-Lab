@@ -182,3 +182,5 @@ body.report .rsrc{margin:-4px 0 8px}
 body.report .rblock:not(#sec-exec) section.panel>h2:first-child{display:none}
 /* C18b (Codex F07): bảng trích Package A trong trang chính tự cuộn ngang, không làm trang rộng hơn màn hình */
 body.report .rmove .tw,body.report .rpilot .tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+/* C18f: bảng Markdown trong ngăn kéo tài liệu tự cuộn ngang */
+.rdrawer .rdb .tw{overflow-x:auto;max-width:100%}

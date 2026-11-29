@@ -391,6 +391,8 @@ def doc_options(d):
     for k in ("HIGH", "BASE", "CONS"):
         h = sc[k]["schemes"]["Hybrid"]
         L.append(f"| {sc[k]['name']} | {pct(h['cost_pct'])} | {pct(h['fixed_share'])} | {pct(h['cash_share'])} | {pct(h['art52_pct'])} |")
+    L += ["", "*Tỷ trọng định mức có điều kiện* = khoản trả theo biểu tiền khi đạt KPI ÷ tổng tiền được hưởng mô phỏng cùng kịch bản; "
+          "*trả trong năm đầu* theo lịch giả định tháng 1–12 (xem `05` §2).", ""]
     return L
 
 

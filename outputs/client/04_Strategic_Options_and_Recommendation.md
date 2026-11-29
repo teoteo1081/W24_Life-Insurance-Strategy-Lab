@@ -30,3 +30,6 @@ Chính sách Đề xuất 2026 **không phải phương án thắng mặc địn
 | High — văn phòng chuyên nghiệp năng suất cao (mô hình W24 hiện hành) | 68,5% | 10,5% | 88,5% | 11,5% |
 | Base — giả định tổng hợp | 62,1% | 11,7% | 87,5% | 6,7% |
 | Conservative — giả định tổng hợp | 55,0% | 5,7% | 86,0% | 4,6% |
+
+*Tỷ trọng định mức có điều kiện* = khoản trả theo biểu tiền khi đạt KPI ÷ tổng tiền được hưởng mô phỏng cùng kịch bản; *trả trong năm đầu* theo lịch giả định tháng 1–12 (xem `05` §2).
+
