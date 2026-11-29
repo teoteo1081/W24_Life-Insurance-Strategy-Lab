@@ -2,7 +2,7 @@
 
 > **Package A — tài liệu trả bài.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng (`MODEL_OUTPUT`) hoặc đề xuất (`PROPOSAL`), **chưa được kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.
 
-Nguồn thị trường: Market Discovery Report (2026-11-28) — số IAV/MOF/NSO đều gắn nhãn nguồn. Mốc tham khảo «~15tr FYP/đại lý hoạt động/tháng» (IAV 9T/2026) là **phép chia thô** từ số IAV (doanh thu kênh đại lý ÷ «hơn 60.000 đại lý đang hoạt động», không định nghĩa), `SOURCE CLAIM` + `CONFLICTING EVIDENCE` — **không phải benchmark**. Tỷ lệ hoạt động thị trường = `UNKNOWN`.
+Nguồn thị trường: Market Discovery Report (2026-11-28) — số IAV/MOF/NSO đều gắn nhãn nguồn. Mốc tham khảo «~15tr FYP/đại lý hoạt động/tháng» (IAV 9T/2026) là **phép chia thô** từ số IAV (phí khai thác mới qua kênh đại lý 9T/2026 ÷ «hơn 60.000 đại lý đang hoạt động» tại cuối 6T/2026, không định nghĩa; nguồn: IAV https://iav.vn/tin-hoat-dong-khoi-nhan-tho/345374-345374-tong-quan-thi-truong-bao-hiem-nhan-tho-9-thang-dau-nam và https://thoibaotaichinhvietnam.vn/kho-khan-trong-tuyen-dung-dai-ly-thach-thuc-da-phuc-hoi-cua-thi-truong-bao-hiem-nhan-tho-202266.html; hai kỳ khác nhau), `SOURCE CLAIM` + `CONFLICTING EVIDENCE` — **không phải benchmark**. Tỷ lệ hoạt động thị trường = `UNKNOWN`.
 
 ## 1. Ba kịch bản (`SYNTHETIC ASSUMPTION`, 45 đại lý)
 

@@ -26,6 +26,8 @@ Cùng hệ quy chiếu: K2 85%, đại lý thâm niên 13 tháng, hoa hồng nă
 
 ## 3. Góc nhìn doanh nghiệp (khu vực 45 đại lý, 1,2 tỷ FYP/tháng, K2 85%)
 
+*Chubb: kịch bản coi cả khu vực là nhánh trực tiếp của Giám đốc vùng (RD) và RD đủ điều kiện hưởng; nhánh thật và cổng duy trì = `UNKNOWN` (`07` mục 0). *Tỷ trọng định mức có điều kiện* = các khoản trả theo biểu tiền khi đạt KPI (phí cơ bản, trợ cấp…) ÷ tổng chi mô phỏng cùng kịch bản.*
+
 | Chỉ số | AIA Alpha | Chubb Life | Manulife | Chính sách Đề xuất 2026 |
 |---|---:|---:|---:|---:|
 | Tổng chi / FYP — 4 nhóm năng suất (kịch bản High) | 61,6% | 91,5% | 57,2% | 68,5% |

@@ -861,7 +861,7 @@ function renderTune() {
       <div class="badges">${cons.map(c => `<span class="badge ${c.ok ? (c.cond ? "warn" : "good") : "bad"}">${c.ok ? "✓" : "✗"} ${esc(c.txt)}</span>`).join("")}</div>
       <div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>Chỉ số (K2 ${k2}%)</th><th class="n">Tự chỉnh</th><th class="n">so với Song Hành</th></tr></thead><tbody>
         <tr><td>Tổng chi thu nhập kênh % FYP</td><td class="n">${pct(e.earned_pct_fyp)}</td><td class="n">${d(e.earned_pct_fyp, sh.earned_pct_fyp, " điểm")}</td></tr>
-        <tr><td>Tiền mặt năm 1 % FYP</td><td class="n">${pct(e.cash_y1_pct_fyp)}</td><td class="n">${d(e.cash_y1_pct_fyp, sh.cash_y1_pct_fyp, " điểm")}</td></tr>
+        <tr><td>Tiền mặt năm 1 % FYP <span class="small muted">(quy ước đời trước: chưa dời tháng 12/quý 4 của AIA PAF+ và Chubb RD)</span></td><td class="n">${pct(e.cash_y1_pct_fyp)}</td><td class="n">${d(e.cash_y1_pct_fyp, sh.cash_y1_pct_fyp, " điểm")}</td></tr>
         <tr><td>Chi phí / phí còn sống N2</td><td class="n">${pct(e.cost_per_persisted_y2_pct)}</td><td class="n">${d(e.cost_per_persisted_y2_pct, sh.cost_per_persisted_y2_pct, " điểm")}</td></tr>
         <tr><td>Đại lý 3 năm — 5tr FYC</td><td class="n">${fmt(planAgent("custom", k2, 5).total_3y)}</td><td class="n">${d(planAgent("custom", k2, 5).total_3y, planAgent("song_hanh", k2, 5).total_3y, "tr")}</td></tr>
         <tr><td>Đại lý 3 năm — 15tr FYC</td><td class="n">${fmt(planAgent("custom", k2, 15).total_3y)}</td><td class="n">${d(planAgent("custom", k2, 15).total_3y, planAgent("song_hanh", k2, 15).total_3y, "tr")}</td></tr>
@@ -1155,7 +1155,7 @@ function renderT2() {
     <div class="card"><h3 style="margin-top:0">Tầng 1 — Tổng chi / FYP (K2 85%)</h3>${barRows(sc.map(s => ({name: SNAME[s], v: v(s, "cost_pct_fyp", 85), cls: cls(s)})), "%", 1)}<p class="small muted">Trần đề xuất 75% FYP, kiểm ở kịch bản xấu nhất (cột "Kịch bản xấu nhất" dưới đây — gồm trường hợp mọi đại lý đạt quota).</p></div>
     <div class="card"><h3 style="margin-top:0">Tầng 2 — Độ nhạy chi trả khi K2 giảm (85% → 65%)</h3>${barRows(sc.map(s => ({name: SNAME[s], v: v(s, "payout_drop_k2_85_to_65", 0), cls: cls(s)})), "%", 1)}<p class="small muted">Độ nhạy chi phí mô phỏng theo K2 giả định; không chứng minh chất lượng hợp đồng (chưa đo được).</p></div>
   </div>
-  <div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Phương án</th><th>Tổng chi / FYP</th><th>Khi năng suất −50%</th><th>Chi phí / phí còn duy trì (K2 85%)</th><th>(K2 65%)</th><th>Kịch bản xấu nhất</th><th>Tầng 3 — tiền mặt năm 1</th><th>Trả các năm sau</th><th>Phần cố định</th></tr></thead><tbody>
+  <div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Phương án</th><th>Tổng chi / FYP</th><th>Khi năng suất −50%</th><th>Chi phí / phí còn duy trì (K2 85%)</th><th>(K2 65%)</th><th>Kịch bản xấu nhất</th><th>Tầng 3 — dòng tiền năm 1 (lịch giả định)</th><th>Trả các năm sau</th><th>Phần cố định</th></tr></thead><tbody>
   ${sc.map(s => `<tr class="${s === "Hybrid" ? "hl" : ""}"><th scope="row">${esc(SNAME[s])}${confTag(R.find(x => x.scheme === s))}</th><td>${pct(v(s, "cost_pct_fyp", 85))}</td><td>${pct(v(s, "cost_pct_fyp_half_production", 85))}</td><td>${pct(v(s, "cost_per_persisted_pct", 85))}</td><td>${pct(v(s, "cost_per_persisted_pct", 65))}</td><td title="${esc((R.find(x => x.scheme === s && x.metric === "cost_pct_fyp_worst_case") || {}).note || "")}">${pct(v(s, "cost_pct_fyp_worst_case", 85))}</td><td>${pct(v(s, "cash_y1_share", 85))}</td><td>${pct(v(s, "deferred_share", 85))}</td><td>${pct(v(s, "fixed_share", 85))}</td></tr>`).join("")}
   </tbody></table></div>
   ${sc.some(s => v(s, "cost_pct_fyp_mix4", 85) != null) ? `<h3>Khi đại lý bán không đều (4 nhóm năng suất)</h3>
@@ -1298,6 +1298,7 @@ function renderLens() {
   <p class="small"><b>Rủi ro mất tiền:</b></p>
   <ul class="small">${S.map(s => X(s).risks.length ? `<li><b>${esc(X(s).name)}:</b> ${X(s).risks.map(r => `${esc(r.trap)} — ${esc(r.text)}`).join("; ")}</li>` : "").join("")}</ul>
   <h3>C · Doanh nghiệp được gì</h3>
+  <p class="small muted">Chubb: kịch bản coi cả khu vực là nhánh trực tiếp của Giám đốc vùng và Giám đốc vùng đủ điều kiện hưởng; nhánh thật = UNKNOWN (Giới hạn, mục 0).</p>
   <div class="tbl-wrap"><table><thead><tr><th>Câu hỏi</th>${S.map(s => `<th>${esc(X(s).name)}</th>`).join("")}</tr></thead><tbody>
   <tr><th scope="row">Điểm thiết kế (1–5) — nghiên cứu, không xếp hạng</th>${S.map(s => `<td>${fmt(C(s).score, 2)}</td>`).join("")}</tr>
   <tr><th scope="row">Doanh số</th>${S.map(s => `<td class="small"><b>${fmt(C(s).sales_score, 2)}</b> — ${esc(C(s).sales)}</td>`).join("")}</tr>

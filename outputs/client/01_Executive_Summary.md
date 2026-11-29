@@ -35,7 +35,7 @@ Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, tri
 | L3 · Trưởng ban (15 ĐL, phí quản lý thuần) | 25,6 | ~ 86,6 | ~ 18,2 | 40,8 *(PROPOSAL)* |
 | L4 · Lãnh đạo khu vực (45 ĐL, phí quản lý thuần) | 136,3 | ~ 186,6 | 105,1 | 106,0 *(PROPOSAL)* |
 
-*«~» = mô phỏng khi đủ điều kiện, không bảo đảm; chưa gồm khoản chỉ phát sinh khi thăng cấp/phát triển quản lý mới (Chubb CHB-46, CHB-61/62; Manulife A.IV). Bảng này **không xếp hạng**.*
+*«~» = mô phỏng khi đủ điều kiện, không bảo đảm; L4 Chubb: RYC giả định, cả vùng là nhánh RD; trừ khoản thăng cấp/phát triển quản lý (CHB-46, CHB-61/62, A.IV). **Không xếp hạng**.*
 
 ## 2. Cơ chế nào thúc đẩy doanh số?
 

@@ -18,7 +18,7 @@
 
 ## 2. Cố định và biến đổi; dòng tiền của khu vực (triệu đồng/tháng)
 
-| Phương án | Kịch bản | Tổng chi/tháng | Trong đó cố định | Trả trong năm đầu/tháng | Tỷ trọng định mức có điều kiện |
+| Phương án | Kịch bản | Tổng chi/tháng | Trong đó cố định | Dòng tiền năm 1 theo lịch giả định/tháng | Tỷ trọng định mức có điều kiện |
 |---|---|---:|---:|---:|---:|
 | AIA Alpha | HIGH | 739,6 | 24,0 | 645,4 | 3,2% |
 | AIA Alpha | CONS | 107,7 | 22,7 | 102,1 | 21,0% |
@@ -28,6 +28,8 @@
 | Manulife | CONS | 75,5 | 0,0 | 75,5 | 0,0% |
 | Chính sách Đề xuất 2026 | HIGH | 822,0 | 86,4 | 727,2 | 10,5% |
 | Chính sách Đề xuất 2026 | CONS | 105,5 | 6,0 | 90,7 | 5,7% |
+
+*Dòng tiền năm 1 theo lịch giả định* (kỳ tháng 1–12, trước thuế, không có số dư năm trước): AIA PAF+ và Chubb RD dời khoản tháng 12, quý 4 (và phí thâm niên PAF+) sang năm 2; phần trả chậm có điều kiện (AIA CQL, Manulife PSM+/UM+) tách khỏi năm 1; các khoản tháng/quý còn lại của AIA CQL và Manulife PSM+/UM+ chưa có lịch chi đối soát nên tính theo tiền được hưởng (kỳ chi `UNKNOWN`). *Tỷ trọng định mức có điều kiện* = các khoản trả theo biểu tiền khi đạt KPI (phí cơ bản, trợ cấp…) ÷ tổng chi mô phỏng cùng kịch bản. Chubb: kịch bản coi cả khu vực là nhánh trực tiếp của Giám đốc vùng (RD) và RD đủ điều kiện hưởng; nhánh thật và cổng duy trì = `UNKNOWN` (`07` mục 0).
 
 *Trả trong năm đầu* = cơ sở năm thứ nhất (không có khoản năm trước mang sang); với văn phòng đã ổn định nhiều năm, tiền trả hằng năm ≈ tiền được hưởng. Không dùng chênh lệch tỷ trọng tiền mặt giữa các hãng làm bằng chứng thanh khoản tốt hơn.
 
