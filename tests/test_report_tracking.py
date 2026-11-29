@@ -36,7 +36,9 @@ class TestReportTracking(unittest.TestCase):
         self.assertIn('location.protocol === "https:"', js)
         self.assertIn("/^[A-Za-z0-9_.-]{1,40}$/", js)   # chỉ gửi mã ngắn, không gửi chữ tự do
         self.assertIn('"w17_03_internal"', js)          # dùng chung cờ chủ trang với portfolio (cùng origin)
-        self.assertNotIn("glossary", js.split("Sự kiện của báo cáo")[1].split("Đọc tới phần nào")[0])
+        self.assertIn('first("glsearch", "glossary_search", {})', js)   # ô tra thuật ngữ: chỉ ghi "có dùng", không gửi chữ gõ
+        self.assertNotIn(".value", js)                                  # không đọc giá trị ô nhập nào
+        self.assertIn("if (active) setInterval(tick, 1000)", js)        # không đo thời gian khi chưa bật
 
 
 if __name__ == "__main__":
