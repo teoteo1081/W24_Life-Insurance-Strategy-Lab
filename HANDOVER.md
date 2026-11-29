@@ -4,6 +4,8 @@
 
 ## Trạng thái hiện hành
 
+**2026-11-29 — C17 (DEC-34): sửa 5 điểm sau review designer + UI/UX** — một tên cho mỗi phần; 6 thẻ ngay sau đề bài (điện thoại: thẻ đầu ở ~1.370px, trước ~4.500px); Thí điểm trích Package A 06; Cơ chế & chi phí theo nhân quả, bỏ bảng điểm trùng ở phần Đề xuất; vùng chạm ≥ 44px, thanh ✕ một dòng. “chị Nhi” → “khách hàng” trên sản phẩm giao. Bộ kiểm `qa-claude/c17/probe_c17.py` + hồi quy C16 đạt 4/4 tổ hợp; 60/60; 211 test. Public Demo vẫn còn tên khách (chưa dựng lại, chờ TJ). Chưa có kiểm toán độc lập; chưa bàn giao khách.
+
 **2026-11-29 — C16 (DEC-33): bố cục 6 thẻ kiểu Portfolio W17** trên bản chính thức duy nhất (Báo cáo). Trang đầu = câu hỏi & câu trả lời + 6 thẻ; mỗi thẻ mở màn hình riêng có nút ✕. Bộ kiểm chốt trước `qa-claude/c16/probe_c16.py` (ngoài repo) đạt 4/4 tổ hợp; hồi quy 60/60, 36 tổ hợp, 0 lỗi JS. Chưa có kiểm toán độc lập; chưa bàn giao khách.
 
 **2026-11-29 — C15 (DEC-32): MỘT bản chính thức = Báo cáo.** Link: `https://teoteo1081.github.io/W24_Life-Insurance-Strategy-Lab/` (chuyển vào `outputs/public/W24_Bao_Cao.html`). C14 đã push ở `67a871d` (DEC-31); C15 mở sẵn nội dung chính, 5 thẻ chương, bỏ ghi lịch sử khi cuộn. Codex C14 bị dừng do máy thiếu RAM — chưa có kết luận kiểm toán độc lập cho C14/C15. Chưa bàn giao khách.

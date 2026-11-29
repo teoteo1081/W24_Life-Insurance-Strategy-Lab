@@ -44,7 +44,8 @@
   }
   function closeView() {
     setMenu(false);
-    if ((history.state || {}).from === "exec") { history.back(); return; }   // vào từ trang đầu → Back trả đúng vị trí cũ
+    const hs = history.state || {};
+    if (hs.from === "exec" || hs.ret) { history.back(); return; }   // vào từ trang đầu / từ liên kết chéo → Back trả đúng vị trí cũ
     go("exec"); setTimeout(scrollToCards, 60);
   }
   $("rvX").onclick = closeView;
@@ -85,8 +86,17 @@
     const cl = DATA.client || {}, conds = cl.pilot_conditions || [];
     $("p-pilot").innerHTML = `<h2>${esc(T("pilot_title"))}</h2><p class="lede">${esc(T("pilot_lede"))}</p>
       <ol class="rsteps">${conds.map(c => `<li>${esc(c)} <span class="badge">chưa có</span></li>`).join("")}</ol>
+      ${pilotDesign()}
       <div class="rbtns"><button type="button" class="rbtn pri" data-pdoc="06_Pilot_Proposal.md">${esc(T("pilot_doc_btn"))}</button>
       <button type="button" class="rbtn" data-pdoc="07_Limitations_and_Required_Data.md">${esc(T("pilot_lim_btn"))}</button></div>`;
+  }
+
+  /* Mục 1, 2, 4, 5, 6 của Package A 06 (mục 3 = danh sách điều kiện ở trên). Thiếu tài liệu → không vẽ gì, nút mở tài liệu vẫn còn. */
+  function pilotDesign() {
+    const md = ((DATA.client || {}).docs || {})["06_Pilot_Proposal.md"]; if (!md) return "";
+    const parts = md.split(/\r?\n(?=## )/).slice(1).map(x => { const m = x.match(/^## (\d+)\.\s*(.*)\r?\n([\s\S]*)$/); return m ? {n: m[1], h: m[2], body: m[3]} : null; }).filter(Boolean);
+    const keep = parts.filter(p => ["1", "2", "4", "5", "6"].includes(p.n)); if (!keep.length) return "";
+    return `<div class="rpilot"><p class="small muted">${esc(T("pilot_src"))}</p>${keep.map(p => `<h3>${esc(p.h)}</h3>${mdLite(p.body)}`).join("")}</div>`;
   }
 
   /* ---------- Ngăn kéo tài liệu (Package A) ---------- */
@@ -116,12 +126,13 @@
   }, true);
 
   /* ---------- Phụ lục: mục lục thẻ + thanh chọn phụ ---------- */
+  const appxName = n => n.replace(/^Phụ lục:\s*/, "");
   function renderAppx() {
     $("p-appx").innerHTML = `<span class="reye">${esc(T("appx_eye"))}</span><h2>${esc(T("appx_title"))}</h2><p class="lede">${esc(T("appx_lede"))}</p>
-      <div class="rgrid">${APPX.map(t => `<button type="button" data-appx="${t[0]}"><b>${esc(t[1])}</b>${(C.text || {})["appx_d_" + t[0]] != null ? `<span>${esc(T("appx_d_" + t[0]))}</span>` : ""}<i>Mở →</i></button>`).join("")}
+      <div class="rgrid">${APPX.map(t => `<button type="button" data-appx="${t[0]}"><b>${esc(appxName(t[1]))}</b>${(C.text || {})["appx_d_" + t[0]] != null ? `<span>${esc(T("appx_d_" + t[0]))}</span>` : ""}<i>Mở →</i></button>`).join("")}
       <button type="button" data-guide="1"><b>${esc(T("appx_guide"))}</b><span>${esc(T("appx_d_guide"))}</span><i>Mở →</i></button></div>`;
     sub.innerHTML = `<button type="button" data-back="1">${esc(T("nav_report"))}</button><button type="button" data-appx="appx">${esc(T("appx_index"))}</button>` +
-      APPX.map(t => `<button type="button" data-appx="${t[0]}">${esc(t[1])}</button>`).join("");
+      APPX.map(t => `<button type="button" data-appx="${t[0]}">${esc(appxName(t[1]))}</button>`).join("");
   }
   document.addEventListener("click", ev => {
     const a = ev.target.closest && ev.target.closest("[data-appx],[data-back],[data-guide]");
@@ -164,7 +175,7 @@
     if (id === "appx") {
       document.querySelectorAll("section.panel").forEach(sec => sec.classList.toggle("on", sec.id === "p-appx"));
       $("hero").hidden = true; $("planCtl").hidden = true;
-    } else { origShow(); }
+    } else { origShow(); const gh = document.querySelector("#p-glossary > h2"); if (gh) gh.textContent = gh.textContent.replace(/^Phụ lục tra cứu:\s*/, "Tra cứu: "); }
     sub.querySelectorAll("[data-appx]").forEach(b => b.dataset.appx === id ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
     if (shown !== id) { shown = id; if (!NAV.restoring) setTimeout(() => window.scrollTo(0, 0), 0); }
   };
@@ -177,10 +188,10 @@
     if (blk) { const id = blk.dataset.sec; state.tab = id; shown = shownMain = id; markNav(id); }
   }
   /* Điều hướng Báo cáo dùng chung cơ chế lịch sử của template (navGo / NAV) */
-  function go(id) {
+  function go(id, extra) {
     setMenu(false);
     shown = null; navSmooth = true;
-    navGo(id, "#" + (id === "appx" ? "phu-luc" : id), {from: state.tab});
+    navGo(id, "#" + (id === "appx" ? "phu-luc" : id), Object.assign({from: state.tab}, extra || {}));
   }
   NAV.arrive = id => { if (NAV.restoring) window.scrollTo({top: 0, behavior: "instant"}); };   // điều hướng thường: showTab đã cuộn
   NAV.afterRestore = () => syncSpy();
@@ -230,7 +241,26 @@
   function post(pid) {
     const h = document.querySelector("#" + pid + " > h2");
     if (h && /^\d+\s·\s/.test(h.textContent)) h.textContent = h.textContent.replace(/^\d+\s·\s/, "");
-    openMain($(pid));
+    reshape(pid); openMain($(pid));
+  }
+  /* C17: chỉ dời / thay khối hiển thị trong bản Báo cáo; renderer, dữ liệu và bản Strategy Lab giữ nguyên. Không tìm thấy khối → không làm gì. */
+  function reshape(pid) {
+    const P = $(pid); if (!P) return;
+    if (pid === "p-t2") {
+      const hs = [...P.querySelectorAll(":scope > h3")], note = P.querySelector(":scope > p.note");
+      const trap = hs.find(x => /^Bẫy hành vi/.test(x.textContent.trim()));
+      if (trap && note && !trap.dataset.moved) {
+        trap.dataset.moved = "1";
+        const grp = [trap]; let n = trap.nextElementSibling;
+        while (n && !/^H[23]$/.test(n.tagName)) { grp.push(n); n = n.nextElementSibling; }
+        note.after(...grp);
+      }
+      const rb = hs.find(x => /^Bảng chấm điểm/.test(x.textContent.trim())); if (rb) rb.id = "t2-rubric";
+    }
+    if (pid === "p-t3") {
+      const h = [...P.querySelectorAll(".card > h3")].find(x => /^Điểm chấm thiết kế/.test(x.textContent.trim()));
+      if (h) h.closest(".card").innerHTML = `<h3 style="margin-top:0">${esc(T("t3_rubric_title"))}</h3><p class="small muted">${esc(T("t3_rubric_note"))}</p><button type="button" class="rbtn" data-sec-go="t2" data-ret="1" data-focus="t2-rubric">${esc(T("t3_rubric_btn"))}</button>`;
+    }
   }
   /* C15: Báo cáo là trang đọc liền — nội dung chính mở sẵn; chỉ phần tra cứu sâu (điều kiện từng khoản, trích dẫn PDF, danh sách PDF) còn gập */
   function openMain(P) {
@@ -248,7 +278,9 @@
 
   /* ---------- Trang Tổng quan: badge + nhấn gradient cho câu hỏi (chữ từ vi.json / renderer bản B) ---------- */
   function chapters() {
-    const st = document.querySelector("#p-exec .dstory"); if (!st || st.querySelector(".rchaps")) return;
+    const st = document.querySelector("#p-exec .dstory"), xl = document.querySelector("#p-exec .xlay");
+    if (st && xl && xl.nextElementSibling !== st) xl.after(st);   // C17: thẻ lên trước bộ chọn (renderExec vẽ lại mỗi lần đổi lựa chọn)
+    if (!st || st.querySelector(".rchaps")) return;
     const lb = st.querySelector(".lb"); if (lb) { lb.textContent = T("story_title"); lb.insertAdjacentHTML("afterend", `<p class="rcsub">${esc(T("story_sub"))}</p>`); }
     const box = document.createElement("div"); box.className = "rchaps";
     box.innerHTML = CARDS.map((id, i) => `<button type="button" class="rchap" data-sec-go="${id}"><span class="rctop"><span class="rcn">${i + 1}</span><span class="rctag">${esc(T("sec_" + id + "_tag"))}</span></span><b>${esc(T("sec_" + id + "_q"))}</b><span class="rcd">${esc(T("sec_" + id + "_desc"))}</span><i>${esc(T("story_open"))}</i></button>`).join("");
@@ -259,7 +291,11 @@
   }
   document.addEventListener("click", ev => {
     const b = ev.target.closest && ev.target.closest("[data-sec-go]"); if (!b) return;
-    ev.preventDefault(); go(b.dataset.secGo);
+    ev.preventDefault(); go(b.dataset.secGo, b.dataset.ret ? {ret: 1} : null);
+    if (b.dataset.focus) setTimeout(() => {   // liên kết chéo: mở phần rồi cuộn tới đúng mục
+      const el = $(b.dataset.focus); if (!el) return;
+      window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - hdrH() - $("rvbar").offsetHeight - 8), behavior: "instant"});
+    }, 120);
   });
   function decorateExec() {
     chapters(); openMain($("p-exec"));

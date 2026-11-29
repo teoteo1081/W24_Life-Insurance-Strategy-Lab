@@ -215,7 +215,7 @@ def doc_exec(d):
     na = d["new_agent"]
     CV = content_vi()
     L = ["# W24 — Tóm tắt điều hành: Chính sách thu nhập đại lý BHNT tại Việt Nam (Bước 1)", "", COVER, "",
-         f"**① Nguyên văn đề bài** *(yêu cầu của chị Nhi — trích nguyên văn, không chỉnh sửa)*: “{anchor_brief()}”", "",
+         f"**① Nguyên văn đề bài** *(yêu cầu của khách hàng — trích nguyên văn, không chỉnh sửa)*: “{anchor_brief()}”", "",
          f"**② Mục tiêu kinh doanh** *({CV['text']['layer2_sub']})*:", "",
          *[f"{i}. {bind(x)}" for i, x in enumerate(CV["lists"]["objectives"], 1)], "",
          f"**③ Cách chúng tôi làm** *({CV['text']['layer3_sub']})*:", "",
@@ -490,7 +490,7 @@ def doc_limits(d):
             "| Persistency P13/P25 theo phí và theo HĐ | Cổng K2, chất lượng | Actuarial |",
             "| Bảng lương thực trả theo tháng | Dòng tiền đại lý mới, tháng thấp nhất | Payroll |",
             "| Chi phí tuyển, đào tạo, cấp chứng chỉ / đại lý | Kinh tế tuyển dụng | HR / Agency |",
-            "| Chính sách hiện hành (BAU) của doanh nghiệp đích | Phản thực tế ROI | TJ / chị Nhi |",
+            "| Chính sách hiện hành (BAU) của doanh nghiệp đích | Phản thực tế ROI | TJ / khách hàng |",
             "| Biểu hoa hồng theo sản phẩm, gói AIA Exchange/Pro, văn bản Chubb 260005V/006V/009V, Manulife 0050M01 | Đóng khoản bị loại | Issuer |",
             "| Ý kiến Pháp chế | Cổng pháp lý | Legal |"]
 
@@ -514,7 +514,7 @@ def headline(d) -> dict:
 def main() -> int:
     d = compute()
     OUT.mkdir(parents=True, exist_ok=True)
-    readme = ["# Package A — Gói trả bài Bước 1 (chị Nhi)", "", COVER, "",
+    readme = ["# Package A — Gói trả bài Bước 1 (khách hàng)", "", COVER, "",
               "| File | Nội dung |", "|---|---|"] + [f"| `{f}` | {fn.__doc__ or ''} |" for f, fn in DOCS.items()] + [
               "", "Mọi con số trong gói được sinh từ cùng mô hình tính với trang tương tác, không nhập tay.",
               "Package B (working papers nội bộ) **không** nằm trong gói này."]

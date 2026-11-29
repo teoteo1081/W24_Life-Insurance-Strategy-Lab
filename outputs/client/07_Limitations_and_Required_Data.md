@@ -25,6 +25,6 @@
 | Persistency P13/P25 theo phí và theo HĐ | Cổng K2, chất lượng | Actuarial |
 | Bảng lương thực trả theo tháng | Dòng tiền đại lý mới, tháng thấp nhất | Payroll |
 | Chi phí tuyển, đào tạo, cấp chứng chỉ / đại lý | Kinh tế tuyển dụng | HR / Agency |
-| Chính sách hiện hành (BAU) của doanh nghiệp đích | Phản thực tế ROI | TJ / chị Nhi |
+| Chính sách hiện hành (BAU) của doanh nghiệp đích | Phản thực tế ROI | TJ / khách hàng |
 | Biểu hoa hồng theo sản phẩm, gói AIA Exchange/Pro, văn bản Chubb 260005V/006V/009V, Manulife 0050M01 | Đóng khoản bị loại | Issuer |
 | Ý kiến Pháp chế | Cổng pháp lý | Legal |

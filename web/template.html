@@ -1384,7 +1384,7 @@ function decisionHtml() {
     <span><b>${esc(ctx.short)}:</b> ${esc(ctx.name)}.</span>
     <span><b>${esc(SCEN_NAME[scen])}:</b> ${st.agents} đại lý, ${st.active} hoạt động (${fmt(st.active_ratio, 0)}%), ${fmt(st.org_fyp_m, 0)}tr FYP/tháng, năng suất ${fmt(st.fyp_per_active, 1)}tr/đại lý hoạt động — ${scen === "HIGH" ? "mô hình W24 hiện hành" : "giả định tổng hợp, không phải số thị trường"}.</span>
     <span><b>${esc(MIX_NAME[mixR])}:</b> hoa hồng năm đầu ${mixR}% FYP. Cố định cho mọi lựa chọn: K2 85%, cùng một tổng FYP cho 4 phương án.</span></div>
-  <div class="card drec"><div class="drh"><span>CÂU TRẢ LỜI · ${esc(ctx.name)} ${dep("bối cảnh")}</span>${ctx.id === CTX_DEFAULT ? '<span class="badge">giả thuyết làm việc — chưa được chị Nhi xác nhận</span>' : ""}</div><div class="drb">
+  <div class="card drec"><div class="drh"><span>CÂU TRẢ LỜI · ${esc(ctx.name)} ${dep("bối cảnh")}</span>${ctx.id === CTX_DEFAULT ? '<span class="badge">giả thuyết làm việc — chưa được khách hàng xác nhận</span>' : ""}</div><div class="drb">
     <h3><span class="badge ${/^Ứng/.test(ctx.verdict) ? "good" : "bad"}">${esc(ctx.verdict)}</span> ${esc(ctx.concept)}</h3>
     <p class="dlead">${esc(ctx.recommendation)}</p>
     <p class="small muted">Vì sao: ${esc(ctx.why)}</p>
