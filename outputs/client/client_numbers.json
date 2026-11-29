@@ -972,7 +972,7 @@
     "verdict": "Ứng viên thí điểm",
     "default_scenario": "BASE",
     "concept": "Balanced Hybrid (Chính sách Đề xuất 2026, điều chỉnh)",
-    "recommendation": "Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Chỉ vào thí điểm khi đủ các điều kiện bên dưới.",
+    "recommendation": "Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Cần đủ điều kiện thí điểm.",
     "why": "Có lực lượng nền để ghép văn phòng đối chứng; Đề xuất co chi trả mạnh khi K2 xấu nhưng yếu ở động lực bán thêm."
    },
    {
@@ -982,7 +982,7 @@
     "verdict": "Ứng viên thí điểm",
     "default_scenario": "HIGH",
     "concept": "Balanced Hybrid hoặc Quality First",
-    "recommendation": "Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Chỉ vào thí điểm khi đủ các điều kiện bên dưới.",
+    "recommendation": "Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Cần đủ điều kiện thí điểm.",
     "why": "Gần giả định mô hình nhất; rủi ro chính là sốc thu nhập khi chuyển đổi và vách đá K2 80%."
    }
   ],

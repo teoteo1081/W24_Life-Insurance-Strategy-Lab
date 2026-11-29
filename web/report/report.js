@@ -354,10 +354,14 @@
   const origExec = renderExec;
   renderExec = function () { origExec(); decorateExec(); };
 
-  /* C19 — bảng «Doanh nghiệp được gì» trên trang chính: bỏ dòng điểm chấm và công thức chấm (giữ ở Tra cứu, không xếp hạng) */
+  /* C19 — bảng «Doanh nghiệp được gì» trên trang chính: bản gọn (bỏ điểm chấm/công thức) + bản đầy đủ mở được ngay bên dưới.
+     Cờ đặt trên chính bảng (không trên khung chứa) nên khi bảng được vẽ lại (đổi K2, quay lại từ Tra cứu) sẽ gọn lại đúng. */
   function cleanBizTable() {
-    const b = $("mv-lens-biz"); if (!b || b.dataset.clean) return;
-    b.querySelectorAll("tr").forEach(tr => {
+    const b = $("mv-lens-biz"); if (!b) return;
+    const tb = [...b.querySelectorAll("table")].find(t => !t.closest("details.bizfull"));
+    if (!tb || tb.dataset.clean) return;
+    const full = tb.cloneNode(true); full.dataset.full = "1"; delete full.dataset.cards; full.classList.remove("rcards");
+    tb.querySelectorAll("tr").forEach(tr => {
       const th = tr.querySelector("th,td"); if (!th) return;
       if (/^Điểm thiết kế/.test(th.textContent.trim())) { tr.remove(); return; }
       tr.querySelectorAll("td").forEach(td => {
@@ -366,29 +370,31 @@
         if (f && f.tagName === "B" && /^\d+,\d+$/.test(f.textContent.trim()) && td.firstChild === f) {
           f.remove(); if (td.firstChild && td.firstChild.nodeType === 3) td.firstChild.nodeValue = td.firstChild.nodeValue.replace(/^\s*—\s*/, "");
         }
-        // phần điểm thành phần « · Sức hút … M1 80% · M2 … » → bỏ, giữ ý chính đứng trước
+        // điểm thành phần « · Sức hút … M1 80% · M2 … » → bỏ (cảnh báo phạm vi so sánh nằm ở ghi chú ngay dưới bảng)
         const w = document.createTreeWalker(td, NodeFilter.SHOW_TEXT); let n, cut = null;
-        while ((n = w.nextNode())) { const i = n.nodeValue.indexOf(" · Sức hút"); if (i >= 0) { n.nodeValue = n.nodeValue.slice(0, i); cut = n; break; } }
+        while ((n = w.nextNode())) { const k = n.nodeValue.indexOf(" · Sức hút"); if (k >= 0) { n.nodeValue = n.nodeValue.slice(0, k); cut = n; break; } }
         if (cut) { let x = cut; while (x && x !== td) { while (x.nextSibling) x.nextSibling.remove(); x = x.parentNode; } }
-        w.currentNode = td;
-        const ns = []; while (w.nextNode()) ns.push(w.currentNode);
-        ns.forEach(t => { t.nodeValue = t.nodeValue.replace(/\s*\([^()]*=\s*[\d,]+[^()]*\)/g, ""); });
       });
     });
-    const tw = b.querySelector(".tbl-wrap, table");
-    if (tw) tw.insertAdjacentHTML("afterend", `<p class="small muted">${esc(T("biz_note"))}</p>`);
-    b.dataset.clean = "1";
+    tb.dataset.clean = "1";
+    b.querySelectorAll(".bizcav,details.bizfull").forEach(e => e.remove());
+    const anchor = tb.closest(".tbl-wrap,.tw") || tb;
+    anchor.insertAdjacentHTML("afterend", `<p class="small muted bizcav">${esc(T("biz_note"))}</p>` +
+      `<details class="bizfull"><summary>${esc(T("biz_full"))}</summary><div class="tbl-wrap"></div></details>`);
+    b.querySelector("details.bizfull .tbl-wrap").appendChild(full);
   }
-  /* C19 — quyết định A của TJ: nhãn phân loại hiển thị bằng tiếng Việt (nghĩa giữ nguyên; Từ điển giữ nhãn gốc) */
-  const LABEL_VI = [["VERIFIED_FACT", "theo văn bản gốc"], ["VERIFIED FACT", "theo văn bản gốc"], ["SOURCE_NOT_VERIFIED", "chưa đối chiếu nguồn"],
-    ["SOURCE_CLAIM", "nguồn thứ cấp"], ["SOURCE CLAIM", "nguồn thứ cấp"], ["CONFLICTING_EVIDENCE", "nguồn mâu thuẫn"], ["CONFLICTING EVIDENCE", "nguồn mâu thuẫn"],
-    ["MODEL_OUTPUT", "mô phỏng"], ["PROPOSAL", "đề xuất"], ["ASSUMPTION", "giả định"], ["HYPOTHESIS", "giả thuyết"], ["UNKNOWN", "chưa có dữ liệu"],
-    ["CONDITIONAL", "có điều kiện"], ["NEED VALIDATION", "cần kiểm chứng"], ["ADOPT", "áp dụng"], ["ADAPT", "cải tiến"], ["AVOID", "tránh"]]
-    .map(([en, vi]) => [new RegExp("(?<![A-Za-z_])" + en.replace(/ /g, "[ _]") + "(?![A-Za-z_])", "g"), vi]);
+  /* C19 — quyết định A của TJ: nhãn phân loại hiển thị bằng tiếng Việt (nghĩa giữ nguyên; Từ điển giữ nhãn gốc).
+     Chỉ thay nhãn đứng riêng: không đụng từ ghép, mã dẫn chiếu [MÃ : trang], mã giả định A1…, số. Danh sách phải khớp LABEL_VI của build_client_package.py (test). */
+  const LABEL_VI = [["SYNTHETIC ASSUMPTION", "giả định tổng hợp"], ["VERIFIED_FACT", "theo văn bản gốc"], ["VERIFIED FACT", "theo văn bản gốc"],
+    ["SOURCE_NOT_VERIFIED", "chưa đối chiếu nguồn"], ["SOURCE_CLAIM", "nguồn chưa đối chiếu toàn văn"], ["SOURCE CLAIM", "nguồn chưa đối chiếu toàn văn"],
+    ["CONFLICTING_EVIDENCE", "nguồn mâu thuẫn"], ["CONFLICTING EVIDENCE", "nguồn mâu thuẫn"], ["MODEL_OUTPUT", "mô phỏng"], ["PROPOSAL", "đề xuất"],
+    ["ASSUMPTION", "giả định"], ["HYPOTHESIS", "giả thuyết"], ["UNKNOWN", "chưa có dữ liệu"], ["CONDITIONAL", "có điều kiện"],
+    ["NEED VALIDATION", "cần kiểm chứng"], ["ADOPT", "áp dụng"], ["ADAPT", "cải tiến"], ["AVOID", "tránh"]];
+  const LABEL_RE = LABEL_VI.map(([en, vi]) => [new RegExp("(?<![\\p{L}\\p{N}_\\[])" + en + "(?![\\p{L}\\p{N}_]|\\s*:\\s*\\d)", "gu"), vi]);
   const vnText = s => {
-    let t = s.replace(/DRAFT — RESEARCH USE ONLY[^.<]*/g, "Bản nghiên cứu — chưa dùng cho quyết định thí điểm hay triển khai")
-             .replace(/\(?giả định A\d+(?:,\s*A\d+)*\)?/g, "giả định chuẩn hóa");
-    LABEL_VI.forEach(([re, vi]) => { t = t.replace(re, vi); });
+    let t = s.split("DRAFT — RESEARCH USE ONLY — NOT APPROVED FOR AUTOMATED PILOT OR DEPLOYMENT DECISIONS").join("Bản nghiên cứu — chưa dùng cho quyết định thí điểm hay triển khai")
+             .split("DRAFT — RESEARCH USE ONLY").join("Bản nghiên cứu");
+    LABEL_RE.forEach(([re, vi]) => { t = t.replace(re, vi); });
     return t;
   };
   function vnLabels(root) {
@@ -407,7 +413,7 @@
     });
   }
   let pend = false;
-  const touchUp = () => { pend = false; vnLabels(document.body); cardTables(document.body); };
+  const touchUp = () => { pend = false; cleanBizTable(); vnLabels(document.body); cardTables(document.body); };
   new MutationObserver(() => { if (!pend) { pend = true; requestAnimationFrame(touchUp); } }).observe(document.body, {childList: true, subtree: true});
 
   /* ---------- khởi động ---------- */

@@ -1,6 +1,6 @@
 # Bộ tài liệu phân tích Bước 1
 
-> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]`. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
+> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
 
 | File | Nội dung |
 |---|---|

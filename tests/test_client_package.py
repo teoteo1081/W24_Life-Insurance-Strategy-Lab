@@ -56,7 +56,7 @@ class TestClientPackage(unittest.TestCase):
         self.assertIn("ROI thực tế = *(chưa có dữ liệu)*", ex)   # TJ 2026-11-29 quyết định A: nhãn UNKNOWN hiển thị tiếng Việt
         fe = (OUT / "03_Vietnam_Market_Feasibility.md").read_text(encoding="utf-8")
         self.assertIn("không phải benchmark", fe)
-        self.assertIn("giả định tổng hợp", fe)   # = SYNTHETIC ASSUMPTION, hiển thị tiếng Việt (quyết định A)
+        self.assertIn("## 1. Ba kịch bản (*giả định tổng hợp*", fe)   # = `SYNTHETIC ASSUMPTION`, hiển thị tiếng Việt đúng vị trí (quyết định A)
 
     def test_exec_shows_both_high_bases(self) -> None:
         ex = (OUT / "01_Executive_Summary.md").read_text(encoding="utf-8")

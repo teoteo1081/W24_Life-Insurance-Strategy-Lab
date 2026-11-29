@@ -1,6 +1,6 @@
 # Tóm tắt điều hành: Chính sách thu nhập đại lý BHNT tại Việt Nam (Bước 1)
 
-> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]`. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
+> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
 
 **① Nguyên văn đề bài** *(yêu cầu của khách hàng — trích nguyên văn, không chỉnh sửa)*: “Bước 1: Phân tích các chính sách thu nhập giữa các công ty, và đề xuất chính sách phù hợp tại thị trường VN, nhằm thúc đẩy gia tăng doanh số, chất lượng kinh doanh và hiệu quả về mặt chi phí (ROI).”
 
@@ -42,7 +42,7 @@ Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, tri
 - **Thưởng lũy tiến theo FYC 3 tháng trả hằng tháng** (Chubb) tạo động lực bán ngay, nhưng trả trước khi biết hợp đồng có duy trì hay không, nên tổng chi phụ thuộc K2 giả định (độ nhạy chi phí mô phỏng; chất lượng thật chưa đo).
 - **Bậc thưởng quý/năm có ngưỡng** (AIA, Manulife) khuyến khích bán đều, nhưng tạo vách đá ở ngưỡng.
 - **Hỗ trợ khởi nghiệp có điều kiện cho đại lý mới** (AIA 72H/3M; Chubb thưởng đại lý mới M3/M6/M12) giúp kích hoạt; hiệu quả thật chưa đo được.
-- Trong mô phỏng, động lực bán thêm của Đề xuất 2026 thấp hơn 3 hãng đã mô hình hóa: bán gấp 1,5 lần thì thu nhập tăng ít hơn (trang 02 §3). **Tác động doanh số thật = chưa có dữ liệu**, cần thí điểm có đối chứng.
+- Trong mô phỏng, động lực bán thêm của Đề xuất 2026 thấp hơn 3 hãng đã mô hình hóa: bán gấp 1,5 lần thì thu nhập tăng ít hơn. **Tác động doanh số thật = chưa có dữ liệu**, cần thí điểm có đối chứng.
 
 ## 3. Cơ chế nào hỗ trợ chất lượng kinh doanh?
 
@@ -63,8 +63,8 @@ Thu nhập bình quân tháng theo 4 tầng (mô hình chuẩn hóa, K2 85%, tri
 |---|---|
 | Kênh đại lý mới trong công ty hiện hữu *(giả thuyết làm việc)* | **Chưa đủ bằng chứng.** Chưa chọn một chính sách cụ thể. Khởi đầu theo hướng Growth First có kiểm soát (thiết kế, chưa có số) và thu dữ liệu nền 6 tháng; đo FYP tăng thêm so với kênh ngân hàng (rủi ro ăn lẫn kênh). |
 | Công ty bảo hiểm mới gia nhập | **Chưa đủ bằng chứng.** Như kênh mới, thêm rủi ro chưa có thương hiệu, hệ thống và lãnh đạo; cần gói chuyển đổi cho quản lý tuyển từ hãng khác trước khi tuyển. |
-| Đang mở rộng kênh đại lý | **Ứng viên thí điểm.** Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Chỉ vào thí điểm khi đủ các điều kiện bên dưới. |
-| Kênh đại lý trưởng thành | **Ứng viên thí điểm.** Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Chỉ vào thí điểm khi đủ các điều kiện bên dưới. |
+| Đang mở rộng kênh đại lý | **Ứng viên thí điểm.** Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Cần đủ điều kiện thí điểm. |
+| Kênh đại lý trưởng thành | **Ứng viên thí điểm.** Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Cần đủ điều kiện thí điểm. |
 
 Không chính sách nào **đã được chứng minh** phù hợp thị trường Việt Nam.
 

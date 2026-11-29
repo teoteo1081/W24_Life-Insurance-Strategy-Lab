@@ -1,6 +1,6 @@
 # 06 — Đề xuất thí điểm và tiêu chí thành công
 
-> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]`. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
+> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
 
 ## 1. Câu hỏi thí điểm
 
@@ -16,7 +16,7 @@
 - 2–4 văn phòng mỗi nhánh chỉ phát hiện được hiệu ứng **lớn**; mức tác động tối thiểu phát hiện được = *(chưa có dữ liệu)* cho tới khi có phương sai nền.
 - Thời lượng 6–12 tháng; đọc sớm sau 1 quý (chỉ báo sớm); persistency kết luận ở tháng 13–15.
 
-## 3. Điều kiện vào thí điểm (checklist, do TJ/Finance/Legal cung cấp)
+## 3. Điều kiện vào thí điểm (checklist, do Tài chính / Pháp chế của doanh nghiệp cung cấp)
 
 Ngân sách thí điểm · hạn mức lỗ tối đa · ngưỡng dừng · thời gian chịu lỗ (một phê duyệt bằng văn bản) · ý kiến Pháp chế sơ bộ (phân loại trợ cấp Full-time, Điều 51–52, NĐ 97/2026) · chạy thử bảng lương đối soát với kết quả tính độc lập (sau khi sửa lỗi thời điểm trả và phân bổ trần) · dữ liệu chính sách hiện hành và dữ liệu nền của văn phòng đối chứng.
 
@@ -33,7 +33,7 @@ Ngân sách thí điểm · hạn mức lỗ tối đa · ngưỡng dừng · th
 | Đóng góp kinh tế | Đóng góp sau chi phí phân phối | Một phần | Cần VNB |
 | ROI | ΔNPV và hoàn vốn so với BAU | ✗ | Bắt buộc trước khi mở rộng |
 
-## 5. Ngưỡng dừng (khung — TJ đặt số)
+## 5. Ngưỡng dừng (khung — doanh nghiệp đặt số)
 
 Chi phí vượt trần N tháng liên tiếp · hủy freelook hoặc khiếu nại cao hơn đối chứng · tiền thực nhận P50 dưới mốc hoặc bỏ nghề cao hơn đối chứng · Pháp chế báo không tuân thủ · không đo được chỉ số chính.
 

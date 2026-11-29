@@ -1,6 +1,6 @@
 # 05 — Phân tích tài chính, hòa vốn và độ nhạy
 
-> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]`. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
+> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
 
 **Định nghĩa:** *Chi phí thu nhập kênh đại lý / FYP* = hoa hồng + thưởng + phí quản lý năm đầu (tiền được hưởng). *Chi phí phân phối / FYP* = chỉ số trên + văn phòng, đào tạo, tuyển dụng, marketing, công nghệ — **phần thêm = *(chưa có dữ liệu)***. **Chi phí/FYP không phải ROI.** ROI thật = *(chưa có dữ liệu)*. Số Chubb tầng lãnh đạo và tổng chi giả định Giám đốc vùng (RD) đủ điều kiện hưởng và cả khu vực thuộc nhánh trực tiếp — phạm vi này chưa xác lập, xem `07` mục 0.
 

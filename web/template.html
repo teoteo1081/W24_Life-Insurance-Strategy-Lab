@@ -1263,6 +1263,7 @@ function execBriefHtml() {
       <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="go" data-go="answer">Xem đủ giả định đang dùng</button><button type="button" class="go" id="guideOpen2">? Hướng dẫn đọc báo cáo</button></div></div>
     <div><span class="lb">Tài liệu nguồn · ${pdfs.length} PDF, ${fmt(pdfs.reduce((a, f) => a + f.pages, 0))} trang — bấm để mở văn bản</span>
       <div class="xdocs">${cos.map(c => `<div><h4>${c}</h4>${pdfs.filter(f => docCo(f.file_id) === c).map(item).join("")}${c === "Manulife" ? hidden : ""}</div>`).join("")}</div>
+      <p class="small muted" style="margin:8px 0 0">Văn bản gốc của các hãng, dùng để tra dẫn chiếu; quyền tái phân phối toàn văn chưa được xác nhận đầy đủ.</p>
       <div style="margin-top:8px"><button type="button" class="go" data-go="glossary">Từ điển & mục lục từng PDF</button></div></div>
   </div>`;
 }

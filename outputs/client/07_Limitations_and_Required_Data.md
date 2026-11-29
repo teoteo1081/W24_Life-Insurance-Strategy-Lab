@@ -1,6 +1,6 @@
 # 07 — Giới hạn và dữ liệu cần bổ sung
 
-> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]`. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
+> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = *(chưa có dữ liệu)*.
 
 ## Giới hạn đã công khai
 
@@ -26,6 +26,6 @@
 | Persistency P13/P25 theo phí và theo HĐ | Cổng K2, chất lượng | Actuarial |
 | Bảng lương thực trả theo tháng | Dòng tiền đại lý mới, tháng thấp nhất | Payroll |
 | Chi phí tuyển, đào tạo, cấp chứng chỉ / đại lý | Kinh tế tuyển dụng | HR / Agency |
-| Chính sách hiện hành (BAU) của doanh nghiệp đích | Phản thực tế ROI | TJ / khách hàng |
+| Chính sách hiện hành (BAU) của doanh nghiệp đích | Phản thực tế ROI | Doanh nghiệp |
 | Biểu hoa hồng theo sản phẩm của AIA và Manulife, gói AIA Exchange/Pro, văn bản Chubb 260005V/006V/009V, Manulife 0050M01 | Đóng khoản bị loại | Issuer |
 | Ý kiến Pháp chế | Cổng pháp lý | Legal |

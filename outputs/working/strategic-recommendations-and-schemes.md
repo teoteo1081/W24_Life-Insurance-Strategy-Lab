@@ -24,7 +24,7 @@
 | **12. Thưởng Tăng trưởng thuần QoQ tới `27.5% FYC`** *(Chubb RD)* | `CHB-RD-006` | **`AVOID`** | Dễ kích thích hành vi "nén số/dồn số" (sandbagging) giữa các quý; thay bằng thưởng tăng trưởng trên nền **lũy kế năm (YTD) & vượt mục tiêu năm**. |
 | **13. Tính `6% Top-up` vào chỉ tiêu FYP** *(Manulife PSM+)* | `MNL-PM-013` | **`AVOID`** | Đề xuất loại Top-up khỏi chỉ tiêu FYP. Đối chiếu riêng quy định hoa hồng Top-up và mốc áp dụng. |
 | **14. Chính sách Trợ cấp `Exchange / Exchange Pro / AFF`** *(AIA)* | `SRC-GAP-001` | **`INVESTIGATE`** | Có ảnh hưởng rất lớn đến chi phí tuyển đại lý toàn thời gian — cần thu thập tài liệu gốc trước khi định giá cạnh tranh tuyển dụng. |
-| **15. Chính sách Đại lý FA & UM/DM của Manulife + `BD` & `260005V` của Chubb** | `SRC-GAP-002/003` | **`UNKNOWN`** | Chưa đủ bằng chứng; giữ mở cấu trúc module để cập nhật ngay khi TJ thu thập thêm tài liệu. |
+| **15. Chính sách Đại lý FA & UM/DM của Manulife + `BD` & `260005V` của Chubb** | `SRC-GAP-002/003` | **`UNKNOWN`** | Chưa đủ bằng chứng; giữ mở cấu trúc module để cập nhật ngay khi nhóm tư vấn thu thập thêm tài liệu. |
 
 ---
 

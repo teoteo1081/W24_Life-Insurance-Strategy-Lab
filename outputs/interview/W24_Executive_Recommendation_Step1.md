@@ -82,7 +82,7 @@ So mọi hãng ở cùng quy mô: **L1** đại lý 30 triệu FYP/tháng · **L
 | Thưởng Tăng trưởng thuần QoQ tới 27.5% FYC | Chubb RD | Tránh | Dễ kích thích hành vi "nén số/dồn số" (sandbagging) giữa các quý; thay bằng thưởng tăng trưởng trên nền lũy kế năm (YTD) & vượt mục tiêu năm. | CHB-RD-006 |
 | Tính 6% Top-up vào chỉ tiêu FYP | Manulife PSM+ | Tránh | Đề xuất loại Top-up khỏi chỉ tiêu FYP. Đối chiếu riêng quy định hoa hồng Top-up và mốc áp dụng. | MNL-PM-013 |
 | Chính sách Trợ cấp Exchange / Exchange Pro / AFF | AIA | Cần tìm hiểu | Có ảnh hưởng rất lớn đến chi phí tuyển đại lý toàn thời gian — cần thu thập tài liệu gốc trước khi định giá cạnh tranh tuyển dụng. | — |
-| Chính sách Đại lý FA & UM/DM của Manulife + BD & 260005V của Chubb | — | Chưa đủ dữ liệu | Chưa đủ bằng chứng; giữ mở cấu trúc module để cập nhật ngay khi TJ thu thập thêm tài liệu. | — |
+| Chính sách Đại lý FA & UM/DM của Manulife + BD & 260005V của Chubb | — | Chưa đủ dữ liệu | Chưa đủ bằng chứng; giữ mở cấu trúc module để cập nhật ngay khi nhóm tư vấn thu thập thêm tài liệu. | — |
 
 ## Trang 5 — Kiến trúc Chính sách Đề xuất 2026 `PROPOSAL`
 

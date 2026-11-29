@@ -83,11 +83,11 @@ CONTEXTS = [
      "why": "Không có dữ liệu nền; thu hút lãnh đạo là UNKNOWN; tân binh trên thị trường chủ yếu có ngân hàng đứng sau (HYPOTHESIS về kênh)."},
     {"id": "EXPANSION", "name": "Đang mở rộng kênh đại lý", "short": "Mở rộng", "verdict": "Ứng viên thí điểm",
      "default_scenario": "BASE", "concept": "Balanced Hybrid (Chính sách Đề xuất 2026, điều chỉnh)",
-     "recommendation": "Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Chỉ vào thí điểm khi đủ các điều kiện bên dưới.",
+     "recommendation": "Chính sách Đề xuất 2026 với 3 điều chỉnh — trợ cấp giảm dần thay vì mất trọn, gói chuyển đổi cho quản lý, công bố trước cơ chế co quỹ khi trần 75% kích hoạt. Cần đủ điều kiện thí điểm.",
      "why": "Có lực lượng nền để ghép văn phòng đối chứng; Đề xuất co chi trả mạnh khi K2 xấu nhưng yếu ở động lực bán thêm."},
     {"id": "MATURE", "name": "Kênh đại lý trưởng thành", "short": "Trưởng thành", "verdict": "Ứng viên thí điểm",
      "default_scenario": "HIGH", "concept": "Balanced Hybrid hoặc Quality First",
-     "recommendation": "Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Chỉ vào thí điểm khi đủ các điều kiện bên dưới.",
+     "recommendation": "Chính sách Đề xuất 2026 hoặc hướng Quality First, kèm bảng «ai được / ai mất» và bảo đảm chuyển đổi. Cần đủ điều kiện thí điểm.",
      "why": "Gần giả định mô hình nhất; rủi ro chính là sốc thu nhập khi chuyển đổi và vách đá K2 80%."},
 ]
 FYC_RATES = ("25", "30", "40")   # cơ cấu sản phẩm: hoa hồng năm đầu % FYP (40% ≈ nghiêng bảo vệ thuần)
@@ -186,7 +186,7 @@ def compute() -> dict:
 
 # ---------------------------------------------------------------- render ----------------------------------------------------------------
 COVER = ("> **Bộ tài liệu phân tích Bước 1.** 9 văn bản nguồn là tài liệu công khai (theo xác nhận của chủ dự án); gói này không kèm PDF nguồn, "
-         "chỉ dẫn chiếu `[Mã văn bản : trang]`. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.")
+         "chỉ dẫn chiếu `[Mã văn bản : trang]` — quyền tái phân phối toàn văn chưa được xác nhận đầy đủ. Số liệu là mô phỏng hoặc đề xuất, **chưa kiểm chứng trên thị trường**. ROI thực tế = `UNKNOWN`.")
 
 
 def tier_table(d):
@@ -237,7 +237,7 @@ def doc_exec(d):
           "- **Thưởng lũy tiến theo FYC 3 tháng trả hằng tháng** (Chubb) tạo động lực bán ngay, nhưng trả trước khi biết hợp đồng có duy trì hay không, nên tổng chi phụ thuộc K2 giả định (độ nhạy chi phí mô phỏng; chất lượng thật chưa đo).",
           "- **Bậc thưởng quý/năm có ngưỡng** (AIA, Manulife) khuyến khích bán đều, nhưng tạo vách đá ở ngưỡng.",
           "- **Hỗ trợ khởi nghiệp có điều kiện cho đại lý mới** (AIA 72H/3M; Chubb thưởng đại lý mới M3/M6/M12) giúp kích hoạt; hiệu quả thật chưa đo được.",
-          "- Trong mô phỏng, động lực bán thêm của Đề xuất 2026 thấp hơn 3 hãng đã mô hình hóa: bán gấp 1,5 lần thì thu nhập tăng ít hơn (trang 02 §3). "
+          "- Trong mô phỏng, động lực bán thêm của Đề xuất 2026 thấp hơn 3 hãng đã mô hình hóa: bán gấp 1,5 lần thì thu nhập tăng ít hơn. "
           "**Tác động doanh số thật = UNKNOWN**, cần thí điểm có đối chứng.", "",
           "## 3. Cơ chế nào hỗ trợ chất lượng kinh doanh?", "",
           "- Thưởng nhân hệ số duy trì hợp đồng (cả 3 hãng), thu hồi khi hợp đồng hủy (cả 3 hãng), trả chậm gắn K2 cho quản lý/lãnh đạo (AIA CQL, Manulife PSM+).",
@@ -390,11 +390,12 @@ def doc_options(d):
          "**Gói chuyển đổi cho quản lý tuyển từ hãng khác.** Thành phần: (1) bù một phần thu nhập trả chậm mà người đó mất ở hãng cũ, chỉ cho phần có chứng từ; "
          "(2) chi theo đợt, gắn chỉ tiêu tuyển và giữ đội, chất lượng hợp đồng (K2) của đội; (3) điều khoản thu hồi nếu nghỉ sớm, thời hạn do doanh nghiệp đặt; "
          "(4) trần tổng gói và tính vào quỹ thu nhập kênh để không vượt trần chi. Định mức và thời hạn = chưa có dữ liệu — cần bảng lương và dữ liệu tuyển dụng của doanh nghiệp.", "",
-         "**Truyền thông về trần tổng chi 75%.** Công bố trước công thức và ví dụ cá nhân; cảnh báo sớm theo tháng khi quỹ tiến gần trần; "
-         "điều chỉnh áp cho kỳ sau, không hồi tố phần đã công bố; kênh hỏi đáp cho quản lý; theo dõi tỷ lệ nghỉ việc của đội năng suất cao.", "",
+         "**Truyền thông về trần tổng chi 75% FYP** (tổng chi trả kênh ÷ FYP của chính kỳ quyết toán). Trong thiết kế đề xuất, khi kỳ vượt trần thì phần quỹ biến đổi của kỳ đó co theo tỷ lệ. "
+         "Truyền thông: công bố trước công thức và ví dụ cá nhân; cảnh báo sớm theo tháng khi quỹ tiến gần trần; kênh hỏi đáp cho quản lý; theo dõi tỷ lệ nghỉ việc của đội năng suất cao.", "",
          "**Rủi ro vận hành của cơ chế co quỹ khi chạm trần** (phản biện từ góc nhìn kênh bán): co thưởng và phí quản lý giữa kỳ có thể gây phản ứng mạnh của đội ngũ, "
          "nhất là khi nguyên nhân là cơ cấu sản phẩm toàn công ty. Đây là rủi ro cần kiểm trong thí điểm, cùng hai phương án thay thế để so sánh: "
-         "(a) trần tính theo năm, phần vượt điều chỉnh vào biểu của năm sau; (b) trích trước quỹ đệm dự phòng để không co thu nhập trong năm. Thiết kế hiện tại chưa đổi.", "",
+         "(a) trần tính theo năm, phần vượt điều chỉnh vào biểu phí năm sau; (b) trích trước quỹ đệm dự phòng để không co thu nhập trong năm. "
+         "Cả hai cần dữ liệu doanh nghiệp ở Bước 2, ý kiến Pháp chế và chạy thử bảng lương trước thí điểm. Thiết kế hiện tại chưa đổi.", "",
          "## Đánh đổi giữa Tăng trưởng doanh số · Chất lượng kinh doanh · Hiệu quả đầu tư (ROI) — phần chi phí mô phỏng (Đề xuất 2026, K2 85%)", "",
          "| Kịch bản | Tổng chi / FYP | Tỷ trọng định mức có điều kiện | Trả trong năm đầu | Rổ Điều 52 |", "|---|---:|---:|---:|---:|"]
     for k in ("HIGH", "BASE", "CONS"):
@@ -459,7 +460,7 @@ def doc_pilot(d):
             "- Phân tích chênh lệch kép (DiD) so với văn phòng đối chứng; kiểm xu hướng song song trước thí điểm.",
             "- 2–4 văn phòng mỗi nhánh chỉ phát hiện được hiệu ứng **lớn**; mức tác động tối thiểu phát hiện được = `UNKNOWN` cho tới khi có phương sai nền.",
             "- Thời lượng 6–12 tháng; đọc sớm sau 1 quý (chỉ báo sớm); persistency kết luận ở tháng 13–15.", "",
-            "## 3. Điều kiện vào thí điểm (checklist, do TJ/Finance/Legal cung cấp)", "",
+            "## 3. Điều kiện vào thí điểm (checklist, do Tài chính / Pháp chế của doanh nghiệp cung cấp)", "",
             "Ngân sách thí điểm · hạn mức lỗ tối đa · ngưỡng dừng · thời gian chịu lỗ (một phê duyệt bằng văn bản) · ý kiến Pháp chế sơ bộ (phân loại trợ cấp Full-time, Điều 51–52, NĐ 97/2026) · "
             "chạy thử bảng lương đối soát với kết quả tính độc lập (sau khi sửa lỗi thời điểm trả và phân bổ trần) · dữ liệu chính sách hiện hành và dữ liệu nền của văn phòng đối chứng.", "",
             "## 4. Chỉ số", "",
@@ -472,7 +473,7 @@ def doc_pilot(d):
             "| Chi thu nhập kênh (một phần của chi phí phân phối) | Chi trả earned và thực trả / FYP; phần cố định; mức co khi trần kích hoạt | ✓ | — |",
             "| Đóng góp kinh tế | Đóng góp sau chi phí phân phối | Một phần | Cần VNB |",
             "| ROI | ΔNPV và hoàn vốn so với BAU | ✗ | Bắt buộc trước khi mở rộng |", "",
-            "## 5. Ngưỡng dừng (khung — TJ đặt số)", "",
+            "## 5. Ngưỡng dừng (khung — doanh nghiệp đặt số)", "",
             "Chi phí vượt trần N tháng liên tiếp · hủy freelook hoặc khiếu nại cao hơn đối chứng · tiền thực nhận P50 dưới mốc hoặc bỏ nghề cao hơn đối chứng · Pháp chế báo không tuân thủ · không đo được chỉ số chính.", "",
             "## 6. Điều kiện mở rộng", "",
             "Có kết quả thí điểm cho kích hoạt, doanh số, persistency P13 và bảo vệ khách hàng; không xấu hơn đối chứng; ΔNPV so với BAU dương ở Base và Conservative không âm hoặc trong hạn mức lỗ đã duyệt; "
@@ -515,7 +516,7 @@ def doc_limits(d):
             "| Persistency P13/P25 theo phí và theo HĐ | Cổng K2, chất lượng | Actuarial |",
             "| Bảng lương thực trả theo tháng | Dòng tiền đại lý mới, tháng thấp nhất | Payroll |",
             "| Chi phí tuyển, đào tạo, cấp chứng chỉ / đại lý | Kinh tế tuyển dụng | HR / Agency |",
-            "| Chính sách hiện hành (BAU) của doanh nghiệp đích | Phản thực tế ROI | TJ / khách hàng |",
+            "| Chính sách hiện hành (BAU) của doanh nghiệp đích | Phản thực tế ROI | Doanh nghiệp |",
             "| Biểu hoa hồng theo sản phẩm của AIA và Manulife, gói AIA Exchange/Pro, văn bản Chubb 260005V/006V/009V, Manulife 0050M01 | Đóng khoản bị loại | Issuer |",
             "| Ý kiến Pháp chế | Cổng pháp lý | Legal |"]
 
@@ -548,7 +549,7 @@ def headline(d) -> dict:
 
 # TJ 2026-11-29 (quyết định A): khách đọc nhãn phân loại bằng tiếng Việt; nghĩa giữ nguyên (Từ điển ghi nhãn gốc).
 LABEL_VI = [("SYNTHETIC ASSUMPTION", "giả định tổng hợp"), ("VERIFIED_FACT", "theo văn bản gốc"), ("VERIFIED FACT", "theo văn bản gốc"), ("SOURCE_NOT_VERIFIED", "chưa đối chiếu nguồn"),
-            ("SOURCE_CLAIM", "nguồn thứ cấp"), ("SOURCE CLAIM", "nguồn thứ cấp"), ("CONFLICTING_EVIDENCE", "nguồn mâu thuẫn"),
+            ("SOURCE_CLAIM", "nguồn chưa đối chiếu toàn văn"), ("SOURCE CLAIM", "nguồn chưa đối chiếu toàn văn"), ("CONFLICTING_EVIDENCE", "nguồn mâu thuẫn"),
             ("CONFLICTING EVIDENCE", "nguồn mâu thuẫn"), ("MODEL_OUTPUT", "mô phỏng"), ("PROPOSAL", "đề xuất"), ("ASSUMPTION", "giả định"),
             ("HYPOTHESIS", "giả thuyết"), ("UNKNOWN", "chưa có dữ liệu"), ("CONDITIONAL", "có điều kiện"), ("NEED VALIDATION", "cần kiểm chứng"),
             ("ADOPT", "áp dụng"), ("ADAPT", "cải tiến"), ("AVOID", "tránh")]
@@ -561,7 +562,7 @@ def vn_labels(text: str) -> str:
     text = re.sub(r"`(DRAFT — RESEARCH USE ONLY[^`]*)`", r"**", text)
     for en, vi in LABEL_VI:
         text = re.sub(rf"`{re.escape(en)}`", f"*({vi})*", text)
-        text = re.sub(rf"(?<![A-Za-z_]){re.escape(en)}(?![A-Za-z_])", vi, text)
+        text = re.sub(rf"(?<![\w\[]){re.escape(en)}(?![\w]|\s*:\s*\d)", vi, text)   # chỉ nhãn đứng riêng; giữ từ ghép, [MÃ : trang], số
     text = re.sub(r"`([Bb]ản nghiên cứu[^`]*)`", r"*\1*", text)
     text = re.sub(r"\(\*\(([^()*]+)\)\*", r"(*\1*", text)   # "(`X`, …" → "(*x*, …", tránh ngoặc kép
     return text
