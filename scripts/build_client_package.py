@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -555,7 +556,18 @@ LABEL_VI = [("SYNTHETIC ASSUMPTION", "giả định tổng hợp"), ("VERIFIED_F
             ("ADOPT", "áp dụng"), ("ADAPT", "cải tiến"), ("AVOID", "tránh")]
 
 
-MARKS = "\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f"   # dấu tổ hợp (NFD) — coi là một phần của từ
+def _wordish(ch: str) -> bool:
+    """Chữ, số, '_' hoặc dấu tổ hợp (Unicode category M*) — cùng quy tắc với [\\p{L}\\p{M}\\p{N}_] của report.js."""
+    return ch == "_" or ch.isalnum() or unicodedata.category(ch).startswith(("L", "M", "N"))
+
+
+def _label_sub(en: str, vi: str, text: str) -> str:
+    def rep(m: re.Match) -> str:
+        s, e = m.start(), m.end()
+        if (s and (_wordish(text[s - 1]) or text[s - 1] == "[")) or (e < len(text) and _wordish(text[e])):
+            return m.group(0)
+        return vi
+    return re.sub(rf"{re.escape(en)}(?!\s*:\s*\d)", rep, text)
 
 
 def vn_labels(text: str) -> str:
@@ -565,7 +577,7 @@ def vn_labels(text: str) -> str:
     text = re.sub(r"`(DRAFT — RESEARCH USE ONLY[^`]*)`", r"**", text)
     for en, vi in LABEL_VI:
         text = re.sub(rf"`{re.escape(en)}`", f"*({vi})*", text)
-        text = re.sub(rf"(?<![\w\[{MARKS}]){re.escape(en)}(?![\w{MARKS}]|\s*:\s*\d)", vi, text)   # chỉ nhãn đứng riêng; giữ từ ghép, [MÃ : trang], số
+        text = _label_sub(en, vi, text)   # chỉ nhãn đứng riêng; giữ từ ghép (kể cả dấu tổ hợp), [MÃ : trang], số
     text = re.sub(r"`([Bb]ản nghiên cứu[^`]*)`", r"*\1*", text)
     text = re.sub(r"\(\*\(([^()*]+)\)\*", r"(*\1*", text)   # "(`X`, …" → "(*x*, …", tránh ngoặc kép
     return text

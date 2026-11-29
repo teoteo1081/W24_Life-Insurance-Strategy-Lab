@@ -1911,6 +1911,7 @@ function openPdf(url) {
   const view = url + (url.includes("#") ? "&" : "#") + "navpanes=0&view=FitH";
   setTimeout(() => { $("pdfFrame").src = view; }, 30);
   $("pdfpane").hidden = false; $("app").classList.add("pdf-open");
+  const rd = document.getElementById("rdrawer"); if (rd && !rd.hidden) rd.hidden = true;
 }
 function closePdf() { $("pdfpane").hidden = true; $("app").classList.remove("pdf-open"); $("pdfFrame").src = "about:blank"; }
 $("pdfClose").onclick = closePdf;

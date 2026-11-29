@@ -25,8 +25,9 @@ class TestLabelDisplay(unittest.TestCase):
             self.assertEqual(B.vn_labels(s), s, s)
 
     def test_combining_marks_are_part_of_word(self) -> None:
-        s = "pre\u0301UNKNOWN"   # «préUNKNOWN» dạng NFD
-        self.assertEqual(B.vn_labels(s), s)
+        for s in ("pre\u0301UNKNOWN", "UNKNOWN\u0301", "\u0915\u093cUNKNOWN"):   # NFD; dấu Devanagari U+093C
+            self.assertEqual(B.vn_labels(s), s, repr(s))
+        self.assertEqual(B.vn_labels("SOURCE_CLAIM · SOURCE CLAIM"), "nguồn chưa đối chiếu toàn văn · nguồn chưa đối chiếu toàn văn")
 
     def test_page_translator_same_cases(self) -> None:
         """Chạy đúng đoạn LABEL_VI…vnText của report.js bằng Node với cùng ca biên."""
@@ -38,7 +39,8 @@ class TestLabelDisplay(unittest.TestCase):
         code = js[js.index("const LABEL_VI = ["):js.index("function vnLabels")]
         cases = {"préUNKNOWN": "préUNKNOWN", "pre\u0301UNKNOWN": "pre\u0301UNKNOWN", "UNKNOWN2": "UNKNOWN2", "[UNKNOWN : 7]": "[UNKNOWN : 7]",
                  "giả định A1, A7": "giả định A1, A7", "ROI = UNKNOWN.": "ROI = chưa có dữ liệu.",
-                 "(SYNTHETIC ASSUMPTION)": "(giả định tổng hợp)", "SOURCE CLAIM": "nguồn chưa đối chiếu toàn văn"}
+                 "(SYNTHETIC ASSUMPTION)": "(giả định tổng hợp)", "SOURCE CLAIM": "nguồn chưa đối chiếu toàn văn",
+                 "SOURCE_CLAIM": "nguồn chưa đối chiếu toàn văn", "UNKNOWŃ": "UNKNOWŃ", "क़UNKNOWN": "क़UNKNOWN"}
         prog = code + "\nconst C = " + _json.dumps(cases, ensure_ascii=False) + ";\nconst out = {}; for (const k in C) out[k] = vnText(k);\n" \
             "const d = vnText('DRAFT — RESEARCH USE ONLY. Điểm kiểm 75% ở Bước 2'); out.__draft = d;\nprocess.stdout.write(JSON.stringify(out));"
         r = subprocess.run([node, "-e", prog], capture_output=True, text=True, encoding="utf-8")

@@ -105,6 +105,7 @@
     const md = ((DATA.client || {}).docs || {})[f];
     $("rdTitle").textContent = "Tài liệu · " + f;
     $("rdBody").innerHTML = md ? mdLite(md) : '<p class="muted">Không có nội dung.</p>';
+    if (!$("pdfpane").hidden && typeof closePdf === "function") closePdf();   // C19j: một ngăn bên phải mỗi lúc
     lastFocus = document.activeElement; $("rdrawer").hidden = false; $("rdBody").scrollTop = 0; $("rdClose").focus();
     if (!fromHistory) { navSnap(); try { history.pushState({w24: 1, tab: state.tab, y: Math.round(window.scrollY), drawer: 1, doc: f}, ""); } catch (e) {} }
   }
